@@ -1,13 +1,13 @@
-/* ============ SETUP – the only file you edit (see the setup screen in the app) ============ */
+/* Patient Pathway Portal – settings */
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "AIzaSyD230l547TD9TwT1fDSWsCu79Sl0W5hf6o",
+  authDomain: "pathway-807c1.firebaseapp.com",
+  projectId: "pathway-807c1",
+  storageBucket: "pathway-807c1.firebasestorage.app",
+  messagingSenderId: "670071319194",
+  appId: "1:670071319194:web:eba0e82385cce3d8d28d23"
 };
-const ADMIN_USERS = ["karim"];   // username(s) of the head of department – creates accounts, sets roles and the AI key
-const USER_DOMAIN = "pathway.local";  // internal only – nobody needs a real email
+const ADMIN_USERS = ["karim"];
+const USER_DOMAIN = "pathway.local";
 const ADMIN_EMAILS = ADMIN_USERS.map(u=>u.toLowerCase()+"@"+USER_DOMAIN);
-/* ================================================================================ */
+
