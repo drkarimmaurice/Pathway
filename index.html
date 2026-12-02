@@ -2904,6 +2904,14 @@ async function gem(prompt,opts={}){
   return{text:(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')};
 }
 const AI=Object.assign((p,o)=>gem(p,o),{json:async(p,o)=>{const {text}=await gem(p,{...o,json:true});return JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))}});
+const TXV=['POD','drain','serous','serosanguinous','haemoserous','NGT','Ryle','TPN','TLC','Hb','Plt','CRP','INR','creatinine','urea','albumin','lactate','procalcitonin','meropenem','tazocin','ceftriaxone','metronidazole','vancomycin','clexane','enoxaparin','omeprazole','pantoprazole','paracetamol','ketorolac','nalbuphine','tramadol','ondansetron','metoclopramide','insulin','noradrenaline','ICU','HDU','MRN','cardex','afebrile','febrile','tachycardia','saturation','urine output','oral fluids','soft diet','flatus','stoma','ileostomy','colostomy','anastomosis','leak','collection','wound','gastrectomy','oesophagectomy','esophagectomy','Whipple','cholecystectomy','laparoscopic','laparotomy','eTEP','TAPP','TEP','hernia','CT','MRI','PET-CT','endoscopy','EUS','biopsy','pathology','histopathology','adenocarcinoma','GIST','achalasia','POEM','Heller','fundoplication'];
+async function txAudio(blob){if(S.noTx)return null;const key=S.cfg?.key;if(!key)return null;
+  const t=(blob.type||'').split(';')[0],mt=t==='audio/mp4'?'audio/m4a':t==='video/mp4'?'audio/m4a':t;if(!/^audio\/(m4a|webm|ogg|wav|mp3|aac|opus|mpeg)$/.test(mt))return null;
+  const body={contents:[{role:'user',parts:[{inline_data:{mime_type:mt,data:await b64(blob)}}]}],generationConfig:{audioTranscriptionConfig:{mode:'SMART',languageCodes:['ar-EG','en-US'],customVocabulary:TXV}}};
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-transcribe:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===400||r.status===404||r.status===403)S.noTx=1;return null}
+  return (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').trim()}
 async function toWav(blob){const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OC)return blob;
   try{const ctx=new AC(),buf=await blob.arrayBuffer(),ab=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});try{ctx.close()}catch(e){}
     const sr=16000,n=Math.max(1,Math.ceil(ab.duration*sr)),oc=new OC(1,n,sr),src=oc.createBufferSource();src.buffer=ab;src.connect(oc.destination);src.start(0);
@@ -2925,7 +2933,8 @@ function makeDict(){
     mr.onstop=async()=>{const type=(mr&&mr.mimeType)||mm||'audio/mp4';done();const blob=new Blob(parts,{type:type.split(';')[0]});
       if(blob.size<1200||Date.now()-t0<700){h.s({state:'idle'});return}
       busy=true;h.p({text:'✍️ Writing it out…'});
-      try{const au=await toWav(blob);const r=await gem(`Transcribe this voice dictation by a surgeon at Cairo University (Egyptian Arabic, English, or both mixed, with medical terms).
+      try{let fx=null;try{fx=await txAudio(blob)}catch(e){fx=null}if(fx!=null){if(fx)h.f({text:fx.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))});busy=false;h.s({state:'idle'});return}
+        const au=await toWav(blob);const r=await gem(`Transcribe this voice dictation by a surgeon at Cairo University (Egyptian Arabic, English, or both mixed, with medical terms).
 Write exactly what was said, in clear English – translate any Arabic into English. Keep every number, drug name, dose, unit, MRN, bed and lab value exactly; write numbers as digits (e.g. "Hb 9.2", "drain 50 ml serous", "MRN 448812"). Keep patient names as said, in English letters.
 Do not add, summarise, correct or comment. If nothing clear was said, return an empty text.
 Output only the transcription text.`,{images:[au],fast:true});
