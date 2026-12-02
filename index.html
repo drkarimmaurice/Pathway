@@ -312,12 +312,15 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .pact{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.pact .sm,.pact .btn.sm{min-height:38px;font-size:14px;padding:0 12px}
 .fillb{background:var(--grn)!important;border-color:var(--grn)!important;color:#fff!important;font-size:28px;font-weight:700}
 .mlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pdft{width:100%;aspect-ratio:3/4;border-radius:8px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;background:var(--card)}.pdft span{font-size:13px;font-weight:600;color:var(--mute)}.adfx{display:flex;flex-direction:column;gap:10px;padding:12px;margin-bottom:12px}.adfx .adfx-s{display:flex;align-items:center;gap:10px;width:100%;margin:0;text-align:left;min-height:56px}.adfx-s .dmi{font-size:24px}
+.dmenu .dmrm b{color:var(--red)}.dmenu button.on{border-color:var(--hdr);background:rgba(30,111,224,.08)}.mrow{position:relative}.mrow .mrx{position:absolute;right:8px;bottom:6px;width:auto;min-height:0;height:auto;margin:0;padding:2px 6px;border:0;background:none;font-size:12px;font-weight:400;color:var(--mute);opacity:.75}
+.seg.wst{flex-wrap:nowrap;gap:6px;position:sticky;top:0;z-index:2;background:var(--card);padding:4px 0}.seg.wst button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:14px;line-height:1.15}.dsum{padding:10px 12px;margin-bottom:8px;font-size:15px;line-height:1.45}.dsum-h{margin-bottom:2px}.dsum-f{color:var(--red);font-weight:600}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.thumbs button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:50%}
 @media(max-width:640px){.tiles{grid-template-columns:1fr}.tile{min-height:104px;flex-direction:row;align-items:center;justify-content:flex-start}.small4{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{flex-direction:column}}
 </style>
 </head>
 <body class="nodock">
-<nav class="dock" aria-label="Main"><a href="#home" class="dk" data-dhome="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><label class="dk" aria-label="Upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload</span><input type="file" accept="image/*,video/*" multiple data-asup hidden></label><label class="dk dkc" aria-label="Capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" capture="environment" data-asup hidden></label><button class="dk" data-asv="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voice</span></button><a href="#asst" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></a></nav>
+<nav class="dock" aria-label="Main"><a href="#home" class="dk" data-dhome="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><label class="dk" aria-label="Upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload</span><input type="file" accept="image/*,video/*,application/pdf" multiple data-asup hidden></label><label class="dk dkc" aria-label="Capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" capture="environment" data-asup hidden></label><button class="dk" data-asv="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voice</span></button><a href="#asst" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></a></nav>
 <header><a href="#home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg>Patient Pathway Portal</a><a class="me" id="me" href="#me">Connecting…</a></header>
 <main id="app"><div class="empty">Loading…</div></main>
 <div id="sheet"></div>
@@ -425,6 +428,7 @@ const isFav=p=>(p.fav||[]).includes(S.uid);
 const favBtn=p=>canMed()?`<span class="pfx"><button class="plusb" data-pdot="${esc(p.id)}" aria-label="Add to – ${esc(p.name||'')}">+</button><button class="favb${isFav(p)?' on':''}" data-fav="${esc(p.id)}" aria-label="${isFav(p)?'Remove from favorites':'Add to favorites'}">${isFav(p)?'★':'☆'}</button></span>`:'';
 function save(p){
   if(!S.sys&&S.uid&&SENIOR.includes(roleOf())&&!(p.mine||[]).includes(S.uid)&&!(p.unmine||[]).includes(S.uid))p.mine=[...(p.mine||[]),S.uid];
+  if(!p.progMan&&(!p.prog||p.prog==='gen')){const g=progSug(p);if(g)p.prog=g}
   p.updated=now();p.upBy=S.uid||'';S.pts[p.id]=p;
   if(S.mode==='db'){const b=clone(p);Q[p.id]=(Q[p.id]||Promise.resolve()).then(()=>S.db.collection('patients').doc(p.id).set(b)).catch(e=>toast(e.code==='quota_exceeded'?'Storage full':'Not saved: '+(e.message||e.code)))}
 }
@@ -514,9 +518,9 @@ function vHome(){
   const crit=inpts().filter(p=>ilev(p)===2).length,noUp=inpts().filter(p=>lastUpd(p).slice(0,10)!==today()).length,red=all().filter(p=>assess(p).l===2).length,na=all().filter(p=>alertsFor(p).length).length,orN=all().filter(p=>p.orList&&!p.inpt?.active&&p.stage!=='operated').length,admN=all().filter(p=>p.admPlan&&!p.inpt?.active).length;
   const d=new Date(),h=d.getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',fn=String((nameOf(S.uid)||'').replace(/^(unknown|you)$/i,'')).replace(/^(dr\.?|prof\.?)\s+/i,'').split(/\s+/)[0];
   const A=[['Clinic','href="#out"','#1e6fe0','🩺',red],['Ward','href="#inpt"','#00a884','🛏',crit],['Programs','href="#programs"','#7a4ff0','🗂',0],['Tracking','href="#track" data-tvreset="1"','#f08a24','📋',0],
-    ['Patients','href="#find"','#0ea5b7','👥',0],['New patient','href="#new"','#1f3b6e','👤',0],['Add data','href="#adata"','#5b3fd6','📎',0],['Needs attention','href="#aih"','#e0a100','⚠️',na],['Favorites','href="#fav"','#f5b301','⭐',all().filter(isFav).length],
+    ['My patients','href="#mine"','#334e9e','👤',all().filter(isMine).length],['New patient','href="#new"','#0ea5b7','🆕',0],['Add data','href="#adata"','#5b3fd6','📎',0],['Needs attention','href="#aih"','#e0a100','⚠️',na],['Favorites','href="#fav"','#f5b301','⭐',all().filter(isFav).length],
     ['Operative list','data-tvgo="or"','#d23f3f','🗓',orN],['Mission','data-tvgo="adm"','#2f855a','📥',admN],['Daily summary','data-wsum="1"','#0b7a75','📝',0],['New duty','href="#duty" data-dreset="1"','#8a5a00','✅',0]];
-  if(isHead())A.push(['Approvals','href="#apprq"','#0f766e','🛡️',apPend().length+stPend().length]);
+  if(isHead())A.push(['Approvals','href="#apprq"','#0f766e','🛡️',apPend().length+stPend().length+rmPend().length]);
   apList().forEach(a=>A.push([a.status==='pending'?a.name+' ⏳':a.name,`href="#xa-${esc(a.id)}"`,esc(a.color||'#475569'),esc(a.icon||'📌'),a.status==='pending'?0:apMatch(a).length,0,'app:'+a.id]));
   const HO=LS.get('ppp-home',[]),hi=n=>{const i=HO.indexOf(n);return i<0?999:i};A.forEach((a,i)=>{a[5]=i;a[6]=a[6]||a[0]});A.sort((a,b)=>hi(a[6])-hi(b[6])||a[5]-b[5]);
   const TL=A.map(([n,at,c,ic,b,_i,k])=>`<${/^href/.test(at)?'a':'button'} class="ios-app" draggable="false" data-hk="${esc(k)}" ${at}><span class="ios-ic" style="background:${c}">${ic}${b?`<i>${b>99?'99+':b}</i>`:''}${String(k).startsWith('app:')?`<b class="ios-del" data-apx="${esc(String(k).slice(4))}" aria-label="Delete ${esc(n)}">−</b>`:''}</span><span class="ios-lb">${esc(n)}</span></${/^href/.test(at)?'a':'button'}>`);
@@ -559,7 +563,7 @@ function vDuty(){
   }
   const p=S.pts[D.pid];if(!p){S.nd2={step:1};return vDuty()}
   const o=openInv(p);
-  app.innerHTML=`<button class="back linkb" data-dback="1">← MRN</button><h2>${esc(p.name||'Patient')}</h2><div class="note" style="font-size:16px;margin:-6px 0 12px">MRN <b style="color:var(--ink)">${esc(p.mrn)}</b>${p.dx?' · '+esc(dxS(p)):''}</div>
+  app.innerHTML=`${D.from?`<a class="back" href="${esc(D.from)}">←</a>`:'<button class="back linkb" data-dback="1">← MRN</button>'}<h2>${esc(p.name||'Patient')}</h2><div class="note" style="font-size:16px;margin:-6px 0 12px">MRN <b style="color:var(--ink)">${esc(p.mrn)}</b>${p.dx?' · '+esc(dxS(p)):''}</div>
   <button class="addblue" data-dform="1">+ Add duties</button>
   ${o.length?`<details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px">Requested · ${o.length}</summary><div class="list" style="margin-top:8px">${o.map(i=>`<div class="item"><span class="dot l${invState(i).l}"></span><div class="t"><b style="font-weight:600">${esc(invName(i))}</b><div class="m">${esc(fmt(i.req))}${i.by?' · '+esc(iniOf(i.by.u)):''}</div></div></div>`).join('')}</div></details>`:''}
   <button class="ok" data-dfin="1" style="margin-top:14px">Done</button>`;
@@ -1014,7 +1018,7 @@ function iconRow(id,opts={}){
   const live=S.dictFor===id;
   return `<div class="icons"><button class="ib${opts.penOn?' on':''}" data-w="${id}" aria-label="Write">${IC.pen}</button>${S.imgOK?`<label class="ib" aria-label="Capture">${IC.cam1}<input type="file" accept="image/*" capture="environment" data-vimg hidden></label><label class="ib" aria-label="Screenshot">${IC.gal}<input type="file" accept="image/*" multiple data-vimg hidden></label>`:''}<button class="ib${live?' live':''}" id="mic" aria-label="${live?'Stop':'Voice'}">${IC.mic}</button></div>`;
 }
-const thumbsHtml=id=>{const imgs=S.imgs[id]||[];return imgs.length?`<div class="thumbs">${imgs.map((x,i)=>`<div><img src="${x.url}" alt="Image ${i+1}"><button class="sm" data-rmimg="${i}" aria-label="Remove">×</button></div>`).join('')}</div>`:''};
+const thumbsHtml=id=>{const imgs=S.imgs[id]||[];return imgs.length?`<div class="thumbs">${imgs.map((x,i)=>`<div>${tImg(x,'Image '+(i+1))}<button class="sm" data-rmimg="${i}" aria-label="Remove">×</button></div>`).join('')}</div>`:''};
 function voiceBox(p,ctx,missList,bare){
   if(!canMed())return'';
   const id=p.id,ai=S.ai[id]||{},imgs=S.imgs[id]||[],showT=S.showT[id]||S.dictFor===id||S.draft[id];
@@ -1048,7 +1052,7 @@ function vPatient(id,sub){
     ${HIST.map(([k,n])=>F(p,n,'h.'+k,'area')).join('')}<div class="grid">${F(p,'Program','prog','pick',PROGS)}${F(p,'Clinic day (registration)','first','date')}</div>
     ${confirmBtn(p,'history')}</div>
     ${p.notes.length?`<div class="card"><h3>Voice notes</h3>${p.notes.slice(0,8).map(n=>`<div class="sum"><span class="note">${esc(fmtT(n.at))} · ${esc(nameOf(n.by))}</span>\n${esc(n.en||'')}</div>`).join('')}</div>`:''}
-    ${expBtn('pt',` data-k="${esc(id)}"`)}<button id="del" style="width:100%;margin-top:10px">Delete patient</button>`;
+    ${expBtn('pt',` data-k="${esc(id)}"`)}${isHead()?'<button id="del" style="width:100%;margin-top:10px">Delete patient</button>':S.pts[id]?.rmReq?'<p class="note" style="margin-top:10px">⏳ Removal requested – waiting for the head of department</p>':`<button data-prm="${esc(id)}" style="width:100%;margin-top:10px">Ask to remove patient</button>`}`;
     return;
   }
   if(sub==='plan'){
@@ -1203,7 +1207,7 @@ async function shrink(blob,max=1600){
   try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',.85))}catch(e){return blob}
 }
-function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1)}
+function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type)&&!(S.pdfOK&&f.type==='application/pdf'))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1)}
 async function storeShots(id,blobs){
   for(const b of blobs){try{const r=await S.assets.upload(b);const p=clone(S.pts[id]);p.media=[...p.media,{id:r.id,type:r.contentType||'image/jpeg',kind:'Screenshot',at:now(),by:S.uid||''}];save(p)}catch(e){}}
 }
@@ -1300,9 +1304,33 @@ function waAI(a,at){
   const l={red:2,yellow:1,green:0}[a.level]??-1;
   return `<div class="wa-b wa-in${l>=0?' wl'+l:''}" data-aied="u|${esc(at||'')}" title="Tap to edit"><span class="wa-nm">Dr. AI${a.ed?' · edited':''} ${l>=0?`<span class="dot l${l}" style="width:10px;height:10px;display:inline-block;vertical-align:middle"></span>`:''}</span><b style="font-weight:600">${esc(a.headline||'')}</b>${a.summary?'\n'+esc(a.summary):''}${(a.concerns||[]).length?'\n'+a.concerns.map(c=>'• '+esc(c)).join('\n'):''}<span class="wa-t">${waTime(at)}</span></div>`;
 }
-function waSheet(id){
-  const p=S.pts[id],ev=[...(p.inpt.events||[])].sort((x,y)=>(y.date||'').localeCompare(x.date||''));
-  sheet('Chart · '+(p.name||''),`${Object.keys(p.inpt.sheet||{}).length?sheetHtml(p.inpt.sheet):'<p class="note">No chart values yet.</p>'}${ev.length?`<h3 style="margin:16px 0 8px">Daily events</h3><div class="list">${ev.map(e=>`<div class="item"><div class="t"><b style="font-weight:600">${esc(fmt(e.date))}</b><div class="m" style="color:var(--ink)">${esc(e.text)}</div></div></div>`).join('')}</div>`:''}${vidHtml(p.inpt.vids)}<p class="note" style="text-align:center">Tap anywhere to close</p>`);$('#sheet .sheet')?.classList.add('full','tapx');
+function daySum(p){const ip=p.inpt||{},sh=ip.sheet||{},ev=ip.events||[],dates=new Set();
+  for(const gr of Object.values(sh))for(const v of Object.values(gr||{}))for(const d of Object.keys(v||{}))if(/^\d{4}-\d\d-\d\d$/.test(d))dates.add(d);
+  ev.forEach(e=>e.date&&dates.add(e.date));
+  const g=(gr,k,d)=>{const v=sh[gr]?.[k]?.[d];return v==null||v===''?'':String(v)},n=v=>parseFloat(String(v).replace(/[^\d.\-]/g,''));
+  const pick=(gr,ks,d)=>ks.map(k=>{const v=g(gr,k,d);return v?k.replace('Creat','Cr')+' '+v:''}).filter(Boolean);
+  return [...dates].sort().reverse().map(d=>{const fl=[];
+    const T=g('Vitals','Temp',d),P=g('Vitals','Pulse',d),BP=g('Vitals','BP',d),O=g('Vitals','RR / O2',d);
+    if(n(T)>=38)fl.push('Fever '+T);if(n(P)>110)fl.push('Pulse '+P);if(n(BP)&&n(BP)<90)fl.push('BP '+BP);
+    const L=[...pick('CBC',['TLC','Hb','Plt'],d),...pick('Chemistry',['Creat','K','Na','CRP','T.Bil','Albumin'],d),...pick('Blood gases',['pH','Lactate'],d),...pick('Coagulation',['INR'],d)];
+    const tl=n(g('CBC','TLC',d)),hb=n(g('CBC','Hb',d)),cr=n(g('Chemistry','Creat',d)),k=n(g('Chemistry','K',d)),la=n(g('Blood gases','Lactate',d));
+    if(tl>12)fl.push('TLC '+tl);if(hb&&hb<8)fl.push('Hb '+hb);if(cr>1.5)fl.push('Cr '+cr);if(k&&(k<3.3||k>5.5))fl.push('K '+k);if(la>2)fl.push('Lactate '+la);
+    const dr=[...Object.entries(sh.Drains||{}),...Object.entries(sh['Intake/Output']||{}).filter(([k])=>/uop|balance/i.test(k))].map(([k,v])=>v?.[d]?k+' '+v[d]:'').filter(Boolean);
+    const cu=Object.entries(sh.Cultures||{}).map(([k,v])=>v?.[d]?k+': '+v[d]:'').filter(Boolean);
+    const od=ip.opDate&&/^\d{4}-\d\d-\d\d$/.test(ip.opDate)?Math.round((new Date(d+'T00:00:00')-new Date(ip.opDate+'T00:00:00'))/864e5):null;
+    return {d,pod:od,ev:ev.filter(e=>e.date===d).map(e=>e.text),vit:[T&&'T '+T,P&&'P '+P,BP&&'BP '+BP,O&&'RR/O₂ '+O].filter(Boolean),lab:L,dr,cu,fl}})}
+function waSheet(id,tab){
+  const p=S.pts[id];if(!p?.inpt)return;tab=tab||S.wst?.[id]||'ev';S.wst={...(S.wst||{}),[id]:tab};
+  const sh=p.inpt.sheet||{},ev=[...(p.inpt.events||[])].sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+  const T=[['ev','Daily events'],['vl','Vitals & labs'],['cul','Cultures'],['sum','Summary']];
+  let body='';
+  if(tab==='ev')body=(ev.length?`<div class="list">${ev.map(e=>`<div class="item"><div class="t"><b style="font-weight:600">${esc(fmt(e.date))}</b><div class="m" style="color:var(--ink)">${esc(e.text)}</div></div></div>`).join('')}</div>`:'<p class="note">No daily events yet – they are filled from the cardex photos and voice updates.</p>')+vidHtml(p.inpt.vids);
+  else if(tab==='vl'){const s2={};for(const [g,v] of Object.entries(sh))if(g!=='Cultures')s2[g]=v;const t=sheetHtml(s2);body=t?`<div class="labt">${t}</div><p class="note">Newest day on the right · swipe sideways</p>`:'<p class="note">No vitals or labs yet.</p>'}
+  else if(tab==='cul'){const L=[];for(const [k,v] of Object.entries(sh.Cultures||{}))for(const [d,r] of Object.entries(v||{}))if(r)L.push({d,k,r});L.sort((a,b)=>b.d.localeCompare(a.d));
+    body=L.length?`<div class="list">${L.map(x=>`<div class="item"><div class="t"><b style="font-weight:600">${esc(x.k)}</b> <span class="note">· ${esc(/^\d{4}-\d\d-\d\d$/.test(x.d)?fmt(x.d):x.d)}</span><div class="m" style="color:var(--ink)">${esc(x.r)}</div></div></div>`).join('')}</div>`:'<p class="note">No cultures recorded.</p>'}
+  else{const D=daySum(p);body=D.length?D.map(x=>`<div class="card dsum"><div class="dsum-h"><b>${esc(waDay(x.d))}</b>${x.pod!=null&&x.pod>=0?` <span class="note">· POD ${x.pod}</span>`:''}</div>${x.fl.length?`<div class="dsum-f">⚠ ${esc(x.fl.join(' · '))}</div>`:''}${x.ev.length?`<div><b>${esc(x.ev.join('; '))}</b></div>`:''}${x.vit.length?`<div><span class="note">Vitals</span> ${esc(x.vit.join(' · '))}</div>`:''}${x.lab.length?`<div><span class="note">Labs</span> ${esc(x.lab.join(' · '))}</div>`:''}${x.dr.length?`<div><span class="note">Drains / UOP</span> ${esc(x.dr.join(' · '))}</div>`:''}${x.cu.length?`<div><span class="note">Culture</span> ${esc(x.cu.join(' · '))}</div>`:''}</div>`).join(''):'<p class="note">Nothing recorded yet.</p>'}
+  sheet('Chart · '+(p.name||''),`<div class="seg wst">${T.map(([k,n])=>`<button data-wst="${esc(id)}|${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${body}<p class="note" style="text-align:center;margin-top:14px">Tap anywhere to close</p>`);$('#sheet .sheet')?.classList.add('full','tapx');
+  if(tab==='vl')setTimeout(()=>{const w=document.querySelector('#sheet .labt .tw');if(w)w.scrollLeft=w.scrollWidth},60);
 }
 function waMenu(id){
   sheet(S.pts[id]?.name||'Patient',`<a class="opt" href="#p-${esc(id)}" style="text-decoration:none">Full patient file</a>${S.assets?`<label class="opt" style="cursor:pointer">Add video<input type="file" accept="video/*" data-wvid="${esc(id)}" hidden></label>`:''}<div class="row" style="margin:6px 0">${[['ward','Ward'],['icu','ICU'],['hdu','HDU']].map(([u,n])=>`<button data-wunit="${esc(id)}|${u}" class="${unitOf(S.pts[id])===u?'on':''}" style="flex:1;margin:0">${n}</button>`).join('')}</div><button class="opt" data-wdis="${esc(id)}">Discharge summary</button><button class="opt" id="ipdis" data-id="${esc(id)}">Discharge</button>`);
@@ -1484,7 +1512,7 @@ async function psumAI(id,force){
 Use the chart values (from the cardex photos) and the team's notes (voice notes – Arabic, English or mixed; write in English), mainly from yesterday and today; older values only to show a trend.
 Be objective and brief. Summarise only what the data says – no opinion, no diagnosis, no suggestions, no comments about missing data. A short factual remark on a significant change is fine (e.g. "Hb 11.2 → 8.9 since yesterday").
 Return ONLY JSON:
-{"general":"day (POD n / pre-op), how the patient looks, mobility – if recorded","vitals":"relevant vitals: fever, pulse, BP, saturation, urine output","clinical":"pain, abdomen, vomiting / NGT, flatus / bowel motion / stoma, oral intake","drains_wound":"drains (amount, character), wound, lines","labs":"only abnormal or significantly changed labs, ONE PER LINE separated by \\n, with trend, e.g. Hb 11.2 → 8.9","ongoing":"active issues and treatments as recorded","plan":"only the plan the team wrote or said; empty if none","para":"ONE short paragraph for the daily summary: diagnosis and operation in brief, POD, today's main events, significant changes only, and what the team's notes say. Facts only."}
+{"general":"how the patient looks, mobility – if recorded; do not repeat diagnosis or operation","vitals":"relevant vitals: fever, pulse, BP, saturation, urine output","clinical":"pain, abdomen, vomiting / NGT, flatus / bowel motion / stoma, oral intake","drains_wound":"drains (amount, character), wound, lines","labs":"only abnormal or significantly changed labs, ONE PER LINE separated by \\n, with trend, e.g. Hb 11.2 → 8.9","ongoing":"active issues and treatments as recorded","plan":"only the plan the team wrote or said; empty if none","para":"1-2 short sentences for the daily summary: today's main events and significant changes only, and what the team's notes say. Do NOT repeat the diagnosis, operation, POD, name or MRN – they are shown separately. Facts only."}
 Leave a field empty if there is no data for it. Never invent values.
 ${prev?'Yesterday\'s summary (for continuity): '+JSON.stringify(prev[1].para||prev[1].d||''):''}
 DATA: ${JSON.stringify(dayData(p))}`,{modelTier:'default'});
@@ -1536,17 +1564,33 @@ function wardSumPick(){
 function wardSumSheet(ids,again){
   S.wsumIds=ids;const ps=ids.map(i=>S.pts[i]).filter(p=>p?.inpt);
   if(!again)prefetchDays(ps);
-  sheet('Daily summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),`<div id="wsum"></div>${['icu','hdu','ward'].map(u=>{const L=ps.filter(p=>unitOf(p)===u);return L.length?`<div class="wa-sec" style="margin:4px 0;padding-left:0">${u==='ward'?'Ward':u.toUpperCase()}</div>${L.map(p=>{const t=dayText(p),c=S.psum[p.id]||{};return `<div class="card" style="padding:12px;margin-bottom:8px;font-size:16px;line-height:1.5"><b>${esc(p.name||'')}</b> <span class="note">${esc([p.mrn,p.inpt.bed].filter(Boolean).join(' · '))}</span><div class="note" style="margin-bottom:6px">${esc(ipInfo(p))}</div>${t?`<div style="white-space:pre-wrap">${esc(t)}</div>`:c.err?`<div class="note" style="color:var(--red)">${esc(c.err)}</div>`:'<div class="note">Writing…</div>'}</div>`}).join('')}`:''}).join('')||'<p class="note">No patients</p>'}
+  sheet('Daily summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),`<div id="wsum"></div>${['icu','hdu','ward'].map(u=>{const L=ps.filter(p=>unitOf(p)===u);return L.length?`<div class="wa-sec" style="margin:4px 0;padding-left:0">${u==='ward'?'Ward':u.toUpperCase()}</div>${L.map(p=>{const t=dayText(p),c=S.psum[p.id]||{};return `<div class="card" style="padding:12px;margin-bottom:8px;font-size:16px;line-height:1.5"><b>${esc(p.name||'')}</b> <span class="note">· ${esc(p.mrn||'')}</span><div class="note" style="margin-bottom:6px">${esc([p.inpt.bed,ipShort(p)].filter(Boolean).join(' · '))}</div>${t?`<div style="white-space:pre-wrap">${esc(t)}</div>`:c.err?`<div class="note" style="color:var(--red)">${esc(c.err)}</div>`:'<div class="note">Writing…</div>'}</div>`}).join('')}`:''}).join('')||'<p class="note">No patients</p>'}
   <div class="row" style="margin-top:8px">${S.dl?`<button class="ok" data-wsx="1" style="flex:1;margin:0">Word · PDF · Excel</button>`:''}<button data-wsc="1" style="flex:1;margin:0">Copy text</button></div><p class="note" style="text-align:center">Tap anywhere to close</p>`);$('#sheet .sheet')?.classList.add('full','tapx');
 }
+const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n-1).trimEnd()+'…':t};
+function ipShort(p){const pod=podOf(p),op=p.inpt?.op||p.surg?.op||p.orOp||'';return pod!=null&&pod>=0?'POD '+pod+(op?' · '+cut(op,26):''):'Pre-op'}
 function wardDoc2(ids){
   const ps=ids.map(i=>S.pts[i]).filter(p=>p?.inpt).sort((a,b)=>['icu','hdu','ward'].indexOf(unitOf(a))-['icu','hdu','ward'].indexOf(unitOf(b)));
-  return {title:'Daily summary – '+new Date().toLocaleDateString('en-GB'),sections:[{h:'Inpatients ('+ps.length+')',head:['Unit / bed','Patient','MRN','Status','Today'],rows:ps.map(p=>[[unitOf(p)==='ward'?'Ward':unitOf(p).toUpperCase(),p.inpt.bed].filter(Boolean).join(' '),p.name||'',p.mrn||'',ipInfo(p),dayText(p)])}]};
+  return {title:'Daily summary – '+new Date().toLocaleDateString('en-GB'),sections:[{h:'Inpatients ('+ps.length+')',head:['Unit / bed','Patient','MRN','Status','Today'],rows:ps.map(p=>[[unitOf(p)==='ward'?'Ward':unitOf(p).toUpperCase(),p.inpt.bed].filter(Boolean).join(' '),p.name||'',p.mrn||'',ipShort(p),dayText(p)])}]};
 }
 function wardTxt2(ids){
-  return 'Daily summary – '+new Date().toLocaleDateString('en-GB')+'\n\n'+ids.map(i=>S.pts[i]).filter(p=>p?.inpt).map(p=>`${unitOf(p)==='ward'?'Ward':unitOf(p).toUpperCase()}${p.inpt.bed?' '+p.inpt.bed:''} – ${p.name||''} (${p.mrn||''})\n${ipInfo(p)}\n${dayText(p)}`).join('\n\n');
+  return 'Daily summary – '+new Date().toLocaleDateString('en-GB')+'\n\n'+ids.map(i=>S.pts[i]).filter(p=>p?.inpt).map(p=>`${unitOf(p)==='ward'?'Ward':unitOf(p).toUpperCase()}${p.inpt.bed?' '+p.inpt.bed:''} – ${p.name||''} (${p.mrn||''}) · ${ipShort(p)}\n${dayText(p)}`).join('\n\n');
 }
 /* the coloured circle: lists */
+const PKW=[['eso',/o?esophag|oesophag|achalasia|hiatus|hiatal|gerd|reflux|foregut|cardia|zenker|stricture/i],['hernia',/hernia|abdominal wall|diastasis|eventration/i],['ibd',/crohn|ulcerative colitis|\bibd\b|colitis/i],['sbs',/short bowel|intestinal failure|enterocutaneous|fistula|\bsbs\b/i],['dys',/dysmotility|gastroparesis|inertia|constipation|pseudo-?obstruction|obstructed defecation|hirschsprung|rectopexy|prolapse/i],['misc',/\bfap\b|polyposis/i],['onc',/cancer|carcinoma|tumou?r|malignan|neoplasm|\bmass\b|gist|lymphoma|metasta|adenoma|neuroendocrine/i]];
+function progSug(p){const t=[p.dx,p.inpt?.dx,p.inpt?.op,p.orOp,p.surg?.op].filter(Boolean).join(' ');if(!t)return'';for(const [k,r] of PKW)if(r.test(t))return k;return''}
+function progPick(p){const sg=progSug(p),cur=p.prog||'gen';return `<p class="note" style="margin:0 0 8px">${p.progMan?'Chosen by hand.':'Set automatically from the diagnosis – change it here if needed.'}${sg?' ✦ Suggested: <b>'+esc(PN[sg])+'</b>':''}</p><div class="dmenu">${PROGS.map(([k,n])=>`<button data-progset="${esc(p.id)}|${k}" class="${cur===k?'on':''}"><span class="dmi">${cur===k?'✓':k===sg?'✦':''}</span><span class="dmt"><b>${esc(n)}</b></span></button>`).join('')}</div>${p.progMan?`<button data-progset="${esc(p.id)}|auto" style="margin-top:8px">↺ Back to automatic</button>`:''}`}
+function rmBtn(p){if(isHead())return `<button data-prm="${esc(p.id)}" class="dmrm"><span class="dmi">🗑</span><span class="dmt"><b>Remove patient</b><span>Deletes the patient and all data – for everyone</span></span></button>`;
+  if(p.rmReq)return `<button disabled class="dmrm"><span class="dmi">⏳</span><span class="dmt"><b>Removal requested</b><span>Waiting for the head of department</span></span></button>`;
+  return `<button data-prm="${esc(p.id)}" class="dmrm"><span class="dmi">🗑</span><span class="dmt"><b>Ask to remove patient</b><span>The head of department approves or rejects</span></span></button>`}
+function rmAsk(id){const p=S.pts[id];if(!p)return;const head=isHead();
+  sheet(head?'Remove patient?':'Ask to remove?',`<p style="margin:0 0 6px"><b><bdi>${esc(p.name||'Unnamed')}</bdi></b> · MRN ${esc(p.mrn||'–')}</p><p class="note" style="margin:0 0 10px">${head?'This deletes the patient and all their data for everyone. It cannot be undone.':'Your request goes to the head of department, who approves or rejects it.'}</p>${head?'':'<textarea id="rmwhy" dir="auto" rows="2" placeholder="Reason (optional) – e.g. duplicate, wrong MRN"></textarea>'}<button class="ok" data-prmok="${esc(id)}" style="${head?'background:var(--red)':''}">${head?'🗑 Remove permanently':'Send request'}</button>`)}
+function rmPend(){return all().filter(p=>p.rmReq)}
+function vMine(){const ps=all().filter(isMine).sort((a,b)=>(b.inpt?.active?1:0)-(a.inpt?.active?1:0)||(a.name||'').localeCompare(b.name||''));
+  const row=p=>`<div class="mrow">${item(p)}</div>`;
+  const inp=ps.filter(p=>p.inpt?.active),cl=ps.filter(p=>!p.inpt?.active);
+  app.innerHTML=`<a class="back" href="#home">←</a><h2>👤 My patients <span class="note">${ps.length}</span></h2><p class="note" style="margin-top:-6px">Add or remove patients from the + beside any name.</p>
+  ${ps.length?(inp.length?`<div class="grp">🛏 Inpatients · ${inp.length}</div><div class="list">${inp.map(row).join('')}</div>`:'')+(cl.length?`<div class="grp">Clinic · ${cl.length}</div><div class="list">${cl.map(row).join('')}</div>`:''):'<div class="list"><div class="empty">No patients in your list yet</div></div>'}`}
 function dotSheet(id){
   const p=S.pts[id],inW=p.inpt?.active,k='or:'+id,live=S.dictFor===k;if(S.draft[k]==null)S.draft[k]=p.orOp||p.surg?.op||'';
   const kind=S.dsk?.[id]||'',m=S.dsm?.[id]||(kind==='or'?(p.orMonth||(p.sdate||'').slice(0,7)):p.admPlan?.month)||curMonth(),cy=today().slice(0,4);
@@ -1554,8 +1598,8 @@ function dotSheet(id){
   if(!canMed()){sheet('Add '+(p.name||'patient')+' to…','<p class="note">Only doctors can add patients to lists.</p>');return}
   const st={or:p.orList?'On the list'+(p.sdate?' · '+fmt(p.sdate):p.orMonth?' · '+monthName(p.orMonth):''):'',mis:p.admPlan?'On the list · '+monthName(p.admPlan.month):'',fu:p.fu?.next?(PN[p.fu.prog||p.prog]||'')+' · '+fmt(p.fu.next):'',ward:inW?'In '+inTag(p):''};
   const M=[['or','🗓','Operative list','Book for surgery by month or date'],['mis','🚑','Mission','Admission list by month'],['fu','📅','Follow-up clinic','Pick the clinic and the day']].concat(canIn()?[['ward','🛏',inW?'Ward':'Admit',inW?'Move, daily summary, discharge':'Ward, ICU or HDU']]:[]);
-  if(!kind){sheet('Add '+(p.name||'patient')+' to…',`<div class="dmenu"><button data-pmine="${esc(id)}"><span class="dmi">👤</span><span class="dmt"><b>${isMine(p)?'Remove from My patients':'Add to My patients'}</b><span class="${isMine(p)?'dmon':''}">${isMine(p)?'✓ In My patients':'Keep this patient in your own list'}</span></span><span class="chev">›</span></button><button data-padd="${esc(id)}"><span class="dmi">📎</span><span class="dmt"><b>Add data</b><span>Photo, report, screenshot or voice</span></span><span class="chev">›</span></button>${M.map(([x,ic,n,d])=>`<button data-dsk="${esc(id)}|${x}"><span class="dmi">${ic}</span><span class="dmt"><b>${n}</b><span class="${st[x]?'dmon':''}">${esc(st[x]?'✓ '+st[x]:d)}</span></span><span class="chev">›</span></button>`).join('')}</div>`);return}
-  const T=M.find(x=>x[0]===kind)||M[0];
+  if(!kind){sheet('Add '+(p.name||'patient')+' to…',`<div class="dmenu"><button data-pmine="${esc(id)}"><span class="dmi">👤</span><span class="dmt"><b>${isMine(p)?'Remove from My patients':'Add to My patients'}</b><span class="${isMine(p)?'dmon':''}">${isMine(p)?'✓ In My patients – tap to remove':'Keep this patient in your own list'}</span></span><span class="chev">›</span></button><button data-dsk="${esc(id)}|prog"><span class="dmi">🗂</span><span class="dmt"><b>Program</b><span class="dmon">✓ ${esc(PN[p.prog]||'General Clinic')}${p.progMan?'':' · set automatically'}</span></span><span class="chev">›</span></button><button data-padd="${esc(id)}"><span class="dmi">📎</span><span class="dmt"><b>Add data</b><span>Choose the section, then type, dictate or photograph</span></span><span class="chev">›</span></button>${canMed()?`<button data-pduty="${esc(id)}"><span class="dmi">✅</span><span class="dmt"><b>Add duty</b><span>Request investigations or consultations</span></span><span class="chev">›</span></button>`:''}${M.map(([x,ic,n,d])=>`<button data-dsk="${esc(id)}|${x}"><span class="dmi">${ic}</span><span class="dmt"><b>${n}</b><span class="${st[x]?'dmon':''}">${esc(st[x]?'✓ '+st[x]:d)}</span></span><span class="chev">›</span></button>`).join('')}${rmBtn(p)}</div>`);return}
+  const T=kind==='prog'?['prog','🗂','Program']:M.find(x=>x[0]===kind)||M[0];
   const top=`<button class="dmback" data-dsk="${esc(id)}|">‹ All options</button>`;
   let body='';
   if(kind==='or'||kind==='mis')body=`${st[kind]?`<p class="note" style="margin:0 0 8px">✓ ${esc(st[kind])}</p>`:''}<div class="row" style="flex-wrap:nowrap;margin-bottom:10px"><textarea id="vtext" dir="auto" rows="1" placeholder="Operation (type or speak)" style="flex:1;margin:0;min-height:46px">${esc(S.draft[k]||'')}</textarea><button class="ib${live?' live':''}" data-ormic="${esc(id)}" aria-label="Voice" style="width:46px;height:46px;min-height:46px">${IC.mic}</button></div><p class="hint" id="vlive" style="margin:-6px 0 6px"></p>
@@ -1563,6 +1607,7 @@ function dotSheet(id){
   <div class="note" style="margin:8px 0 4px">Exact date (optional)</div><input id="or-date" type="date" value="${esc(kind==='or'?(p.sdate||''):(p.admPlan?.date||''))}" aria-label="Exact date (optional)" style="width:auto;margin:0 0 10px;min-height:40px;font-size:15px">
   <button class="ok" data-addto="${esc(id)}" style="margin:2px 0 4px">+ Add to ${kind==='or'?'operative list':'mission'} · ${esc(monthName(m))}</button>`;
   else if(kind==='fu')body=fuPick(p);
+  else if(kind==='prog')body=progPick(p);
   else body=`<div class="note" style="margin:0 0 6px">${inW?'Move to':'Admit to'}</div><div class="row" style="align-items:center;margin:0 0 12px;flex-wrap:nowrap">${[['ward','Ward'],['icu','ICU'],['hdu','HDU']].map(([u,n])=>`<button data-padm="${esc(id)}|${u}" class="${inW&&unitOf(p)===u?'on':''}" style="flex:1;margin:0;min-height:46px">${n}</button>`).join('')}</div>
   ${inW&&location.hash==='#inpt'?`<button class="opt" data-wselp="${esc(id)}" style="justify-content:center">+ Daily summary${S.wsel?.[id]?' ✓':''}</button>`:''}
   ${inW?`<button class="opt" id="ipdis" data-id="${esc(id)}" style="justify-content:center;color:var(--red);font-weight:600">Discharge</button>`:''}`;
@@ -1621,11 +1666,11 @@ function jMenu(id){const p=S.pts[id];sheet(p.name||'Patient',`<button class="opt
 function vJ(id){
   const p=S.pts[id];if(!p){app.innerHTML='<div class="card empty">Not found. <a href="#home">Home</a></div>';return}
   S.jt=S.jt||{};const t=S.jt[id]||jDef(p);
-  if(t==='post'&&p.inpt){vIp(id);app.querySelector('.wa-top')?.insertAdjacentHTML('afterend',jTabs(id,'post'));const bk=app.querySelector('.wa-top a');if(bk&&!p.inpt.active)bk.href=S.lastList||'#home';return}
+  if(t==='post'&&p.inpt){vIp(id);app.querySelector('.wa-top')?.insertAdjacentHTML('afterend',jTabs(id,'post')+(phDocs(p,'post')?'<div class="jbody">'+phDocs(p,'post')+'</div>':''));const bk=app.querySelector('.wa-top a');if(bk&&!p.inpt.active)bk.href=S.lastList||'#home';return}
   const l=assess(p).l,back=p.inpt?.active?'#inpt':(S.lastList||'#home');
   let body='';
-  if(t==='pre')body=preHtml(p);else if(t==='op')body=opHtml(p);else if(t==='dis')body=disHtml(p);else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
-  else body=`<div class="dsec"><span>Follow-up</span><div>${esc(fuState(p).t)}</div></div>${(p.fu?.visits||[]).slice(0,5).map(v=>`<div class="dsec"><span>${esc(fmt(v.date))}</span><div>${esc(v.note||'')}</div></div>`).join('')}<a class="btn" href="#u-${esc(id)}" style="margin-top:12px">Open follow-up</a>`;
+  if(t==='pre')body=preHtml(p);else if(t==='op')body=opHtml(p);else if(t==='dis')body=disHtml(p)+phDocs(p,'dis');else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
+  else body=phDocs(p,'post')+`<div class="dsec"><span>Follow-up</span><div>${esc(fuState(p).t)}</div></div>${(p.fu?.visits||[]).slice(0,5).map(v=>`<div class="dsec"><span>${esc(fmt(v.date))}</span><div>${esc(v.note||'')}</div></div>`).join('')}<a class="btn" href="#u-${esc(id)}" style="margin-top:12px">Open follow-up</a>`;
   app.innerHTML=`<div class="wa-top"><a href="${esc(back)}" aria-label="Back">←</a><button class="wa-av l${p.inpt?.active?ilev(p):l}" data-pdot="${esc(id)}" aria-label="Lists" style="width:44px;height:44px;border:0;padding:0;margin:0;min-height:0">${mrnAv(p)}</button><div style="flex:1;min-width:0"><div class="wa-ttl">${esc(p.name||'Unnamed')}</div><div class="wa-sub">${esc([p.mrn,dxS(p)].filter(Boolean).join(' · '))}</div></div><button data-jmenu="${esc(id)}" aria-label="More">⋮</button></div>${jTabs(id,t)}<div class="jbody">${t==='pre'?missHtml(p):''}${body}</div>`;
 }
 function preSig(p){return JSON.stringify([p.dx,p.h,(p.inv||[]).map(i=>[i.type,i.det,i.done,i.appt,i.report?.summary]),(p.docs||[]).map(d=>d.summary),p.plan,p.mdt]).length+'|'+(p.dx||'').length}
@@ -1643,7 +1688,7 @@ function preHtml(p){
   const R=(n,v,href)=>v?`<div class="dsec"><span>${href?`<a href="${href}" style="color:inherit">${n}</a>`:n}</span><div>${esc(v)}</div></div>`:'';
   const dec=p.mdt?.dec==='Other'?p.mdt.other:p.mdt?.dec,want=S.preShow?.[p.id],ps=want?p.preSum:null,fresh=ps&&ps.sig===preSig(p);if(want&&!fresh)setTimeout(()=>preAI(p.id),50);
   const h=p.h||{},hist=ps?.history||[h.complaint,h.present,h.past,h.personal,h.family].filter(Boolean).join(' '),exam=ps?ps.exam:h.exam;
-  const inv=ps?.inv?.length?ps.inv.map(x=>'• '+x.name+(x.c?' – '+x.c:'')).join('\n'):[...(p.inv||[]).map(i=>'• '+invName(i)+(i.report?.summary?' – '+i.report.summary.split('\n')[0]:i.done==='yes'?' – done':i.appt?' – appointment '+fmt(i.appt):' – pending')),...(p.docs||[]).slice(0,8).map(d=>'• '+(d.title||d.type)+(d.summary?' – '+d.summary.split('\n')[0]:''))].join('\n');
+  const inv=ps?.inv?.length?ps.inv.map(x=>'• '+x.name+(x.c?' – '+x.c:'')).join('\n'):[...(p.inv||[]).map(i=>'• '+invName(i)+(i.report?.summary?' – '+i.report.summary.split('\n')[0]:i.done==='yes'?' – done':i.appt?' – appointment '+fmt(i.appt):' – pending')),...(p.docs||[]).filter(d=>!d.phase||d.phase==='pre').slice(0,8).map(d=>'• '+(d.title||d.type)+(d.summary?' – '+d.summary.split('\n')[0]:''))].join('\n');
   return R('Diagnosis',p.dx,'#h-'+p.id)+R('History',hist,'#h-'+p.id)+R('Examination',exam,'#h-'+p.id)+R('Investigations',inv,'#l-'+p.id)+R('Plan',[dec,p.plan].filter(Boolean).join(' · '),'#l-'+p.id)
    +(S.preBusy?.[p.id]&&!fresh?'<p class="note">Summarising…</p>':'')+(S.sample&&canMed()?`<button data-presum="${esc(p.id)}" style="margin-top:12px">${want?'Show original text':'✦ Summarize'}</button>`:'')+(!p.dx&&!hist&&!inv?'<p class="note">No pre-op data yet.</p>':'');
 }
@@ -1669,7 +1714,57 @@ Dictation: «${txt}»`,{modelTier:'default'});note=String(r.note||txt);date=r.da
 }
 /* ===== clinic: add data by photo ===== */
 const DOCT={lab:'Lab results',pathology:'Pathology',imaging:'Imaging report',endoscopy:'Endoscopy report',clinic_note:'Clinic note',operative_note:'Operative note',discharge:'Discharge letter',other:'Document'};
+const ADI={pre:['🩺','History, examination, results, reports'],op:['🔪','Operative note'],post:['🛏','Progress, cardex, post-op results'],path:['🔬','Histopathology report'],img:['🖼','CT, MRI, X-ray or clinical photos'],dis:['📄','Discharge letter'],duty:['✅','Request investigations or consultations']};
+const ADH={pre:'History, examination or results – e.g. CT abdomen: 3 cm antral mass, no metastases',op:'Dictate the operation – procedure, findings, steps, drains',post:'Progress, results, drains, plan…',path:'Histology, pTNM, margins, nodes…',img:'What are these images? (optional) – e.g. CT abdomen 12 Nov',dis:'Discharge details…'};
+const tImg=(x,a)=>x.blob&&x.blob.type==='application/pdf'?'<div class="pdft">📄<span>PDF</span></div>':`<img src="${x.url}" alt="${esc(a)}">`;
+function padSheet(id){const p=S.pts[id];if(!p)return;sheet('Add data – '+(p.name||'patient'),`<div class="note" style="margin:0 0 8px">MRN <b style="color:var(--ink)">${esc(p.mrn||'–')}</b> · Which section?</div><div class="dmenu">${ADD.map(([k,n])=>`<button data-pads="${esc(id)}|${k}"><span class="dmi">${ADI[k][0]}</span><span class="dmt"><b>${esc(n)}</b><span>${esc(ADI[k][1])}</span></span><span class="chev">›</span></button>`).join('')}</div>`)}
+function dutyFor(id){const p=S.pts[id];if(!p)return;if(!canMed()){toast('Only doctors can request duties');return}closeSheet();S.pb={...(S.pb||{}),duty:{q:'',ok:1,id:p.id,mrn:String(p.mrn||'')}};S.nd2={step:2,pid:p.id,mrn:String(p.mrn||''),from:'#j-'+p.id};S.draft.duty='';if(location.hash==='#duty')render(1);else location.hash='#duty';setTimeout(dutyForm,150)}
+function padGo(id,sec){const p=S.pts[id];if(!p)return;if(sec==='duty'){dutyFor(id);return}closeSheet();
+  const keep=location.hash==='#adata'&&S.adFix?.pid===id;
+  if(!keep){S.imgs.adata=[];S.adVid=[];S.adPlan=[];S.adst={};S.adq=[];S.draft.adata=''}
+  S.adFix={pid:id,sec};S.pb={...(S.pb||{}),ad:{q:'',ok:1,id:p.id,mrn:String(p.mrn||'')}};S.draft.admrn=String(p.mrn||'');
+  if(location.hash==='#adata')render(1);else location.hash='#adata'}
+function vAdFix(){const F=S.adFix,p=S.pts[F.pid],n=(S.imgs.adata||[]).length,st=S.adst||{},tx=(S.draft.adata||'').trim(),sec=F.sec,up=S.imgOK||(sec==='img'&&S.assets);
+  app.innerHTML=`<a class="back" href="#j-${esc(p.id)}">←</a><h2>Add data</h2>
+  <div class="card adfx"><div><b style="font-size:19px"><bdi>${esc(p.name||'Unnamed')}</bdi></b><div class="note">MRN <b style="color:var(--ink)">${esc(p.mrn||'–')}</b>${p.dx?' · '+esc(dxS(p)):''}</div></div>
+  <button class="adfx-s" data-padd="${esc(p.id)}"><span class="dmi">${ADI[sec][0]}</span><span style="flex:1;min-width:0"><span class="note" style="display:block">Section</span><b>${esc(ADN[sec])}</b></span><span class="note">Change ›</span></button></div>
+  ${st.busy?`<div class="card empty" style="font-size:18px">${esc(st.busy)}</div>`:''}${st.err?`<div class="banner">${esc(st.err)}</div>`:''}
+  <div class="card" style="padding:12px"><label for="vtext">${esc(ADN[sec])} <span class="note">– ${sec==='img'?'add the images below':'type, dictate or photograph'}</span></label><div class="row" style="flex-wrap:nowrap;margin-top:6px"><textarea id="vtext" dir="auto" rows="4" placeholder="${esc(ADH[sec])}" style="flex:1;margin:0;min-height:110px">${esc(S.draft.adata||'')}</textarea><button class="ib${S.dictFor==='adata'?' live':''}" id="mic" data-key="adata" aria-label="Dictate" style="align-self:flex-start">${IC.mic}</button></div><p class="hint" id="vlive" style="margin:4px 0 0"></p>
+  ${up&&!st.busy?`<div class="row" style="flex-wrap:nowrap;margin-top:10px"><label class="btn" style="flex:1;margin:0;justify-content:center">📷 Photo<input type="file" accept="image/*" capture="environment" data-vimg hidden></label><label class="btn" style="flex:1;margin:0;justify-content:center">🖼 Gallery / file<input type="file" accept="${S.pdfOK?'image/*,application/pdf':'image/*'}" multiple data-vimg hidden></label></div>`:''}
+  ${thumbsHtml('adata')}</div>
+  ${!st.busy?`<button class="ok" data-adfgo="1" style="font-size:20px">✓ OK – add to ${esc(ADN[sec])}</button>`:''}`}
+async function adFixGo(){const F=S.adFix;if(!F||S.adst?.busy)return;const p=S.pts[F.pid];if(!p)return;const sec=F.sec,pend=S.imgs.adata||[],note=($('#vtext')?.value||S.draft.adata||'').trim();S.draft.adata=note;
+  if(!pend.length&&!note){toast('Type, dictate or add a photo first');return}
+  const done=()=>{S.jt=S.jt||{};if(sec!=='img')S.jt[p.id]=sec;S.imgs.adata=[];S.draft.adata='';S.adst={};S.adPlan=[];if(sec==='img')S.phf='Images';toast('Added to '+ADN[sec]+' – '+(p.name||''));location.hash=sec==='img'?'#f-'+p.id:'#j-'+p.id;setTimeout(cfGo,80)};
+  const up=async()=>{const ids=[];for(const x of pend){try{const r=await S.assets.upload(x.blob);ids.push({id:r.id,type:r.contentType||x.blob.type||'image/jpeg'})}catch(e){toast(e.message||'Upload failed')}}return ids};
+  try{
+    if(sec==='img'){S.adst={busy:'Saving…'};render(1);const ids=await up();const q=clone(S.pts[p.id]);q.media=[...(q.media||[]),...ids.map(i=>({id:i.id,type:i.type,kind:'Images',title:note,at:now(),by:S.uid||''}))];log(q,'Images added'+(note?': '+note:''));save(q);done();return}
+    if(sec==='op'&&!pend.length){S.adst={busy:'Writing the operative note…'};render(1);await opAI(p.id);done();return}
+    if(!S.sample){S.adst={busy:'Saving…'};render(1);const ids=(await up()).map(i=>i.id);
+      if(sec==='path')addPath(p.id,{at:now(),by:S.uid||'',date:today(),summary:note,english:note,imgs:ids});
+      else{const q=clone(S.pts[p.id]);if(sec==='op')q.opNotes=[{at:now(),by:S.uid||'',date:today(),text:note,imgs:ids},...(q.opNotes||[])].slice(0,20);else q.docs=[{at:now(),by:S.uid||'',type:sec==='dis'?'discharge':'other',phase:sec,date:today(),title:'Note',summary:note,english:note,imgs:ids},...(q.docs||[])].slice(0,60);log(q,'Added to '+ADN[sec]);save(q)}
+      done();return}
+    if(!pend.length){S.adst={busy:'Filing…'};render(1);
+      const r=await S.sample.json(`A doctor dictated or typed this data about a surgical patient for the ${ADN[sec]} section of the file (Arabic, English or mixed). Write it in clear English; keep every fact, add nothing.
+Return ONLY JSON {"type":"lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","date":"YYYY-MM-DD if said","title":"short","summary":"2-4 short English lines","english":"full English text","histology":"","ptnm":"","margins":"","nodes":"","specimen":""}
+Data: «${note}»`,{modelTier:'default'});
+      const ty=sec==='path'?'pathology':sec==='dis'?'discharge':sec==='op'?'operative_note':(['pathology','operative_note','discharge','cardex','id','orders','clinic_history','scan'].includes(r.type)?'other':r.type);
+      await adFile(p.id,{r:{...r,type:ty,phase:sec,english:r.english||note},blobs:[]});done();return}
+    S.adst={busy:`Reading ${pend.length} file${pend.length===1?'':'s'}…`};render(1);
+    const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1600)));const per=Math.max(1,Math.min(S.maxImg||4,3)),jobs=[];
+    for(let i=0;i<imgs.length;i+=per){const ch=imgs.slice(i,i+per),i0=i;
+      jobs.push(S.sample.json(`QUICK SORT – do NOT transcribe. These ${ch.length} files are pages of medical documents of ONE surgical patient (${p.name||''}, MRN ${p.mrn||''}); the doctor is filing them in the ${ADN[sec]} section.
+${note?'The doctor added: «'+note+'». ':''}Return ONLY JSON {"type":"cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other – scan = actual radiology images; cardex = ward chart / observation sheet; clinic_history = clinic or outpatient record","date":"YYYY-MM-DD","title":"short"}`,{modelTier:'default',images:ch,fast:true}).then(r=>({r:r||{},imgs:pend.slice(i0,i0+per),blobs:ch,lite:1})))}
+    const docs=await Promise.all(jobs);
+    S.adst={busy:'Filing…'};S.adPlan=docs.map(d=>({d,pid:p.id,mrn:String(p.mrn||''),name:p.name||'',dest:sec,sub:'',sug:{d:sec}}));
+    S.cfBatch=1;for(const it of [...S.adPlan]){const i=S.adPlan.indexOf(it);if(i>=0)await adGo(i,true)}S.cfBatch=0;
+    const left=S.adPlan.length;if(left){S.adPlan=[];S.adst={err:'Could not file '+left+' item'+(left>1?'s':'')+' – please try again'};render(1);return}
+    done();
+  }catch(e){S.cfBatch=0;S.adst={err:aiErr(e)};render(1)}}
+function phDocs(p,ph){const L=(p.docs||[]).filter(d=>d.phase===ph||(ph==='dis'&&!d.phase&&d.type==='discharge'));if(!L.length)return'';
+  return `<div class="dsec"><span>${ph==='dis'?'Discharge documents':'Results & notes'}</span><div>${L.slice(0,12).map(d=>`<div style="margin-bottom:8px"><b>${esc(d.title||DOCT[d.type]||'Document')}</b>${d.date?' <span class="note">· '+esc(fmt(d.date))+'</span>':''}${d.summary?'<div style="white-space:pre-wrap">'+esc(d.summary)+'</div>':''}${(d.imgs||[]).length?'<div class="note">📎 '+d.imgs.length+' page'+(d.imgs.length>1?'s':'')+'</div>':''}</div>`).join('')}</div></div>`}
 function vAdata(){
+  if(S.adFix&&S.pts[S.adFix.pid])return vAdFix();
   const n=(S.imgs.adata||[]).length,st=S.adst||{};
   const mic2=S.dictFor==='admrn',tx=(S.draft.adata||'').trim();
   app.innerHTML=`<a class="back" href="#out">←</a><h2>Add data</h2>${adPlanHtml()}
@@ -1700,21 +1795,22 @@ async function adataAI(){
   const pend=S.imgs.adata||[],typed=S.pb?.ad?.ok?String(S.pb.ad.mrn||'').trim():'',note=($('#vtext')?.value||S.draft.adata||'').trim();S.draft.admrn=typed;S.draft.adata=note;
   if((S.adVid||[]).length){const pt=typed&&all().find(x=>String(x.mrn||'').trim()===typed);if(!pt){toast(typed?'MRN '+typed+' not found':'Write, say or photograph the MRN for the video');return}const vs=S.adVid;S.adVid=[];render(1);for(const f of vs){try{const r=await putVideo(f);const q=clone(S.pts[pt.id]);const m={id:r.id,type:r.type,at:now(),by:S.uid||''};if(q.inpt?.active)q.inpt.vids=[...(q.inpt.vids||[]),m];q.media=[...(q.media||[]),{...m,kind:'Video'}];log(q,'Video added');save(q);toast('Video saved – '+(q.name||''))}catch(e){toast(e.message||'Video failed')}}if(!pend.length&&!note){render(1);return}}
   if(!S.sample||(!pend.length&&!note))return;
-  if(!pend.length){const pt=typed&&all().find(x=>String(x.mrn||'').trim()===typed);if(!typed){toast('Choose the patient first (name, MRN or photo)');return}if(!pt){toast('MRN '+typed+' not found');return}
-    S.adst={busy:'Filing…'};render(1);try{const r=await S.sample.json(`A doctor dictated or typed this data about a surgical patient (Arabic, English or mixed). Classify it and write it in clear English; add nothing.
-Return ONLY JSON {"type":"lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","date":"YYYY-MM-DD if said","title":"short","summary":"2-4 short English lines","english":"full English text","histology":"","ptnm":"","margins":"","nodes":"","specimen":""}
-Data: «${note}»`,{modelTier:'default'});await adFile(pt.id,{r:{...r,english:r.english||note},blobs:[]});S.draft.adata='';S.adst={}}catch(e){S.adst={err:aiErr(e)}}render(1);return}S.adst={busy:`Reading ${pend.length} photo${pend.length===1?'':'s'}…`};render(1);
-  try{const imgs=await Promise.all(pend.map(x=>shrink(x.blob,2000)));const per=Math.max(1,S.maxImg||4),out=[];
-    for(let i=0;i<imgs.length;i+=per){const ch=imgs.slice(i,i+per);
-      const r=await S.sample.json(`These ${ch.length} photos (in order) are medical documents for surgical patients: lab results, pathology, imaging / endoscopy reports, clinic or operative notes (Arabic or English).${HWR}
-${note?'The doctor added this note about the same patient: «'+note+'». ':''}For each photo return: the MRN exactly as written (empty if not clearly visible), the patient name, the document type, date, and a short English summary. If a photo is clearly the next page of the previous photo, set "same":true.
-Return ONLY JSON {"photos":[{"i":0,"same":false,"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other – scan = an actual radiology image (CT/MRI/X-ray/US slices on a screen or film), not a written report; cardex = the ward chart / observation sheet / cardex of an admitted patient; orders = a paper or form that mainly lists requested investigations / consultations to do (duties); use id when the photo only identifies the patient (sticker, card, wristband) with no clinical data; cardex = ward chart / nursing or vital-signs sheet of an inpatient; clinic_history = a clinic or outpatient record, e.g. a photo of the hospital computer screen with the history, examination or orders","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty – where this belongs in the patient file: pre = before surgery (history, work-up labs, imaging and endoscopy reports, clinic notes); op = operative note / anaesthesia record; post = after surgery or during admission (cardex, ward notes, post-op labs, drain charts); path = histopathology; img = actual radiology images; dis = discharge letter; duty = requested tests to do","title":"short","summary":"2-4 short English lines, abnormal results first","english":"faithful English transcription","specimen":"","histology":"","ptnm":"","margins":"","nodes":""}]}`,{modelTier:'default',images:ch});
-      ch.forEach((_,k)=>{const x=(r?.photos||[]).find(a=>+a.i===k)||(r?.photos||[])[k]||{};out.push({x,img:pend[i+k],blob:imgs[i+k]})})}
-    const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&(o.x.same||(!o.x.mrn&&!o.x.name&&o.x.type===l.r.type))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob]})}
+  if(!pend.length){S.adst={busy:'Reading…'};render(1);try{const r=await S.sample.json(`A doctor dictated or typed this data about a surgical patient (Arabic, English or mixed). Find the patient MRN and name if said, classify it and write it in clear English; add nothing.
+Return ONLY JSON {"mrn":"","name":"","type":"cardex|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","where":"pre|op|post|path|dis|duty","why":"max 8 words","date":"YYYY-MM-DD if said","title":"short","summary":"2-4 short English lines","english":"full English text","histology":"","ptnm":"","margins":"","nodes":"","specimen":""}
+Data: «${note}»`,{modelTier:'default',fast:true});
+    const m=typed||String(r.mrn||'').trim(),p=m&&all().find(x=>String(x.mrn||'').trim()===m),sg=adSug(r,p),unk=r.type==='other'&&!ADN[r.where];
+    S.adPlan=[...(S.adPlan||[]),{d:{r:{...r,english:r.english||note},imgs:[],blobs:[],note},mrn:m,name:(p?p.name:r.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}];S.draft.adata='';S.adst={};toast('Check the patient, then where it goes')}catch(e){S.adst={err:aiErr(e)}}render(1);scrollTo(0,0);return}
+  S.adst={busy:`Reading ${pend.length} photo${pend.length===1?'':'s'}…`};render(1);
+  try{const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1600)));const per=Math.max(1,Math.min(S.maxImg||4,3)),out=[],jobs=[];
+    for(let i=0;i<imgs.length;i+=per){const ch=imgs.slice(i,i+per),i0=i;jobs.push(S.sample.json(`QUICK SORT – do NOT transcribe. These ${ch.length} photos (in order) are medical documents for surgical patients: cardex / ward chart, lab results, pathology, imaging / endoscopy reports, clinic or operative notes (Arabic or English).
+${note?'The doctor added this note about the same patient: «'+note+'». ':''}For each photo return only: the MRN exactly as written (empty if not clearly visible – never guess), the patient name, the document type, the date, where it belongs, a short title and why (max 8 words). If a photo is clearly the next page of the previous photo, set "same":true.
+Return ONLY JSON {"photos":[{"i":0,"same":false,"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other – scan = an actual radiology image (CT/MRI/X-ray/US slices on a screen or film), not a written report; cardex = the ward chart / observation sheet / cardex of an admitted patient; orders = a paper or form that mainly lists requested investigations / consultations to do (duties); use id when the photo only identifies the patient (sticker, card, wristband) with no clinical data; cardex = ward chart / nursing or vital-signs sheet of an inpatient; clinic_history = a clinic or outpatient record, e.g. a photo of the hospital computer screen with the history, examination or orders","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty – where this belongs in the patient file: pre = before surgery (history, work-up labs, imaging and endoscopy reports, clinic notes); op = operative note / anaesthesia record; post = after surgery or during admission (cardex, ward notes, post-op labs, drain charts); path = histopathology; img = actual radiology images; dis = discharge letter; duty = requested tests to do","title":"short","why":"max 8 words"}]}`,{modelTier:'default',images:ch,fast:true}).then(r=>({r,i0,n:ch.length})))}
+    for(const {r,i0,n} of await Promise.all(jobs))for(let k=0;k<n;k++){const x=(r?.photos||[]).find(a=>+a.i===k)||(r?.photos||[])[k]||{};out.push({x,img:pend[i0+k],blob:imgs[i0+k]})}
+    const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&(o.x.same||(!o.x.mrn&&!o.x.name&&o.x.type===l.r.type))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob],lite:1})}
     delete S.imgs.adata;const idd=(docs.find(d=>d.r.type==='id'&&(d.r.mrn||d.r.name))||{r:{}}).r,idm=String(idd.mrn||'').trim();
-    const add=docs.filter(d=>d.r.type!=='id').map(d=>{const m=typed||String(d.r.mrn||'').trim()||idm,p=m&&all().find(x=>String(x.mrn||'').trim()===m);const sg=adSug(d.r,p);return{d,mrn:m,name:(p?p.name:d.r.name||idd.name)||'',pid:p?.id||'',dest:sg.d,sug:sg}});
+    const add=docs.filter(d=>d.r.type!=='id').map(d=>{const m=typed||String(d.r.mrn||'').trim()||idm,p=m&&all().find(x=>String(x.mrn||'').trim()===m);const sg=adSug(d.r,p),unk=d.r.type==='other'&&!ADN[d.r.where];return{d,mrn:m,name:(p?p.name:d.r.name||idd.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}});
     S.adPlan=[...(S.adPlan||[]),...add];S.draft.adata='';S.adst={};
-    toast(add.length?'Check the patient and where to put '+(add.length>1?'them':'it'):'Only an ID was found – photograph the document too');render(1);scrollTo(0,0);
+    toast(add.length?'Confirm the patient name and MRN':'Only an ID was found – photograph the document too');render(1);scrollTo(0,0);
   }catch(e){S.adst={err:aiErr(e)};render(1)}
 }
 async function adFile(id,d){
@@ -1724,7 +1820,7 @@ async function adFile(id,d){
   if(r.type==='pathology'){addPath(id,{at:now(),by:S.uid||'',date:r.date||'',specimen:r.specimen||'',histology:r.histology||'',ptnm:r.ptnm||'',margins:r.margins||'',nodes:r.nodes||'',summary:r.summary||'',english:r.english||'',imgs:ids});return}
   const q=clone(S.pts[id]);
   if(r.type==='operative_note')q.opNotes=[{at:now(),by:S.uid||'',date:r.date||today(),text:r.english||r.summary||'',imgs:ids},...(q.opNotes||[])].slice(0,20);
-  else q.docs=[{at:now(),by:S.uid||'',type:r.type||'other',date:r.date||'',title:r.title||'',summary:r.summary||'',english:r.english||'',imgs:ids},...(q.docs||[])].slice(0,60);
+  else q.docs=[{at:now(),by:S.uid||'',type:r.type||'other',phase:r.phase||'',date:r.date||'',title:r.title||'',summary:r.summary||'',english:r.english||'',imgs:ids},...(q.docs||[])].slice(0,60);
   log(q,'Added: '+(DOCT[r.type]||'Document'));save(q);toast((DOCT[r.type]||'Document')+' → '+(q.name||'patient'));
 }
 /* ===== AI help ===== */
@@ -1780,7 +1876,7 @@ function asstCard(){
   const n=all().filter(p=>alertsFor(p).length).length+(canIn()?inpts().filter(p=>wardAlerts(p).length).length:0);
   return `<div class="asst"><a class="asst-h" href="#aih"><span>✦ AI assistant</span>${n?`<span class="asst-n">${n} need attention ›</span>`:''}</a><div class="asst-b">
   ${document.body.classList.contains('nodock')?`<button data-asv="1" aria-label="Voice">${IC.mic}<span>Voice</span></button><label aria-label="Camera">${IC.cam1}<span>Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-asup hidden></label>`:''}
-  <label aria-label="Upload">${ICU}<span>Upload</span><input type="file" accept="image/*,video/*" multiple data-asup hidden></label>
+  <label aria-label="Upload">${ICU}<span>Upload</span><input type="file" accept="image/*,video/*,application/pdf" multiple data-asup hidden></label>
   <a href="#asst" aria-label="Chat">${ICC}<span>Chat</span></a></div></div>`;
 }
 const ASACT={open:'Open patient',or_list:'Add to operative list',admission_list:'Add to mission list',daily_summary:'Daily summary',discharge_summary:'Discharge summary',note:'Save note',ward_update:'Send ward update',admit:'Admit'};
@@ -1794,7 +1890,7 @@ function vAsst(){
   aihLoad();const ch=S.aihC.asst=S.aihC.asst||[],busy=S.aihBusy==='asst';
   app.innerHTML=`<div class="wa-top"><a href="#home" aria-label="Back">←</a><span class="wa-av" style="width:40px;height:40px;background:#5b3fd6;font-size:18px">✦</span><div style="flex:1;min-width:0"><div class="wa-ttl">AI assistant</div><div class="wa-sub">Orders · summaries · questions</div></div>${ch.length?'<button data-aihclr="asst" aria-label="Clear chat" style="font-size:14px">Clear</button>':''}</div>
   <div class="wa-chat aih-chat">${ch.map((x,mi)=>`<div class="wa-b wa-out">${esc(x.q)}</div><div class="wa-b wa-in"><span class="wa-nm">Dr. AI</span>${esc(x.a)}${(x.acts||[]).map((a,ai)=>{const p=all().find(y=>String(y.mrn||'')===String(a.mrn||''));const lbl=ASACT[a.type]||a.type,who=a.type==='daily_summary'?(a.mrns||[]).length+' patients':p?p.name+' · '+p.mrn:(a.mrn?'MRN '+a.mrn+' – not found':'');const dn=(x.done||[]).includes(ai);return `<div class="asact"><div><b>${esc(lbl)}</b>${who?`<div class="note">${esc(who)}${a.month?' · '+esc(monthName(a.month)):''}${a.op?' · '+esc(a.op):''}${a.unit?' · '+esc(a.unit.toUpperCase()):''}</div>`:''}</div>${dn?'<span class="note">✓ done</span>':`<button class="ok" data-asact="${mi}|${ai}" style="width:auto;margin:0;min-height:40px;padding:0 16px"${!p&&a.type!=='daily_summary'?' disabled':''}>${a.type==='open'?'Open':'Do it'}</button>`}</div>`}).join('')}</div>`).join('')}${busy?'<div class="wa-b wa-in"><span class="wa-nm">Dr. AI</span>working…</div>':''}${!ch.length&&!busy?'<div class="wa-day"><span>Give an order or ask – e.g. “summary for MRN 448812”, “add Sara to December operative list”</span></div>':''}</div>
-  <div class="wcomp has"><div class="wline"><div class="wpill"><textarea id="vtext" dir="auto" rows="1" placeholder="Message" aria-label="Order or question">${esc(S.draft.asst||'')}</textarea><label aria-label="Photo or video">${IC.cam1}<input type="file" accept="image/*,video/*" multiple data-asup hidden></label></div><button class="wgo${S.dictFor==='asst'?' live':''}" id="mic" data-key="asst" aria-label="Voice" style="display:flex!important">${IC.mic}</button><button class="wgo" data-asgo="1"${busy?' disabled':''} aria-label="Send" style="display:flex!important">${WSEND}</button></div></div>`;
+  <div class="wcomp has"><div class="wline"><div class="wpill"><textarea id="vtext" dir="auto" rows="1" placeholder="Message" aria-label="Order or question">${esc(S.draft.asst||'')}</textarea><label aria-label="Photo or video">${IC.cam1}<input type="file" accept="image/*,video/*,application/pdf" multiple data-asup hidden></label></div><button class="wgo${S.dictFor==='asst'?' live':''}" id="mic" data-key="asst" aria-label="Voice" style="display:flex!important">${IC.mic}</button><button class="wgo" data-asgo="1"${busy?' disabled':''} aria-label="Send" style="display:flex!important">${WSEND}</button></div></div>`;
   const sc='as'+ch.length+(busy?'b':'');if(S.aihScr!==sc){S.aihScr=sc;setTimeout(()=>scrollTo(0,document.body.scrollHeight),40)}
   if(S.asAuto){S.asAuto=0;setTimeout(()=>$('#mic')?.click(),150)}
 }
@@ -1938,6 +2034,7 @@ function vApprq(){if(!(isHead()||S.owner)){vHome();return}
   app.innerHTML=`<a class="back" href="#home">←</a><h2>🛡️ Approvals</h2>
   ${typeof vTeam==='function'?`<a class="tile" href="#team" style="margin-bottom:14px">${IC.find}<div><b>Team &amp; settings</b><span>${stp?stp+' account'+(stp>1?'s':'')+' waiting · ':''}people, roles, AI key</span></div></a>`:''}
   ${(()=>{const W=stPend();return `<h3 style="margin:6px 0 8px">People waiting <span class="note">${W.length}</span></h3>${W.length?W.map(([u,s])=>`<div class="card" style="padding:12px"><b style="font-size:18px">${esc(s.name||'')}</b><div class="note">${esc([s.username||s.email||'',s.at?'asked '+fmt(s.at):''].filter(Boolean).join(' · '))}</div><div class="note" style="margin:10px 0 4px">Approve as</div><div class="mchips">${ROLES.filter(r=>r!=='Head of department').map(r=>`<button data-stok="${esc(u)}|${esc(r)}">${esc(r)}</button>`).join('')}</div><button data-stno="${esc(u)}" style="margin:10px 0 0;color:var(--red)">Reject</button></div>`).join(''):'<div class="card empty" style="padding:16px">No one waiting</div>'}`})()}
+  ${(()=>{const W=rmPend();return `<h3 style="margin:16px 0 8px">Patients to remove <span class="note">${W.length}</span></h3>${W.length?W.map(p=>`<div class="card" style="padding:12px"><a href="#j-${esc(p.id)}" style="color:inherit;text-decoration:none"><b style="font-size:18px"><bdi>${esc(p.name||'Unnamed')}</bdi></b> <span class="note">· MRN ${esc(p.mrn||'–')}</span></a><div class="note">${esc(dxS(p)||'')}</div><div class="note">Asked by ${esc(nameOf(p.rmReq.by))} · ${esc(fmt(p.rmReq.at))}${p.rmReq.why?' · “'+esc(p.rmReq.why)+'”':''}</div><div class="row" style="margin:10px 0 0;flex-wrap:nowrap"><button data-rmyes="${esc(p.id)}" style="flex:1;margin:0;color:var(--red)">🗑 Remove</button><button class="ok" data-rmno="${esc(p.id)}" style="flex:1;margin:0">Keep</button></div></div>`).join(''):'<div class="card empty" style="padding:16px">No requests</div>'}`})()}
   <h3 style="margin:16px 0 8px">New apps waiting <span class="note">${P.length}</span></h3>
   ${P.length?P.map(a=>`<div class="card" style="padding:12px"><div class="apcard" style="margin:0 0 8px"><span class="ios-ic" style="background:${esc(a.color||'#475569')};width:52px;height:52px;font-size:26px;border-radius:13px;flex:none">${esc(a.icon||'📌')}</span><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><div class="note">${esc(a.desc||'')}</div><div class="note">By ${esc(nameOf(a.by))} · ${esc(fmt(a.upd||a.at))} · ${apMatch(a).length} patients now</div></div></div>
     <div class="note" style="margin:0 0 6px">${rl(a)}${a.report?'<br>Summary: '+esc(a.report):''}</div>
@@ -1954,20 +2051,25 @@ function adSug(r,p){const t=r.type,fix={scan:['img','radiology images'],cardex:[
   if(/^\d{4}-\d{2}-\d{2}$/.test(opd)&&/^\d{4}-\d{2}-\d{2}$/.test(dt))return dt>=opd?{d:'post',why:'Dated after the operation ('+fmt(opd)+')'}:{d:'pre',why:'Dated before the operation ('+fmt(opd)+')'};
   if(ADN[r.where])return{d:r.where,why:'Suggested from what the paper says'};
   return{d:'pre',why:p?.stage==='operated'?'Suggested from what the paper says':'Patient has not been operated yet'}}
-function adAct(it){const ph=it.dest,t=it.d.r.type,p=it.pid&&S.pts[it.pid];return ph==='pre'?(t==='clinic_history'?'history':'docs'):ph==='op'?'op':ph==='post'?((t==='cardex'||p?.inpt?.active)&&canIn()?'ward':'docs'):ph==='path'?'path':ph==='img'?'img':ph==='dis'?'dis':'duty'}
+const SUBS={pre:[['hist','History & examination'],['inv','Investigations & reports']],post:[['ward','Ward · cardex'],['inv','Investigations & reports']]};
+function subDef(it){const t=it.d.r.type,p=it.pid&&S.pts[it.pid];return it.dest==='pre'?(t==='clinic_history'?'hist':'inv'):it.dest==='post'?((t==='cardex'||p?.inpt?.active)?'ward':'inv'):''}
+function adAct(it){const ph=it.dest,t=it.d.r.type,p=it.pid&&S.pts[it.pid],sb=it.sub||subDef(it),ph0=!(it.d.imgs||[]).length;return ph==='pre'?(sb==='hist'&&!ph0?'history':'docs'):ph==='op'?'op':ph==='post'?(sb==='ward'&&canIn()&&!ph0?'ward':'docs'):ph==='path'?'path':ph==='img'?'img':ph==='dis'?'dis':'duty'}
 function adPlanCard(it,k){const p=it.pid&&S.pts[it.pid],r=it.d.r;
   const who=p?`<div class="adwho ok"><div style="flex:1;min-width:0"><b><bdi>${esc(p.name||'Unnamed')}</bdi></b> <span class="note">· MRN ${esc(p.mrn||'')}</span><div class="note">${esc([dxS(p),p.inpt?.active?'🛏 '+inTag(p):'Registered'].filter(Boolean).join(' · '))}</div></div><button data-adpk="${k}">Change</button></div>`
    :it.mrn?`<div class="adwho new"><div style="flex:1;min-width:0"><b>New patient</b><div class="note">${it.name?'<bdi>'+esc(it.name)+'</bdi> · ':''}MRN ${esc(it.mrn)} – not registered, will be added</div></div><button data-adpk="${k}">Change</button></div>`
    :`<div class="adwho no"><div style="flex:1;min-width:0"><b>Patient not recognised</b><div class="note">${it.name?'Name read: <bdi>'+esc(it.name)+'</bdi> · ':''}choose the patient or type the MRN</div></div><button data-adpk="${k}">🔍 Find</button></div><div class="row" style="flex-wrap:nowrap;margin:6px 0 0"><input id="admr-${k}" inputmode="numeric" placeholder="MRN for a new patient" style="flex:1;margin:0"><button data-admr="${k}" style="width:auto;margin:0">Use</button></div>`;
-  const dests=ADD;
-  return `<div class="card adpl"><div class="thumbs" style="margin:0 0 8px">${it.d.imgs.map((x,i)=>`<div><img src="${x.url}" alt="Page ${i+1}"></div>`).join('')}</div>
-  <div class="note" style="margin:0 0 2px">Patient</div>${who}
-  <div class="note" style="margin:10px 0 2px">This is</div><div><b>${esc(ADT[r.type]||'Document')}</b>${r.date?' · '+esc(fmt(r.date)):''}${r.title?' – '+esc(r.title):''}</div>${r.summary?`<div class="note" style="margin-top:2px;white-space:pre-wrap">${esc(String(r.summary).split('\n').slice(0,3).join('\n'))}</div>`:''}
-  <div class="adsug">✦ Suggested: <b>${esc(ADN[it.sug?.d||adDef(r.type)])}</b>${it.sug?.why?` <span class="note">– ${esc(it.sug.why)}</span>`:''}</div><div class="note" style="margin:8px 0 4px">Add it to</div><div class="adch">${dests.map(([d,n])=>`<button data-addst="${k}" data-v="${d}" class="${it.dest===d?'on':''}">${d===(it.sug?.d)?'✦ ':''}${esc(n)}</button>`).join('')}</div>
-  ${it.busy?'<div class="note" style="margin-top:10px">Filing…</div>':`<div class="row" style="flex-wrap:nowrap;margin:12px 0 0"><button class="ok" data-adok="${k}" style="flex:2;margin:0">✓ OK${!p&&it.mrn&&!['history','duty','ward'].includes(adAct(it))?' – add patient & file':' – add'}</button><button data-adskip="${k}" style="flex:1;margin:0">Skip</button></div>`}</div>`}
-function adPlanHtml(){const P=S.adPlan||[];if(!P.length)return '';
-  return `<h3 style="margin:4px 0 8px">Check and confirm <span class="note">${P.length}</span></h3>${P.map(adPlanCard).join('')}${P.length>1&&!P.some(x=>x.busy)?`<button class="ok" data-adall="1" style="font-size:19px">✓ OK all ${P.length}</button>`:''}`}
-async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return false;const act=adAct(it);
+  const dests=ADD,top=`<div class="card adpl">${it.d.imgs.length?`<div class="thumbs" style="margin:0 0 8px">${it.d.imgs.map((x,i)=>`<div>${tImg(x,'Page '+(i+1))}</div>`).join('')}</div>`:`<div class="note" style="margin:0 0 8px;white-space:pre-wrap;color:var(--ink)">🎙 “${esc(String(it.d.note||r.english||'').slice(0,220))}”</div>`}`;
+  if(!it.pok)return top+`<div class="note" style="margin:0 0 2px">Step 1 of 2 · Is this the right patient?</div>${who}${p||it.mrn?`<div class="row" style="flex-wrap:nowrap;margin:12px 0 0"><button class="ok" data-adpok="${k}" style="flex:2;margin:0">✓ Name & MRN correct</button><button data-adskip="${k}" style="flex:1;margin:0">Skip</button></div>`:`<div class="row" style="margin:10px 0 0"><button data-adskip="${k}" style="margin:0">Skip</button></div>`}</div>`;
+  return top+`<div class="note" style="margin:0 0 2px">Patient ✓</div>${who}
+  <div class="note" style="margin:10px 0 2px">Step 2 of 2 · This is</div><div><b>${esc(ADT[r.type]||'Document')}</b>${r.date?' · '+esc(fmt(r.date)):''}${r.title?' – '+esc(r.title):''}</div>${r.summary?`<div class="note" style="margin-top:2px;white-space:pre-wrap">${esc(String(r.summary).split('\n').slice(0,3).join('\n'))}</div>`:''}
+  ${it.sug?`<div class="adsug">✦ Suggested: <b>${esc(ADN[it.sug.d])}</b>${it.sug.why?` <span class="note">– ${esc(it.sug.why)}</span>`:''}</div>`:'<div class="adsug">❓ I could not tell what this is – choose where it goes</div>'}<div class="note" style="margin:8px 0 4px">Add it to</div><div class="adch">${dests.map(([d,n])=>`<button data-addst="${k}" data-v="${d}" class="${it.dest===d?'on':''}">${d===(it.sug?.d)?'✦ ':''}${esc(n)}</button>`).join('')}</div>${SUBS[it.dest]?`<div class="note" style="margin:8px 0 4px">Where in ${esc(ADN[it.dest])}?</div><div class="adch">${SUBS[it.dest].map(([v,n])=>`<button data-adsub="${k}" data-v="${v}" class="${(it.sub||subDef(it))===v?'on':''}">${esc(n)}</button>`).join('')}</div>`:''}
+  ${it.busy?'<div class="note" style="margin-top:10px">Filing…</div>':`<div class="row" style="flex-wrap:nowrap;margin:12px 0 0"><button class="ok" data-adok="${k}" style="flex:2;margin:0"${it.dest?'':' disabled'}>${!it.dest?'Choose where it goes':'✓ OK'+(!p&&it.mrn&&!['history','duty','ward'].includes(adAct(it))?' – add patient & file':' – add')}</button><button data-adskip="${k}" style="flex:1;margin:0">Skip</button></div>`}</div>`}
+function adPlanHtml(){const P=S.adPlan||[],bg=S.bgN||0;if(!P.length)return bg?`<div class="card empty" style="padding:14px">⏳ Filing ${bg} in the background – you can carry on</div>`:'';
+  return `${bg?`<div class="note" style="margin:0 0 6px">⏳ Filing ${bg} in the background…</div>`:''}<h3 style="margin:4px 0 8px">Check and confirm <span class="note">${P.length}</span></h3>${P.map(adPlanCard).join('')}${P.length>1&&!P.some(x=>x.busy||!x.pok||!x.dest)?`<button class="ok" data-adall="1" style="font-size:19px">✓ OK all ${P.length}</button>`:''}`}
+const FULLRD=(n,ty)=>`These ${n} photos are pages of ONE medical document (${ADT[ty]||'document'}) of a surgical patient (Arabic or English).${HWR}
+Return ONLY JSON {"date":"YYYY-MM-DD","title":"short","summary":"2-4 short English lines, abnormal results first","english":"faithful English transcription","specimen":"","histology":"","ptnm":"","margins":"","nodes":""}`;
+function bgJob(it,fn,msg){S.bgN=(S.bgN||0)+1;render(1);Promise.resolve().then(fn).then(()=>{toast('✓ '+msg);if(!S.cfBatch)setTimeout(cfGo,60)}).catch(e=>{it.busy=0;it.err=1;S.adPlan=[...(S.adPlan||[]),it];toast('Could not file – '+aiErr(e))}).finally(()=>{S.bgN=Math.max(0,(S.bgN||1)-1);render(1)})}
+async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return false;if(!it.dest){toast('Choose where it goes');return false}const act=adAct(it);
   if(!it.pid&&!it.mrn&&!['history','ward'].includes(act)){toast('Choose the patient first');return false}
   it.busy=1;render(1);let goTo='';
   try{
@@ -1975,11 +2077,13 @@ async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return f
     else if(act==='img'){let pid=it.pid;if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
       const ids=[];for(const x of it.d.imgs){try{ids.push((await S.assets.upload(x.blob||await (await fetch(x.url)).blob())).id)}catch(e){}}
       const q=clone(S.pts[pid]);q.media=[...(q.media||[]),...ids.map(i=>({id:i,type:'image/jpeg',kind:'Images',title:it.d.r.title||'',at:now(),by:S.uid||''}))];log(q,'Images added: '+(it.d.r.title||ids.length+' image'+(ids.length>1?'s':'')));save(q);goTo='#f-'+pid;S.phf='Images'}
-    else if(act==='ward'){if(it.pid){await wallRun(it.pid,it.d.imgs);goTo='#j-'+it.pid}else{S.imgs.inew=it.d.imgs;S.draft.inew='';await inptAI('inew')}}
+    else if(act==='ward'&&it.pid&&it.d.imgs.length){const pid=it.pid;S.adPlan=S.adPlan.filter(x=>x!==it);bgJob(it,()=>wallRun(pid,it.d.imgs),'Cardex read – '+(S.pts[pid]?.name||''));goTo='#j-'+pid}
+    else if(act==='ward'&&it.d.imgs.length){S.imgs.inew=it.d.imgs;S.draft.inew='';await inptAI('inew')}
     else{let pid=it.pid;
       if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();if(it.name)p.by.name=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
       const t=it.d.r.type,ty=act==='path'?'pathology':act==='op'?'operative_note':act==='dis'?'discharge':(['pathology','operative_note','cardex','clinic_history','orders','id','discharge'].includes(t)?'other':t);
-      await adFile(pid,{...it.d,r:{...it.d.r,type:ty,phase:it.dest}});goTo='#p-'+pid}
+      S.adPlan=S.adPlan.filter(x=>x!==it);
+      bgJob(it,async()=>{let r={...it.d.r};if(it.d.lite&&it.d.blobs?.length&&S.sample){const f=await S.sample.json(FULLRD(it.d.blobs.length,ty),{modelTier:'default',images:it.d.blobs});r={...r,...f,title:f.title||r.title,date:f.date||r.date}}await adFile(pid,{...it.d,r:{...r,type:ty,phase:it.dest}})},(ADN[it.dest]||'Filed')+' – '+(S.pts[pid]?.name||''));goTo='#p-'+pid}
     S.adPlan=S.adPlan.filter(x=>x!==it);
   }catch(e){it.busy=0;toast(aiErr(e))}
   if(!batch){toast('Added to '+(ADN[it.dest]||'patient'));if(goTo&&!(S.adPlan||[]).length)location.hash=goTo;else render(1);setTimeout(cfGo,60)}
@@ -2312,7 +2416,7 @@ function render(force){if(S.hdrag)return;dockSync();
   else if(h==='mkapp')vMkApp();
   else if(h==='apprq')vApprq();
   else if(h==='fulist')vFuList();
-  else({fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
+  else({mine:vMine,fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
   if(S.db)fillImgs();
   if(!canMed()){app.querySelectorAll('[data-f]').forEach(el=>{if(!ADMIN_F.includes(el.dataset.f))el.disabled=true});app.querySelectorAll('[data-pickf],[data-inl]').forEach(el=>el.disabled=true);app.querySelectorAll('[data-rminv],[data-invdel],[data-conf],#del,[data-pk="stage"],[data-up]').forEach(el=>{if(el.tagName==='INPUT')el.closest('label')?.remove();else el.remove()})}
   if(S.cov&&S.pts[S.cov])app.insertAdjacentHTML('beforeend',covHtml());
@@ -2333,11 +2437,13 @@ document.addEventListener('click',e=>{
   const pk=t.closest('[data-pspick]');if(pk){const p=S.pts[pk.dataset.pspick],r=$('#psr');if(p&&r)r.innerHTML=pbCf(p,`data-psok="${esc(p.id)}"`,'data-psback="1"');return}
   const pok=t.closest('[data-psok]');if(pok){const cb=S.psCb;S.psCb=null;closeSheet();if(cb)cb(pok.dataset.psok);return}
   if(t.closest('[data-psback]')){psRun();return}
-  const apb=t.closest('[data-adpk],[data-admr],[data-addst],[data-adok],[data-adskip],[data-adall]');if(apb){const d=apb.dataset,k=+(d.adpk??d.admr??d.addst??d.adok??d.adskip??0),it=(S.adPlan||[])[k];
+  const apb=t.closest('[data-adpk],[data-admr],[data-addst],[data-adsub],[data-adok],[data-adskip],[data-adall],[data-adpok]');if(apb){const d=apb.dataset,k=+(d.adpk??d.admr??d.addst??d.adsub??d.adok??d.adskip??d.adpok??0),it=(S.adPlan||[])[k];
+    if(d.adpok!==undefined&&it){const key=it.pid||it.mrn;for(const x of S.adPlan)if(x===it||(key&&(x.pid||x.mrn)===key))x.pok=1;render(1);return}
     if(d.adall)return adGoAll();if(!it)return;
-    if(d.adpk!==undefined){psSheet('Whose document is this?',it.mrn||it.name||'',id=>{const p=S.pts[id];if(!p)return;it.pid=id;it.mrn=String(p.mrn||'');it.name=p.name||'';it.sug=adSug(it.d.r,p);it.dest=it.sug.d;render(1)});return}
-    if(d.admr!==undefined){const v=pbDig($('#admr-'+k)?.value);if(v.length<3){toast('Type the MRN');return}const ex=all().find(x=>pbDig(x.mrn)===v);it.pid=ex?.id||'';it.mrn=ex?String(ex.mrn):v;if(ex)it.name=ex.name||it.name;it.sug=adSug(it.d.r,ex);it.dest=it.sug.d;render(1);return}
-    if(d.addst!==undefined){it.dest=d.v;render(1);return}
+    if(d.adpk!==undefined){psSheet('Whose document is this?',it.mrn||it.name||'',id=>{const p=S.pts[id];if(!p)return;it.pid=id;it.mrn=String(p.mrn||'');it.name=p.name||'';it.sug=adSug(it.d.r,p);it.dest=it.sug.d;it.pok=1;render(1)});return}
+    if(d.admr!==undefined){const v=pbDig($('#admr-'+k)?.value);if(v.length<3){toast('Type the MRN');return}const ex=all().find(x=>pbDig(x.mrn)===v);it.pid=ex?.id||'';it.mrn=ex?String(ex.mrn):v;if(ex)it.name=ex.name||it.name;it.sug=adSug(it.d.r,ex);it.dest=it.sug.d;it.pok=1;render(1);return}
+    if(d.addst!==undefined){it.dest=d.v;it.sub='';render(1);return}
+    if(d.adsub!==undefined){it.sub=d.v;render(1);return}
     if(d.adskip!==undefined){S.adPlan.splice(k,1);render(1);return}
     if(d.adok!==undefined){adGo(k);return}}
   if(t.closest('[data-fudayx]')){S.fuday='';render(1);return}
@@ -2348,8 +2454,16 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-clpk]')){pick('Show patients of',[['all','All programs'],...PROGS],PN[S.clf]?S.clf:'all',v=>{S.clf=v;render(1)});return}
   const clb=t.closest('[data-clf]');if(clb){S.clf=clb.dataset.clf;render(1);return}
   const flp=t.closest('[data-fulp]');if(flp){S.fulp=flp.dataset.fulp;if(location.hash==='#fulist'){e.preventDefault();render(1)}return}
+  const ps1=t.closest('[data-progset]');if(ps1){const [id,k]=ps1.dataset.progset.split('|');const q=clone(S.pts[id]);if(!q)return;if(k==='auto'){delete q.progMan;q.prog=progSug(q)||q.prog||'gen'}else{q.prog=k;q.progMan=1}log(q,'Program: '+(PN[q.prog]||q.prog));save(q);toast('Program: '+(PN[q.prog]||''));S.dsk={...(S.dsk||{}),[id]:''};dotSheet(id);return}
+  const prm=t.closest('[data-prm]');if(prm){rmAsk(prm.dataset.prm);return}
+  const prmok=t.closest('[data-prmok]');if(prmok){const id=prmok.dataset.prmok,p=S.pts[id],why=($('#rmwhy')?.value||'').trim();if(!p)return;closeSheet();if(isHead()){delP(id);toast('Patient removed');if(location.hash.includes(id))location.hash='#home';else render(1)}else{const q=clone(p);q.rmReq={by:S.uid||'',at:now(),why};log(q,'Removal requested');save(q);toast('Request sent to the head of department');render(1)}return}
+  const rmy=t.closest('[data-rmyes]');if(rmy){if(!isHead())return;const id=rmy.dataset.rmyes;if(!rmy.dataset.sure){rmy.dataset.sure=1;rmy.textContent='Tap again to delete';return}delP(id);toast('Patient removed');render(1);return}
+  const rmn=t.closest('[data-rmno]');if(rmn){if(!isHead())return;const q=clone(S.pts[rmn.dataset.rmno]);if(!q)return;delete q.rmReq;log(q,'Removal request rejected');save(q);toast('Kept – request rejected');render(1);return}
+  const unm=t.closest('[data-unmine]');if(unm){const q=clone(S.pts[unm.dataset.unmine]);if(!q)return;q.mine=(q.mine||[]).filter(u=>u!==S.uid);q.unmine=[...new Set([...(q.unmine||[]),S.uid])];save(q);toast('Removed from My patients');render(1);return}
   const pmn=t.closest('[data-pmine]');if(pmn){const q=clone(S.pts[pmn.dataset.pmine]);if(!q)return;const m=new Set(q.mine||[]),u=new Set(q.unmine||[]);if(m.has(S.uid)){m.delete(S.uid);u.add(S.uid);toast('Removed from My patients')}else{m.add(S.uid);u.delete(S.uid);toast('Added to My patients')}q.mine=[...m];q.unmine=[...u];S.sys=1;save(q);S.sys=0;closeSheet();render(1);return}
-  const pad=t.closest('[data-padd]');if(pad){const p=S.pts[pad.dataset.padd];if(!p)return;S.pb={...(S.pb||{}),ad:{q:'',ok:1,id:p.id,mrn:String(p.mrn||'')}};S.draft.admrn=String(p.mrn||'');closeSheet();if(location.hash==='#adata')render(1);else location.hash='#adata';return}
+  const pad=t.closest('[data-padd]');if(pad){padSheet(pad.dataset.padd);return}
+  const pads=t.closest('[data-pads]');if(pads){const [id,sec]=pads.dataset.pads.split('|');padGo(id,sec);return}
+  const pdu=t.closest('[data-pduty]');if(pdu){dutyFor(pdu.dataset.pduty);return}
   const ivd=t.closest('[data-invdel]');if(ivd){const b=ivd;if(!canMed())return;if(!b.dataset.sure){b.dataset.sure=1;if(b.classList.contains('ib'))b.textContent='✓?';else b.textContent='Tap again to delete';b.style.color='#fff';b.style.background='var(--red)';setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.classList.contains('ib')?'🗑':'🗑 Delete';b.style.background='';b.style.color='var(--red)'}},4000);return}
     const p0=S.pts[b.dataset.pid];if(!p0)return;const p=clone(p0),i=(p.inv||[]).find(x=>x.id===b.dataset.invdel);p.inv=(p.inv||[]).filter(x=>x.id!==b.dataset.invdel);if(i)log(p,'Removed: '+invName(i));save(p);toast('Deleted: '+(i?invName(i):'request'));render(1);return}
   const pbb=t.closest('[data-pbpick],[data-pbok],[data-pbno],[data-pbx],[data-pbnew],[data-pbmic]');if(pbb){pbClick(pbb);return}
@@ -2461,7 +2575,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.dread)return dRead();
   if(b.dataset.dadd)return dAdd();
   if(b.dataset.dinv)return invDetail(S.nd2.pid,b.dataset.dinv);
-  if(b.dataset.dfin){S.nd2={step:1};S.draft.duty='';location.hash='#out';toast('Duties saved');return}
+  if(b.dataset.dfin){const fr=S.nd2?.from;S.nd2={step:1};S.draft.duty='';if(S.pb)S.pb.duty=null;location.hash=fr||'#out';toast('Duties saved');return}
   if(b.dataset.svf){S.svf=b.dataset.svf;render(1);return}
   if(b.dataset.svh){S.svh=(S.svh||90)>90?90:365;render(1);return}
   if(b.dataset.svmake){if(!canMed())return noMed();return svPlanSheet(b.dataset.svmake)}
@@ -2516,6 +2630,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.ask)return askDr(b.dataset.ask);
   if(b.dataset.wask){const k='ip:'+b.dataset.wask,q=($('#vtext')?.value||'').trim();S.draft[k]='';return askDr(b.dataset.wask,q)}
   if(b.dataset.wsheet)return waSheet(b.dataset.wsheet);
+  if(b.dataset.wst){const [i2,k2]=b.dataset.wst.split('|');return waSheet(i2,k2)}
   if(b.dataset.wsug){const k='ip:'+b.dataset.wsug,q=($('#vtext')?.value||'').trim();S.draft[k]='';return askDr(b.dataset.wsug,q,true)}
   if(b.dataset.wtab){S.wtab=b.dataset.wtab;render(1);return}
   if(b.dataset.wrmic){const id=b.dataset.wrmic,k='ip:'+id,d=S.dict;if(S.dictFor===k){d?.stop().catch(()=>{});return}S.ai[k]={};S.wrow=id;if(!d){render(1);setTimeout(()=>$('#vtext')?.focus(),60);return}S.dictFor=k;d.start().catch(()=>{S.dictFor=null;S.dict=null;render(1);setTimeout(()=>$('#vtext')?.focus(),80)});render(1);return}
@@ -2557,6 +2672,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.jt){const [id,k]=b.dataset.jt.split('|');S.jt=S.jt||{};S.jt[id]=k;if(location.hash!=='#j-'+id)location.hash='#j-'+id;else{scrollTo(0,0);render(1)}return}
   if(b.dataset.opsave)return opAI(b.dataset.opsave);
   if(b.dataset.adgo)return adataAI();
+  if(b.dataset.adfgo)return adFixGo();
   if(b.dataset.advx){S.adVid=[];render(1);return}
   if(b.dataset.admic){const d=S.dict;S.draft.admrn=$('#admrn')?.value||'';if(!d){$('#admrn')?.focus();return}if(S.dictFor==='admrn'){d.stop().catch(()=>{});return}S.dictFor='admrn';b.classList.add('live');d.start().catch(()=>{S.dictFor=null;S.dict=null;b.classList.remove('live');$('#admrn')?.focus()});return}
   if(b.dataset.adp){const [qi,id]=b.dataset.adp.split('|');const d=S.adq.splice(+qi,1)[0];if(d)adFile(id,d).then(()=>render(1));render(1);return}
@@ -2624,7 +2740,7 @@ document.addEventListener('click',e=>{
   if(b.id==='vgo')return runAI(id,b.dataset.ctx);
   if(b.id==='vapply')return applyAI(id);
   if(b.id==='vdiscard'){delete S.ai[id];render(1);return}
-  if(b.id==='del'){if(b.dataset.sure){delP(id);location.hash='#home';toast('Deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete permanently';b.style.color='var(--red)'}}
+  if(b.id==='del'){if(!isHead())return;if(b.dataset.sure){delP(id);location.hash='#home';toast('Deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete permanently';b.style.color='var(--red)'}}
 });
 function invDetail(id,type){
   const d=IV[type],o=d[3]||{};S.nd={type,reg:[],con:'',txt:''};
@@ -2645,7 +2761,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;if(t.dataset.up!==undefined){upload(t.files);t.value='';return}
   if(!canMed()){if(t.dataset.up!==undefined||t.dataset.vimg!==undefined&&location.hash!=='#new'||(t.dataset.ivimg&&t.dataset.ivimg!=='inew'&&!t.dataset.ivimg.startsWith('ip:'))||(t.dataset.rep&&roleOf()!=='Radiologist')||(t.dataset.f&&!ADMIN_F.includes(t.dataset.f))){t.value='';noMed();render(1);return}}
-  if(t.dataset.asup!==undefined){const fs=[...t.files];t.value='';if(!fs.length)return;const im=fs.filter(f=>/^image\//.test(f.type)),vd=fs.filter(f=>/^video\//.test(f.type));if(im.length)addImgs('adata',im);if(vd.length)S.adVid=[...(S.adVid||[]),...vd];if(location.hash!=='#adata')location.hash='#adata';else render(1);if(im.length)setTimeout(()=>{if(S.sample&&!S.adst?.busy)adataAI();else adPeek()},200);return}
+  if(t.dataset.asup!==undefined){const fs=[...t.files];t.value='';if(!fs.length)return;if(location.hash!=='#adata')S.adFix=null;const im=fs.filter(f=>/^image\//.test(f.type)||(S.pdfOK&&f.type==='application/pdf')),vd=fs.filter(f=>/^video\//.test(f.type));if(im.length)addImgs('adata',im);if(vd.length)S.adVid=[...(S.adVid||[]),...vd];if(location.hash!=='#adata')location.hash='#adata';else render(1);if(im.length)setTimeout(()=>{if(S.sample&&!S.adst?.busy)adataAI();else adPeek()},200);return}
   if(t.dataset.mfimg){const f=t.files[0];t.value='';return mfImg(t.dataset.mfimg,f)}
   if(t.dataset.wrimg){const id=t.dataset.wrimg,k='ip:'+id,fs=[...t.files].filter(f=>/^image\//.test(f.type));t.value='';closeSheet();if(!fs.length)return;if(S.wrow&&S.wrow!==id){S.wrow=null}S.imgs[k]=[...(S.imgs[k]||[]),...fs.slice(0,30).map(f=>({blob:f,url:URL.createObjectURL(f)}))];if(S.wrow===id){render(1);return}inptAI(k).then(()=>{if(!S.ai[k]?.err)toast('Updated: '+(S.pts[id]?.name||''))});return}
   if(t.dataset.invvid||t.dataset.wvid){const f=t.files[0];t.value='';if(!f)return;const pid=t.dataset.pid||t.dataset.wvid;
@@ -2694,6 +2810,12 @@ document.addEventListener('touchmove',e=>{if(!SW)return;const dx=e.touches[0].cl
 document.addEventListener('touchend',e=>{if(!SW)return;const s=SW;SW=null;const dx=(e.changedTouches[0]?.clientX||0)-s.x;swInd(0);if(s.ok&&dx>90&&Date.now()-s.t<900)goBack()},{passive:true});
 document.addEventListener('touchcancel',()=>{SW=null;swInd(0)});
 function swInd(v){let el=document.getElementById('swb');if(!el){if(!v)return;el=document.createElement('div');el.id='swb';el.textContent='‹';document.body.appendChild(el)}el.style.opacity=v;el.style.transform=`translate(${-40+v*56}px,-50%)`;if(!v)setTimeout(()=>{if(el.style.opacity==='0')el.remove()},200)}
+
+S.nav=[location.hash||'#home'];
+addEventListener('hashchange',()=>{const h=location.hash||'#home',N=S.nav;if(N.length>1&&N[N.length-2]===h)N.pop();else if(N[N.length-1]!==h)N.push(h);if(N.length>40)N.shift()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.back,.wa-top > a[href]');if(!a)return;const href=a.getAttribute('href')||'',cur=location.hash||'#home';if(!href.startsWith('#'))return;
+  const N=S.nav||[],FORM=/^#(adata|new|duty|mkapp)$/;let i=N.length-2;while(i>=0&&(FORM.test(N[i])||N[i]===cur))i--;
+  const t=i>=0?N[i]:href;e.preventDefault();e.stopPropagation();S.nav=N.slice(0,Math.max(i,0));if(t===cur){render(1);return}location.hash=t},true);
 function goBack(){
   if(document.getElementById('sheet')?.innerHTML.trim()){try{closeSheet()}catch(_){}return}
   if(S.cedit||S.pedit||S.dedit){S.cedit=null;S.pedit=null;S.dedit=null;render(1);return}
@@ -2735,6 +2857,7 @@ document.addEventListener('touchmove',e=>{if(HP&&HP.drag)e.preventDefault()},{pa
 const hpEnd=()=>{if(!HP)return;clearTimeout(HP.t);const dr=HP.drag,hk=String(HP.el?.dataset?.hk||'');if(dr&&HP.fresh&&!HP.mv&&hk.startsWith('app:')){HP.el.classList.remove('drag');HP=null;S.hdrag=0;S.hedit=0;document.querySelector('.iosw')?.classList.remove('jig');S.hskip=Date.now();setTimeout(()=>apDelSheet(hk.slice(4)),380);return}if(dr){HP.el.classList.remove('drag');LS.set('ppp-home',[...document.querySelectorAll('.ios-grid .ios-app:not(.ios-add)')].map(x=>x.dataset.hk))}HP=null;S.hdrag=0;if(dr)setTimeout(()=>render(1),30)};
 document.addEventListener('pointerup',hpEnd);document.addEventListener('pointercancel',hpEnd);
 addEventListener('hashchange',e=>{S.hedit=0;S.hdrag=0;HP=null;},true);
+addEventListener('hashchange',e=>{const o=(String(e?.oldURL||'').split('#')[1]||'');if(o==='adata'&&location.hash!=='#adata'&&!S.adst?.busy)S.adFix=null;if(o==='duty'&&location.hash!=='#duty'&&S.nd2?.from){S.nd2={step:1};if(S.pb)S.pb.duty=null}});
 addEventListener('hashchange',e=>{if(S.pfull&&location.hash!=='#p-'+S.pfull)S.pfull=null;const _old=(String(e?.oldURL||'').split('#')[1]||'');if(_old==='adata'&&location.hash!=='#adata'&&!S.adst?.busy){(S.imgs.adata||[]).forEach(x=>{try{URL.revokeObjectURL(x.url)}catch(_){}});delete S.imgs.adata;S.adVid=[];S.adPeek=null;S.draft.admrn='';if(S.pb)S.pb.ad=null;S.draft.adata='';S.adst={};S.adq=[]}if(_old==='new'&&location.hash!=='#new'&&!S.ai.new?.busy){(S.imgs.new||[]).forEach(x=>{try{URL.revokeObjectURL(x.url)}catch(_){}});delete S.imgs.new;S.draft.new=''}const hh=location.hash;if(!/^#(ip|j|aih|[phlsfut])-/.test(hh)&&!['#new','#duty','#inew','#adata',''].includes(hh))S.lastList=hh;closeSheet();scrollTo(0,0);render(1)});
 async function upload(files){
   const id=cur();if(!id||!S.assets)return;
@@ -2773,14 +2896,53 @@ const b64=async b=>(await toURL(b)).split(',')[1];
 async function gem(prompt,opts={}){
   const key=S.cfg.key,model=S.cfg.model||'gemini-3.8-flash';if(!key)throw{code:'nokey',message:'AI key not set – the admin adds it in Team'};
   const parts=[{text:prompt}];for(const b of opts.images||[])parts.push({inline_data:{mime_type:b.type||'image/jpeg',data:await b64(b)}});
-  const body={contents:[{role:'user',parts}]};if(opts.json)body.generationConfig={responseMimeType:'application/json'};
+  const body={contents:[{role:'user',parts}]};if(opts.json)body.generationConfig={responseMimeType:'application/json'};if(opts.fast&&!S.noFast)body.generationConfig={...(body.generationConfig||{}),thinkingConfig:{thinkingLevel:'low'}};
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));
+  if(!r.ok&&r.status===400&&opts.fast&&!S.noFast&&/thinking/i.test(j.error?.message||'')){S.noFast=1;return gem(prompt,opts)}
   if(!r.ok)throw{code:r.status===429?'rate_limited':'error',message:j.error?.message||('HTTP '+r.status)};
   return{text:(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')};
 }
 const AI=Object.assign((p,o)=>gem(p,o),{json:async(p,o)=>{const {text}=await gem(p,{...o,json:true});return JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))}});
+async function toWav(blob){const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OC)return blob;
+  try{const ctx=new AC(),buf=await blob.arrayBuffer(),ab=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});try{ctx.close()}catch(e){}
+    const sr=16000,n=Math.max(1,Math.ceil(ab.duration*sr)),oc=new OC(1,n,sr),src=oc.createBufferSource();src.buffer=ab;src.connect(oc.destination);src.start(0);
+    const out=await new Promise((res,rej)=>{oc.oncomplete=e=>res(e.renderedBuffer);const p=oc.startRendering();if(p&&p.then)p.then(res,rej)});
+    const d=out.getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+    w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+    for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+    return new Blob([v],{type:'audio/wav'})}catch(e){return blob}}
 function makeDict(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition,MR=window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;
+  if(!R&&!MR)return null;
+  const h={p:()=>{},f:()=>{},s:()=>{}};let rec=null,mr=null,stream=null,tick=null,busy=false,useG=false;
+  const mm=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  const done=()=>{clearInterval(tick);tick=null;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}stream=null;mr=null};
+  async function gStart(res,rej){
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){rej({code:'not_granted'});return}
+    const parts=[];mr=new MediaRecorder(stream,mm?{mimeType:mm}:undefined);const t0=Date.now();
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+    mr.onstop=async()=>{const type=(mr&&mr.mimeType)||mm||'audio/mp4';done();const blob=new Blob(parts,{type:type.split(';')[0]});
+      if(blob.size<1200||Date.now()-t0<700){h.s({state:'idle'});return}
+      busy=true;h.p({text:'✍️ Writing it out…'});
+      try{const au=await toWav(blob);const r=await gem(`Transcribe this voice dictation by a surgeon at Cairo University (Egyptian Arabic, English, or both mixed, with medical terms).
+Write exactly what was said, in clear English – translate any Arabic into English. Keep every number, drug name, dose, unit, MRN, bed and lab value exactly; write numbers as digits (e.g. "Hb 9.2", "drain 50 ml serous", "MRN 448812"). Keep patient names as said, in English letters.
+Do not add, summarise, correct or comment. If nothing clear was said, return an empty text.
+Output only the transcription text.`,{images:[au],fast:true});
+        const tx=String(r.text||'').trim();if(tx)h.f({text:tx})}catch(e){toast('Voice not written – '+aiErr(e))}
+      busy=false;h.s({state:'idle'})};
+    mr.start(1000);h.s({state:'listening'});
+    const upd=()=>{const s2=Math.round((Date.now()-t0)/1000);h.p({text:`🔴 Recording ${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')} – tap the mic again to finish`})};upd();tick=setInterval(upd,1000);res()}
+  return{onPartial(f){h.p=f},onFinal(f){h.f=f},onState(f){h.s=f},
+    start(){if(busy)return Promise.reject({code:'busy'});useG=!!(MR&&S.cfg?.key);
+      if(useG)return new Promise((res,rej)=>gStart(res,rej));
+      return new Promise((res,rej)=>{try{rec=new R();rec.lang=LS.get('ppp-lang','ar-EG');rec.continuous=true;rec.interimResults=true;
+      rec.onresult=e=>{let im='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)h.f({text:x[0].transcript});else im+=x[0].transcript}h.p({text:im})};
+      rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'})};
+      rec.onend=()=>h.s({state:'idle'});rec.onstart=()=>{h.s({state:'listening'});res()};rec.start()}catch(e){rej(e)}})},
+    stop(){if(useG){try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){done();h.s({state:'idle'})}return Promise.resolve()}try{rec&&rec.stop()}catch(e){}return Promise.resolve()}};
+}
+function __oldDict(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
   let rec=null;const h={p:()=>{},f:()=>{},s:()=>{}};
   return{onPartial(f){h.p=f},onFinal(f){h.f=f},onState(f){h.s=f},
@@ -2802,7 +2964,7 @@ service cloud.firestore {
       allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && request.resource.data.approved == resource.data.approved && request.resource.data.role == resource.data.role);
       allow delete: if isAdmin();
     }
-    match /patients/{id} { allow read, write: if approved(); }
+    match /patients/{id} { allow read, create, update: if approved(); allow delete: if isAdmin(); }
     match /images/{id} { allow read, write: if approved(); }
     match /vchunks/{id} { allow read, write: if approved(); }
     match /config/{id} { allow read: if approved(); allow write: if isAdmin(); }
@@ -2853,7 +3015,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 (function boot(){
   if(!window.firebase||String(FIREBASE_CONFIG.apiKey).includes('PASTE')){S.gate='setup';S.mode='gate';gate();return}
   firebase.initializeApp(FIREBASE_CONFIG);
-  S.db=firebase.firestore();S.assets=imageStore;S.dl=downloads;S.dict=makeDict();
+  S.db=firebase.firestore();S.pdfOK=1;S.assets=imageStore;S.dl=downloads;S.dict=makeDict();
   if(S.dict){S.dict.onPartial(({text})=>{const l=$('#vlive');if(l)l.textContent=text||'…'});
     S.dict.onFinal(({text})=>{const id=S.dictFor;if(!id||!text)return;if(id.startsWith('pb:')){const k=id.slice(3),dd=pbDig(text);S.pb=S.pb||{};S.pb[k]={q:(dd.length>=3?dd:text).trim()};const i=document.getElementById('pb-'+k);if(i)i.value=S.pb[k].q;pbUpd(k);return}if(id==='admrn'){const d=text.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');S.draft.admrn=(S.draft.admrn||'')+d;const t=$('#admrn');if(t){t.value=S.draft.admrn;mrnHint(t)}return}S.draft[id]=((S.draft[id]||'')+' '+text).trim();const t=id.startsWith('ask:')?$('#askq'):id.startsWith('inl:')?$('#inltext'):id==='vupd'?$('#vutext'):(id==='duty'&&$('#dftext'))?$('#dftext'):$('#vtext');if(t)t.value=S.draft[id];if(id.startsWith('ask:')){const pid=id.slice(4);S.ask[pid]={...(S.ask[pid]||{}),q:S.draft[id]}}});
     S.dict.onState(({state})=>{if(state==='idle'){const was=S.dictFor;S.dictFor=null;render(1);if(was==='duty'&&location.hash==='#duty'&&(S.draft.duty||'').trim())setTimeout(()=>$('#dftext')?dfRead():dRead(),300)}else $('#mic')?.classList.add('live')})}
