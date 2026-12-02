@@ -2112,7 +2112,7 @@ function pbRes(k){const P=(S.pb||{})[k]||{},q=String(P.q||'').trim();
 function pbUpd(k){const r=document.getElementById('pbr-'+k);if(r)r.innerHTML=pbRes(k);else render(1)}
 function pbSet(k){const P=(S.pb||{})[k]||{},m=P.ok?String(P.mrn||''):'';if(k==='ad'){S.draft.admrn=m;if(S.adPeek)S.adPeek.filled=0}if(k==='duty'&&S.nd2){S.nd2.mrn=m;S.nd2.err=''}}
 function pbClick(b){const ds=b.dataset,k=ds.pbpick||ds.pbok||ds.pbno||ds.pbx||ds.pbnew||ds.pbmic;S.pb=S.pb||{};const P=S.pb[k]=S.pb[k]||{q:''};
-  if(ds.pbmic!==undefined){const d=S.dict,inp=document.getElementById('pb-'+k);if(!d){inp?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor==='pb:'+k){d.stop().catch(()=>{});return}S.dictFor='pb:'+k;b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
+  if(ds.pbmic!==undefined){const d=S.dict,inp=document.getElementById('pb-'+k);if(!d){inp?.focus();return}if(S.dictFor==='pb:'+k){d.stop().catch(()=>{});return}S.dictFor='pb:'+k;b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
   if(ds.pbpick!==undefined){P.pick=ds.pid;pbUpd(k);return}
   if(ds.pbno!==undefined){S.pb[k]={q:''};pbSet(k);render(1);setTimeout(()=>document.getElementById('pb-'+k)?.focus(),60);return}
   if(ds.pbok!==undefined){const p=S.pts[ds.pid];if(!p)return;S.pb[k]={q:'',ok:1,id:p.id,mrn:String(p.mrn||'')};pbSet(k);render(1);return}
@@ -2569,7 +2569,7 @@ document.addEventListener('click',e=>{
   if(b.id==='dfsave')return dfSave();
   if(b.id==='dffill'){const d=S.dict;if(S.dictFor==='duty'&&d){d.stop().catch(()=>{});setTimeout(dfRead,600);return}return dfRead()}
   if(b.dataset.dlopen){S.dlOpen=!S.dlOpen;render(1);return}
-  if(b.id==='dfmic'){const t=$('#dftext');if(t)S.draft.duty=t.value;const d=S.dict;if(!d){t?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='duty';b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live')});return}
+  if(b.id==='dfmic'){const t=$('#dftext');if(t)S.draft.duty=t.value;const d=S.dict;if(!d){t?.focus();toast('Use the keyboard microphone');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='duty';b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live')});return}
   if(b.dataset.pk==='dld'){const days=[...new Set(all().flatMap(p=>(p.inv||[]).map(i=>i.req)).filter(Boolean))].sort().reverse();return pick('Date',[['','All dates'],...days.map(d=>[d,new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})])],S.dld||'',v=>{S.dld=v;render(1)})}
   if(b.dataset.dback){S.nd2={step:1,mrn:S.nd2?.mrn||''};render(1);return}
   if(b.dataset.dread)return dRead();
@@ -2595,7 +2595,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.ie){const [pid,iid]=b.dataset.ie.split('|');return invEdit(pid,iid)}
   if(b.dataset.vu){S.vu={};return voiceUpd()}
   if(b.dataset.vugo)return runVU();
-  if(b.dataset.vumic){const t=$('#vutext');if(t)S.draft.vupd=t.value;const d=S.dict;if(!d){t?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='vupd';d.start().then(()=>voiceUpd()).catch(e=>{S.dictFor=null;toast(micMsg(e));});voiceUpd();return}
+  if(b.dataset.vumic){const t=$('#vutext');if(t)S.draft.vupd=t.value;const d=S.dict;if(!d){t?.focus();toast('Use the keyboard microphone');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='vupd';d.start().then(()=>voiceUpd()).catch(e=>{S.dictFor=null;toast(micMsg(e));});voiceUpd();return}
   if(b.dataset.dg){S.dopen[b.dataset.dg]=!S.dopen[b.dataset.dg];render(1);return}
   if(b.dataset.tl!==undefined){S.tlist=b.dataset.tl==='1';LS.set('ppp-tlist',S.tlist);render(1);return}
   if(b.dataset.late){S.late=!S.late;render(1);return}
@@ -2615,17 +2615,17 @@ document.addEventListener('click',e=>{
     if(b.id==='n-type'){S.newType=!S.newType;render(1);return}
     if(b.id==='n-ai')return newFromAI();
     if(b.dataset.rmimg!==undefined){const a=S.imgs.new||[];const x=a.splice(+b.dataset.rmimg,1)[0];if(x)URL.revokeObjectURL(x.url);clearTimeout(newTimer);render(1);return}
-    if(b.id==='mic'){S.newVoice=1;const d=S.dict;if(!d){const t0=$('#vtext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}else{render(1);$('#vtext')?.focus()}return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='new';d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+    if(b.id==='mic'){S.newVoice=1;const d=S.dict;if(!d){render(1);setTimeout(()=>$('#vtext')?.focus(),50);return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor='new';d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   }
   if(b.dataset.inl){const id=cur();if(!id)return;S.inl=S.inl||{};S.inl[id]=S.inl[id]===b.dataset.inl?null:b.dataset.inl;S.draft['inl:'+id]=undefined;render(1);setTimeout(()=>$('#inltext')?.focus(),50);return}
   if(b.dataset.inlx){const id=cur();if(S.inl)delete S.inl[id];render(1);return}
   if(b.dataset.inlok)return saveInl(b.dataset.inlok);
-  if(b.dataset.inlmic){const k='inl:'+b.dataset.inlmic;const t=$('#inltext');if(t)S.draft[k]=t.value;const d=S.dict;if(!d){t?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+  if(b.dataset.inlmic){const k='inl:'+b.dataset.inlmic;const t=$('#inltext');if(t)S.draft[k]=t.value;const d=S.dict;if(!d){t?.focus();toast('Use the keyboard microphone');return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   {const k=ikey();if(k){
     if(b.dataset.ipgo){const g=b.dataset.ipgo;return g.startsWith('fu:')?fuAI(g):(g.startsWith('pa:')||g==='gpath')?pathAI(g):inptAI(g)}
     if(b.dataset.w){S.showT[k]=!S.showT[k];render(1);if(S.showT[k])setTimeout(()=>$('#vtext')?.focus(),50);return}
     if(b.dataset.rmimg!==undefined){const a=S.imgs[k]||[];const x=a.splice(+b.dataset.rmimg,1)[0];if(x)URL.revokeObjectURL(x.url);render(1);return}
-    if(b.id==='mic'){S.showT[k]=1;const d=S.dict;if(!d){const t0=$('#vtext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}else{render(1);$('#vtext')?.focus()}return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+    if(b.id==='mic'){S.showT[k]=1;const d=S.dict;if(!d){render(1);setTimeout(()=>$('#vtext')?.focus(),50);return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   }}
   if(b.dataset.ask)return askDr(b.dataset.ask);
   if(b.dataset.wask){const k='ip:'+b.dataset.wask,q=($('#vtext')?.value||'').trim();S.draft[k]='';return askDr(b.dataset.wask,q)}
@@ -2633,7 +2633,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.wst){const [i2,k2]=b.dataset.wst.split('|');return waSheet(i2,k2)}
   if(b.dataset.wsug){const k='ip:'+b.dataset.wsug,q=($('#vtext')?.value||'').trim();S.draft[k]='';return askDr(b.dataset.wsug,q,true)}
   if(b.dataset.wtab){S.wtab=b.dataset.wtab;render(1);return}
-  if(b.dataset.wrmic){const id=b.dataset.wrmic,k='ip:'+id,d=S.dict;if(S.dictFor===k){d?.stop().catch(()=>{});return}S.ai[k]={};S.wrow=id;if(!d){const t0=$('#vtext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}else{render(1);$('#vtext')?.focus()}return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+  if(b.dataset.wrmic){const id=b.dataset.wrmic,k='ip:'+id,d=S.dict;if(S.dictFor===k){d?.stop().catch(()=>{});return}S.ai[k]={};S.wrow=id;if(!d){render(1);setTimeout(()=>$('#vtext')?.focus(),60);return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   if(b.dataset.wrx){if(S.dictFor)S.dict?.stop().catch(()=>{});if(S.wrow)S.draft['ip:'+S.wrow]='';S.wrow=null;render(1);return}
   if(b.dataset.wrcam){const id=b.dataset.wrcam;S.ai['ip:'+id]={};sheet(S.pts[id]?.name||'Add',`<label class="opt" style="cursor:pointer">Take photo<input type="file" accept="image/*" capture="environment" data-wrimg="${esc(id)}" hidden></label><label class="opt" style="cursor:pointer">Upload photos<input type="file" accept="image/*" multiple data-wrimg="${esc(id)}" hidden></label>${S.assets?`<label class="opt" style="cursor:pointer">Record video<input type="file" accept="video/*" capture="environment" data-wvid="${esc(id)}" hidden></label><label class="opt" style="cursor:pointer">Upload video<input type="file" accept="video/*" data-wvid="${esc(id)}" hidden></label>`:''}`);return}
   if(b.dataset.findopen){S.findOpen=1;S.lastList=location.hash||'#out';render(1);setTimeout(()=>$('#q')?.focus(),60);return}
@@ -2674,7 +2674,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.adgo)return adataAI();
   if(b.dataset.adfgo)return adFixGo();
   if(b.dataset.advx){S.adVid=[];render(1);return}
-  if(b.dataset.admic){const d=S.dict;S.draft.admrn=$('#admrn')?.value||'';if(!d){$('#admrn')?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor==='admrn'){d.stop().catch(()=>{});return}S.dictFor='admrn';b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
+  if(b.dataset.admic){const d=S.dict;S.draft.admrn=$('#admrn')?.value||'';if(!d){$('#admrn')?.focus();return}if(S.dictFor==='admrn'){d.stop().catch(()=>{});return}S.dictFor='admrn';b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
   if(b.dataset.adp){const [qi,id]=b.dataset.adp.split('|');const d=S.adq.splice(+qi,1)[0];if(d)adFile(id,d).then(()=>render(1));render(1);return}
   if(b.dataset.adm){const qi=+b.dataset.adm,m=($('#adm-'+qi)?.value||'').trim(),pt=m&&all().find(x=>String(x.mrn||'').trim()===m);if(!pt){toast('MRN not found');return}const d=S.adq.splice(qi,1)[0];if(d)adFile(pt.id,d).then(()=>render(1));render(1);return}
   if(b.dataset.adnew){const d=S.adq.splice(+b.dataset.adnew,1)[0];if(!d)return;if(d.r.type==='cardex'){S.imgs.inew=d.imgs;location.hash='#inew';setTimeout(()=>inptAI('inew'),80)}else{S.imgs.new=d.imgs;location.hash='#new';setTimeout(()=>newFromAI(),80)}return}
@@ -2683,7 +2683,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.aihp)return pick('Program',PROGS,S.aihS,v=>{S.aihS=v;render(1)});
   if(b.dataset.aihgo)return aihAsk2(b.dataset.aihgo);
   if(b.dataset.asgo)return asstAsk();
-  if(b.dataset.asv){if(location.hash!=='#asst'){history.pushState(null,'','#asst');(S.nav=S.nav||[]).push('#asst')}render(1);const t0=$('#vtext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}return}
+  if(b.dataset.asv){const d=S.dict;if(d&&!S.dictFor){S.dictFor='asst';d.start().then(()=>render(1)).catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)})}if(location.hash!=='#asst')location.hash='#asst';else render(1);return}
   if(b.dataset.asact){const [mi,ai]=b.dataset.asact.split('|').map(Number);return asstDo(mi,ai)}
   if(b.dataset.aihu){S.aihU=b.dataset.aihu;render(1);return}
   if(b.dataset.aihclr){aihLoad();S.aihC[b.dataset.aihclr]=[];aihSave();render(1);return}
@@ -2697,7 +2697,7 @@ document.addEventListener('click',e=>{
     if(kind==='q'){const x=(q.qa||[]).find(x=>x.at===at);if(x){x.a=txt;x.ed=mine()}}
     else{const L=txt.split('\n').map(x=>x.trim()).filter(Boolean),a={headline:L[0]||'',summary:L.slice(1).filter(x=>!x.startsWith('•')).join('\n'),concerns:L.filter(x=>x.startsWith('•')).map(x=>x.replace(/^•\s*/,'')),ed:mine()};const u=(q.inpt.updates||[]).find(x=>x.at===at);if(u){u.ai={...(u.ai||{}),...a}}if(!u||u===q.inpt.updates[0])q.inpt.ai={...(q.inpt.ai||{}),...a}}
     log(q,'Dr. AI text edited');save(q);closeSheet();toast('Saved');render(1);return}
-  if(b.dataset.ormic){const id=b.dataset.ormic,k='or:'+id,d=S.dict;S.draft[k]=$('#vtext')?.value||'';if(!d){$('#vtext')?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor===k){d.stop().catch(()=>{});b.classList.remove('live');return}S.dictFor=k;b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
+  if(b.dataset.ormic){const id=b.dataset.ormic,k='or:'+id,d=S.dict;S.draft[k]=$('#vtext')?.value||'';if(!d){$('#vtext')?.focus();return}if(S.dictFor===k){d.stop().catch(()=>{});b.classList.remove('live');return}S.dictFor=k;b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
   if(b.dataset.oradd){const id=b.dataset.oradd,q=clone(S.pts[id]);if(S.dictFor)S.dict?.stop().catch(()=>{});q.orOp=($('#vtext')?.value||'').trim();q.sdate=$('#or-date')?.value||'';q.orList=true;q.orMonth=(q.sdate||'').slice(0,7)||S.dsm?.[id]||q.orMonth||curMonth();q.by.sdate=mine();if((q.stage||'clinic')==='clinic')q.stage='ready';log(q,'Operative list'+(q.sdate?' '+q.sdate:'')+(q.orOp?' – '+q.orOp:''));save(q);delete S.draft['or:'+id];closeSheet();toast('Added to operative list');render(1);return}
   if(b.dataset.padm){const [id,u]=b.dataset.padm.split('|');closeSheet();if(S.pts[id]?.inpt?.active){const q=clone(S.pts[id]);q.inpt.unit=u;log(q,'Moved to '+u.toUpperCase());save(q);toast('Moved to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}admit(id);const q=clone(S.pts[id]);if(q.inpt){q.inpt.unit=u;save(q)}toast('Admitted to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}
   if(b.dataset.por){const id=b.dataset.por;closeSheet();return orSheet(id)}
@@ -2723,7 +2723,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.wunit){const [id,u]=b.dataset.wunit.split('|');const q=clone(S.pts[id]);q.inpt.unit=u;log(q,'Moved to '+u.toUpperCase());save(q);closeSheet();toast('Moved to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}
   if(b.dataset.wmenu)return waMenu(b.dataset.wmenu);
   if(b.dataset.askw){const k='ask:'+b.dataset.askw;S.showT[k]=!S.showT[k];render(1);if(S.showT[k])setTimeout(()=>$('#askq')?.focus(),50);return}
-  if(b.dataset.askmic){const k='ask:'+b.dataset.askmic;S.showT[k]=1;const d=S.dict;if(!d){const t0=$('#askq');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}else{render(1);$('#askq')?.focus()}return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+  if(b.dataset.askmic){const k='ask:'+b.dataset.askmic;S.showT[k]=1;const d=S.dict;if(!d){render(1);setTimeout(()=>$('#askq')?.focus(),50);return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=k;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   if(b.id==='ipcopy'){navigator.clipboard.writeText(wardText()).then(()=>toast('Copied – paste in WhatsApp'),()=>toast('Copy blocked'));return}
   if(b.id==='ipdis'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to discharge';return}const p=clone(S.pts[b.dataset.id]);p.inpt.active=false;p.inpt.dis=today();p.stage='operated';p.fu=p.fu||{};if(!p.fu.next){const d=new Date();d.setDate(d.getDate()+14);p.fu.next=d.toISOString().slice(0,10)}p.surg=p.surg||{};if(!p.surg.dis)p.surg.dis=today();p.by['surg.dis']=mine();log(p,'Discharged');save(p);closeSheet();if(location.hash!=='#inpt')location.hash='#inpt';else render(1);toast('Discharged – writing the discharge summary…');dischAuto(p.id);return}
   const id=cur();if(!id||!S.pts[id])return;
@@ -2734,8 +2734,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.yn){const p=clone(S.pts[id]),i=p.inv.find(x=>x.id===b.dataset.yn);if(!i)return;i.done=i.done===b.dataset.v?'':b.dataset.v;i.doneBy=mine();log(p,invName(i)+' done: '+(i.done||'–'));save(p);render(1);return}
   if(b.dataset.rminv){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';b.style.color='var(--red)';return}const p=clone(S.pts[id]),i=p.inv.find(x=>x.id===b.dataset.rminv);p.inv=p.inv.filter(x=>x.id!==b.dataset.rminv);if(i)log(p,'Removed: '+invName(i));save(p);render(1);return}
   if(b.dataset.w){S.showT[id]=!S.showT[id];render(1);if(S.showT[id])setTimeout(()=>$('#vtext')?.focus(),50);return}
-  if(b.id==='mic'&&!S.dict){S.showT[id]=1;const t0=$('#vtext');if(t0)t0.focus();else{render(1);$('#vtext')?.focus()}toast('Tap 🎤 on the keyboard to dictate');return}
-  if(b.id==='mic'){S.showT[id]=1;const d=S.dict;if(!d){const t0=$('#vtext')||$('#askq')||$('#inltext')||$('#vutext')||$('#dftext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}else{render(1);($('#vtext')||$('#askq'))?.focus()}return}if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=id;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
+  if(b.id==='mic'&&!S.dict){S.showT[id]=1;render(1);setTimeout(()=>$('#vtext')?.focus(),50);return}
+  if(b.id==='mic'){S.showT[id]=1;const d=S.dict;if(S.dictFor){d.stop().catch(()=>{});return}S.dictFor=id;d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));render(1)});render(1);return}
   if(b.dataset.rmimg!==undefined){const a=S.imgs[id]||[];const x=a.splice(+b.dataset.rmimg,1)[0];if(x)URL.revokeObjectURL(x.url);render(1);return}
   if(b.id==='vgo')return runAI(id,b.dataset.ctx);
   if(b.id==='vapply')return applyAI(id);
@@ -2816,10 +2816,6 @@ addEventListener('hashchange',()=>{const h=location.hash||'#home',N=S.nav;if(N.l
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.back,.wa-top > a[href]');if(!a)return;const href=a.getAttribute('href')||'',cur=location.hash||'#home';if(!href.startsWith('#'))return;
   const N=S.nav||[],FORM=/^#(adata|new|duty|mkapp)$/;let i=N.length-2;while(i>=0&&(FORM.test(N[i])||N[i]===cur))i--;
   const t=i>=0?N[i]:href;e.preventDefault();e.stopPropagation();S.nav=N.slice(0,Math.max(i,0));if(t===cur){render(1);return}location.hash=t},true);
-/* simple voice: every 🎙 just puts the cursor in the text box – dictate with the keyboard microphone */
-document.addEventListener('click',e=>{if(S.dict)return;const m=e.target.closest&&e.target.closest('#mic');if(!m)return;
-  const box=m.closest('.wcomp,.card,.wa-rec,.row')?.querySelector('textarea,input[type="text"],input:not([type])')||$('#vtext')||$('#askq');
-  if(!box)return;e.preventDefault();e.stopPropagation();box.focus();toast('Tap 🎤 on the keyboard to dictate')},true);
 function goBack(){
   if(document.getElementById('sheet')?.innerHTML.trim()){try{closeSheet()}catch(_){}return}
   if(S.cedit||S.pedit||S.dedit){S.cedit=null;S.pedit=null;S.dedit=null;render(1);return}
@@ -3040,7 +3036,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 (function boot(){
   if(!window.firebase||String(FIREBASE_CONFIG.apiKey).includes('PASTE')){S.gate='setup';S.mode='gate';gate();return}
   firebase.initializeApp(FIREBASE_CONFIG);
-  S.db=firebase.firestore();S.pdfOK=1;S.assets=imageStore;S.dl=downloads;S.dict=null;
+  S.db=firebase.firestore();S.pdfOK=1;S.assets=imageStore;S.dl=downloads;S.dict=makeDict();
   if(S.dict){S.dict.onPartial(({text})=>{const l=$('#vlive');if(l)l.textContent=text||'…'});
     S.dict.onFinal(({text})=>{const id=S.dictFor;if(!id||!text)return;if(id.startsWith('pb:')){const k=id.slice(3),dd=pbDig(text);S.pb=S.pb||{};S.pb[k]={q:(dd.length>=3?dd:text).trim()};const i=document.getElementById('pb-'+k);if(i)i.value=S.pb[k].q;pbUpd(k);return}if(id==='admrn'){const d=text.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');S.draft.admrn=(S.draft.admrn||'')+d;const t=$('#admrn');if(t){t.value=S.draft.admrn;mrnHint(t)}return}S.draft[id]=((S.draft[id]||'')+' '+text).trim();const t=id.startsWith('ask:')?$('#askq'):id.startsWith('inl:')?$('#inltext'):id==='vupd'?$('#vutext'):(id==='duty'&&$('#dftext'))?$('#dftext'):$('#vtext');if(t)t.value=S.draft[id];if(id.startsWith('ask:')){const pid=id.slice(4);S.ask[pid]={...(S.ask[pid]||{}),q:S.draft[id]}}});
     S.dict.onState(({state})=>{if(state==='idle'){const was=S.dictFor;S.dictFor=null;render(1);if(was==='duty'&&location.hash==='#duty'&&(S.draft.duty||'').trim())setTimeout(()=>$('#dftext')?dfRead():dRead(),300)}else $('#mic')?.classList.add('live')})}
