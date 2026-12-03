@@ -318,6 +318,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .tcday{text-align:center;margin:10px 0 6px}.tcday span{background:light-dark(#e1f2fb,#182229);color:var(--mute);font-size:13px;padding:4px 10px;border-radius:8px}.tcb{position:relative;padding-bottom:18px!important;min-width:90px}.tct{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--mute)}.tcimg{display:block;max-width:100%;width:240px;border-radius:8px;margin:4px 0}.wa-sys{text-align:center;color:var(--mute);font-size:14px;margin:12px}
 .scnav{display:flex;align-items:center;gap:8px}.scnav b{flex:1;text-align:center}.scnav button{width:44px;min-height:40px;margin:0;font-size:22px;padding:0}.scg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.scg-h{font-weight:700;margin-bottom:6px}.scg-n{display:flex;flex-wrap:wrap;gap:6px}.scg-n .chip,.scpp .chip{display:inline-block;padding:4px 10px;border-radius:999px;background:light-dark(#eef2f7,#1f2937);font-size:15px}.scpp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.scpp .chip{border:1px solid var(--line);width:auto;min-height:0;margin:0}.scpp .chip.on{background:var(--hdr);color:#fff}.sctw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}.sct{border-collapse:collapse;font-size:13px}.sct th,.sct td{border:1px solid var(--line);padding:4px 6px;white-space:nowrap;text-align:center}.sct tbody th{position:sticky;left:0;background:var(--card);text-align:left;z-index:1}.sct thead th:first-child{position:sticky;left:0;background:var(--card);z-index:2}.sctd{background:rgba(30,111,224,.12)}.sctoday{background:rgba(30,111,224,.08)}
 .opt{padding:10px 12px;margin:8px 0}.opt-h{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;min-height:0}.opt-h:disabled{opacity:1}.opm{display:flex;align-items:center;gap:10px;width:100%;margin:0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px;min-height:0}.opm:disabled{opacity:1}.opm .t{display:flex;flex-direction:column;min-width:0}.opr{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;flex:none}.opr1{background:#dcfce7;color:#166534}.opr2{background:#dbeafe;color:#1e40af}.opr3{background:#f3f4f6;color:#374151}.opt-add{width:100%;margin:8px 0 0;min-height:44px}.otp{display:flex;flex-wrap:wrap;gap:6px}.otp .chip{width:auto;min-height:0;margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px}.otp .chip.on{background:var(--hdr);color:#fff;border-color:var(--hdr)}
+.sct4 button{font-size:13px!important}.scst{padding:10px 12px;margin-bottom:8px}.scsr{display:grid;grid-template-columns:118px 1fr 44px 30px;align-items:center;gap:6px;font-size:14px;margin:3px 0}.scsr b{text-align:right}.scbar{height:10px;background:light-dark(#eef2f7,#1f2937);border-radius:5px;overflow:hidden}.scbar span{display:block;height:100%;border-radius:5px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.thumbs button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:50%}
 @media(max-width:640px){.tiles{grid-template-columns:1fr}.tile{min-height:104px;flex-direction:row;align-items:center;justify-content:flex-start}.small4{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{flex-direction:column}}
 </style>
@@ -338,7 +339,7 @@ const PROGS=[['onc','GI Oncology'],['eso','Esophageal & Foregut'],['hernia','Her
 const PN=Object.fromEntries(PROGS);
 const STAGES=[['clinic','Clinic / work-up'],['ready','Ready for surgery'],['operated','Operated'],['nonsurg','Non-surgical / closed']];
 const STN=Object.fromEntries(STAGES);
-const ROLES=['Head of department','Consultant','Specialist','Resident','Intern','Nurse','Coordinator','Medical secretary','Radiologist'];
+const ROLES=['Head of department','Consultant','Senior specialist','Specialist','Resident','Intern','Nurse','Coordinator','Medical secretary','Radiologist'];
 const INV=[
  ['ct','CT','img',{reg:['Chest','Abdomen','Pelvis','Neck','Other'],con:['IV contrast','Oral contrast','IV + oral contrast','Non-contrast','Other']}],
  ['mri','MRI','img',{reg:['Abdomen','Pelvis','Liver','MRCP','Rectal protocol','Other'],con:['With contrast','Without contrast']}],
@@ -425,7 +426,7 @@ function missing(p){
 
 /* ---------- storage ---------- */
 const Q={};
-const SENIOR=['Head of department','Consultant','Specialist'];
+const SENIOR=['Head of department','Consultant','Senior specialist','Specialist'];
 const isMine=p=>(p.mine||[]).includes(S.uid);
 const isFav=p=>(p.fav||[]).includes(S.uid);
 const favBtn=p=>canMed()?`<span class="pfx"><button class="plusb" data-pdot="${esc(p.id)}" aria-label="Add to – ${esc(p.name||'')}">+</button><button class="favb${isFav(p)?' on':''}" data-fav="${esc(p.id)}" aria-label="${isFav(p)?'Remove from favorites':'Add to favorites'}">${isFav(p)?'★':'☆'}</button></span>`:'';
@@ -512,8 +513,8 @@ function vProg(k){
 }
 const roleOf=()=>staffOf(S.uid)?.role||'';
 const canIn=()=>['Head of department','Consultant','Specialist'].includes(roleOf())||!!S.owner;
-const MEDROLES=['Head of department','Consultant','Specialist','Resident','Intern'];
-const canMed=()=>!staffOf(S.uid)||MEDROLES.includes(roleOf());
+const MEDROLES=['Head of department','Consultant','Senior specialist','Specialist','Resident','Intern'];
+const canMed=()=>isHead()||!staffOf(S.uid)||MEDROLES.includes(roleOf())||staffOf(S.uid)?.med===true;
 const ADMIN_F=['fu.next','sdate','name','mrn','phone'];
 const noMed=()=>{toast('Only doctors can add or edit medical data');return true};
 function vHome(){
@@ -881,38 +882,69 @@ const mName=d=>new Date(d+'-01T00:00:00').toLocaleDateString('en-GB',{month:'lon
 const nmTok=s=>String(s||'').toLowerCase().replace(/\bdr\.?\b|prof\.?|د\.|أ\.د/g,'').split(/[^a-z؀-ۿ]+/).filter(x=>x.length>1);
 function scMe(people){const st=staffOf(S.uid);if(!st?.name)return -1;const a=nmTok(st.name);let best=-1,bs=0;people.forEach((p,i)=>{const b=nmTok(p.name),k=b.filter(x=>a.includes(x)).length;if(k>bs){bs=k;best=i}});return bs?best:-1}
 function scSave(doc){S.sched={...(S.sched||{}),[doc.month]:doc};if(S.mode==='db')S.db.collection('sched').doc(doc.month).set(clone(doc)).catch(e=>toast('Schedule not saved: '+(e.message||e.code)));else LS.set('ppp-sched',S.sched)}
+const SCC=[['OR','🔪'],['Ward','🛏'],['ER','🚑'],['Clinic','🩺'],['Endoscopy','🔭'],['ICU','🫀'],['On call','📟'],['Off / leave','🌴'],['Other','•']];
+const SCCN=SCC.map(x=>x[0]);
+function scCat(v){v=String(v||'');return /^(or|o\.r|theat|operat|surg)/i.test(v)||/\bor\b|\bot\b|عمليات/i.test(v)?'OR':/ward|round|floor|قسم|عنبر/i.test(v)?'Ward':/\ber\b|emerg|casualty|طوارئ|استقبال/i.test(v)?'ER':/clinic|opd|out.?pat|عياد/i.test(v)?'Clinic':/endo|scop|منظار/i.test(v)?'Endoscopy':/icu|hdu|intensive|رعاية/i.test(v)?'ICU':/call|night|نوبتج|سهر/i.test(v)?'On call':/off|leave|vacation|annual|holiday|rest|اجاز|راحة/i.test(v)?'Off / leave':'Other'}
+const pcat=(p,d)=>{const v=p.days[d];if(!v)return'';const c=(p.cats||{})[d];return SCCN.includes(c)?c:scCat(v)};
+const nmKey=s=>nmTok(s).join(' ');
 async function scRead(files){const mo=S.scMonth||today().slice(0,7);if(!S.sample){toast('AI key needed to read the timetable');return}
   S.scBusy='Reading the timetable…';render(1);
   try{const imgs=await Promise.all(files.map(f=>shrink(f,2400)));
-    const r=await S.sample.json(`These ${imgs.length} photo(s) show ONE monthly duty rota / timetable of a surgical department for ${mName(mo)} (Arabic or English, may be handwritten).
-Read the whole table. Return ONLY JSON {"people":[{"name":"exactly as written","role":"if shown","days":{"1":"place or duty","2":"…"}}],"legend":"abbreviations explained in the table, if any"}
-Rules: one entry per person. Day keys are day-of-month numbers. Use short labels as written in the table (e.g. "OR", "OR 2", "Clinic", "Ward", "Endoscopy", "On call", "ER", "Off", "Leave"); expand an abbreviation only if the table's legend explains it. If the table lists places per day with names inside, convert it to people with days. Leave out empty cells. Never guess an unreadable name or cell – leave it out.`,{modelTier:'complex',images:imgs});
-    const people=(r?.people||[]).filter(p=>p&&p.name).map(p=>({name:String(p.name).trim(),role:String(p.role||'').trim(),days:Object.fromEntries(Object.entries(p.days||{}).filter(([d,v])=>+d>=1&&+d<=31&&String(v||'').trim()).map(([d,v])=>[String(+d),String(v).trim()]))}));
+    const r=await S.sample.json(`These ${imgs.length} photo(s) show monthly duty rota(s) / timetable(s) of a surgical department for ${mName(mo)} (Arabic or English, may be handwritten). There may be one table per grade (interns, residents, specialists, senior specialists, consultants) or one table for everyone.
+Read every table completely. Return ONLY JSON {"people":[{"name":"exactly as written","group":"the table / grade this person belongs to, e.g. Interns, Residents, Specialists, Senior specialists, Consultants – from the table title or heading; empty if not shown","role":"if shown","days":{"1":"cell text","2":"…"},"cats":{"1":"OR|Ward|ER|Clinic|Endoscopy|ICU|On call|Off / leave|Other","2":"…"}}],"legend":"abbreviations explained in the table, if any"}
+Rules: one entry per person per table. Day keys are day-of-month numbers. "days" keeps each cell as written but short (e.g. "OR 2", "Ward B", "ER", "Clinic", "Endo", "Night call", "Off"); expand an abbreviation only if the legend explains it. "cats" puts each of those cells into ONE category using the legend and common sense (theatre / operating room = OR; emergency / casualty / reception = ER; night or 24 h duty = On call; rest, vacation, post-call off = Off / leave).
+If a table lists places per day with names inside the cells, convert it to people with days. Leave out empty cells. Never guess an unreadable name or cell – leave it out.`,{modelTier:'complex',images:imgs});
+    const people=(r?.people||[]).filter(p=>p&&p.name).map(p=>{const days=Object.fromEntries(Object.entries(p.days||{}).filter(([d,v])=>+d>=1&&+d<=31&&String(v||'').trim()).map(([d,v])=>[String(+d),String(v).trim()]));
+      const cats={};for(const d of Object.keys(days)){const c=(p.cats||{})[d]||(p.cats||{})[String(+d)];cats[d]=SCCN.includes(c)?c:scCat(days[d])}
+      return {name:String(p.name).trim(),group:String(p.group||'').trim(),role:String(p.role||'').trim(),days,cats}});
     if(!people.length){S.scBusy='';toast('Could not read the table – try a clearer, straight photo');render(1);return}
-    S.scDraft={month:mo,people,legend:String(r?.legend||''),at:now(),by:S.uid||''};S.scBusy='';S.scTab='tbl';render(1)}
+    S.scDraft={month:mo,people,legend:String(r?.legend||''),at:now(),by:S.uid||''};S.scBusy='';S.scTab='tbl';S.scGrp='';render(1)}
   catch(e){S.scBusy='';toast(aiErr(e));render(1)}}
-function scGrid(doc,edit){const mo=doc.month,n=new Date(+mo.slice(0,4),+mo.slice(5,7),0).getDate(),D=[...Array(n)].map((_,i)=>i+1),td=today();
-  return `<div class="sctw"><table class="sct"><thead><tr><th>Name</th>${D.map(d=>{const ds=mo+'-'+String(d).padStart(2,'0'),w=new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'narrow'});return `<th class="${ds===td?'sctd':''}">${d}<br><span class="note">${w}</span></th>`}).join('')}</tr></thead><tbody>${doc.people.map((p,pi)=>`<tr><th>${esc(p.name)}</th>${D.map(d=>{const v=p.days[String(d)]||'';return `<td class="${mo+'-'+String(d).padStart(2,'0')===td?'sctd':''}"${edit?` data-scset="${pi}|${d}"`:''}>${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
-function scWeek(){const o={};for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=lday(d.toISOString()),doc=(S.sched||{})[ds.slice(0,7)];if(!doc)continue;const k=String(+ds.slice(8)),G={};doc.people.forEach(p=>{const w=p.days[k];if(w)(G[w]=G[w]||[]).push(p.name)});if(Object.keys(G).length)o[ds]=G}return o}
+function scMerge(dr){const old=(S.sched||{})[dr.month],keep=[];const keys=new Set(dr.people.map(p=>nmKey(p.name)));
+  for(const p of old?.people||[])if(!keys.has(nmKey(p.name)))keep.push(p);
+  return {...(old||{}),...dr,people:[...keep,...dr.people],legend:[old?.legend,dr.legend].filter(Boolean).join(' · '),at:now(),by:S.uid||''}}
+const scGroups=doc=>[...new Set((doc?.people||[]).map(p=>p.group||'').filter(Boolean))];
+const scIdx=(doc,g)=>(doc?.people||[]).map((p,i)=>i).filter(i=>!g||(doc.people[i].group||'')===g);
+function scGrid(doc,edit,g){const mo=doc.month,n=new Date(+mo.slice(0,4),+mo.slice(5,7),0).getDate(),D=[...Array(n)].map((_,i)=>i+1),td=today(),I=scIdx(doc,g);
+  const cc={OR:'#fee2e2',Ward:'#dcfce7',ER:'#ffedd5',Clinic:'#dbeafe',Endoscopy:'#ede9fe',ICU:'#fce7f3','On call':'#fef9c3','Off / leave':'#f3f4f6'};
+  return `<div class="sctw"><table class="sct"><thead><tr><th>Name</th>${D.map(d=>{const ds=mo+'-'+String(d).padStart(2,'0'),w=new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'narrow'});return `<th class="${ds===td?'sctd':''}">${d}<br><span class="note">${w}</span></th>`}).join('')}</tr></thead><tbody>${I.map(pi=>{const p=doc.people[pi];return `<tr><th>${esc(p.name)}${!g&&p.group?`<br><span class="note">${esc(p.group)}</span>`:''}</th>${D.map(d=>{const v=p.days[String(d)]||'',c=v?pcat(p,String(d)):'';return `<td class="${mo+'-'+String(d).padStart(2,'0')===td?'sctd':''}"${c&&cc[c]?` style="background:${cc[c]};color:#111"`:''}${edit?` data-scset="${pi}|${d}"`:''}>${esc(v)}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div><p class="note" style="margin-top:6px">${SCC.filter(([c])=>cc[c]).map(([c,i])=>`<span style="background:${cc[c]};padding:1px 6px;border-radius:4px;color:#111">${i} ${esc(c)}</span>`).join(' ')}</p>`}
+function scStat(doc,g){const I=scIdx(doc,g),rows=I.map(pi=>{const p=doc.people[pi],c={};let tot=0;for(const d of Object.keys(p.days)){const k=pcat(p,d);if(!k)continue;c[k]=(c[k]||0)+1;tot++}return {p,c,tot}});
+  const T={};rows.forEach(r=>{for(const [k,v] of Object.entries(r.c))T[k]=(T[k]||0)+v});const cols=SCCN.filter(k=>T[k]);return {rows,T,cols}}
+function scStatHtml(doc,g){const {rows,T,cols}=scStat(doc,g),mode=S.scSm||'share';if(!rows.length)return '<div class="card empty">Nothing to count</div>';
+  const pc=(a,b)=>b?Math.round(a*100/b):0,sorted=[...rows].sort((a,b)=>(b.c.OR||0)-(a.c.OR||0)||b.tot-a.tot);
+  const bar=(v,col)=>`<div class="scbar"><span style="width:${Math.min(100,v)}%;background:${col}"></span></div>`;
+  const colr={OR:'#ef4444',Ward:'#22c55e',ER:'#f97316',Clinic:'#3b82f6',Endoscopy:'#8b5cf6',ICU:'#ec4899','On call':'#eab308','Off / leave':'#9ca3af',Other:'#64748b'};
+  return `<div class="seg wst" style="margin-bottom:8px"><button data-scsm="share" class="${mode==='share'?'on':''}">Share of the team</button><button data-scsm="time" class="${mode==='time'?'on':''}">Each person's time</button></div>
+  <p class="note" style="margin:0 0 8px">${mode==='share'?'Of all the team’s days in each area this month, the percent each person did.':'How each person’s scheduled days split between areas.'}</p>
+  <div class="card" style="padding:10px 12px;margin-bottom:8px"><b>Team total days</b><div class="note" style="color:var(--ink);line-height:1.7">${cols.map(k=>`${SCC.find(x=>x[0]===k)[1]} ${esc(k)} <b>${T[k]}</b>`).join(' · ')}</div></div>
+  ${sorted.map(({p,c,tot})=>`<div class="card scst"><div class="hrow" style="margin:0 0 4px"><b>${esc(p.name)}</b><span class="note">${esc(p.group||'')}${p.group?' · ':''}${tot} day${tot===1?'':'s'}</span></div>${cols.filter(k=>c[k]).map(k=>{const v=mode==='share'?pc(c[k],T[k]):pc(c[k],tot);return `<div class="scsr"><span>${SCC.find(x=>x[0]===k)[1]} ${esc(k)}</span>${bar(v,colr[k])}<b>${v}%</b><span class="note">${c[k]}d</span></div>`}).join('')}</div>`).join('')}
+  ${S.dl?`<button data-exp="schedstat" style="width:100%;margin-top:10px">Export statistics – Excel · Word · PDF</button>`:''}`}
+function scStatDoc(){const mo=S.scMonth||today().slice(0,7),doc=(S.sched||{})[mo];if(!doc)return{title:'Schedule',sections:[]};const g=S.scGrp||'',{rows,T,cols}=scStat(doc,g),pc=(a,b)=>b?Math.round(a*100/b)+'%':'';
+  return{title:'Schedule statistics – '+mName(mo)+(g?' – '+g:''),sections:[{h:'Share of the team (percent of all team days in each area)',head:['Name','Group','Days',...cols],rows:rows.map(({p,c,tot})=>[p.name,p.group||'',String(tot),...cols.map(k=>c[k]?pc(c[k],T[k]):'')])},{h:'Each person’s time (percent of own scheduled days)',head:['Name','Group','Days',...cols],rows:rows.map(({p,c,tot})=>[p.name,p.group||'',String(tot),...cols.map(k=>c[k]?pc(c[k],tot):'')])},{h:'Team total days',head:cols,rows:[cols.map(k=>String(T[k]))]}]}}
+function scWeek(){const o={};for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=lday(d.toISOString()),doc=(S.sched||{})[ds.slice(0,7)];if(!doc)continue;const k=String(+ds.slice(8)),G={};doc.people.forEach(p=>{const w=p.days[k];if(w)(G[w]=G[w]||[]).push(p.name+(p.group?' ('+p.group+')':''))});if(Object.keys(G).length)o[ds]=G}return o}
+function scMonthStats(){const mo=today().slice(0,7),doc=(S.sched||{})[mo];if(!doc)return null;const {rows,T}=scStat(doc,'');return{month:mo,team_total_days:T,people:rows.map(({p,c,tot})=>({name:p.name,group:p.group||'',days:tot,by_area:c}))}}
 function vSched(){const head=isHead(),mo=S.scMonth||today().slice(0,7),dr=S.scDraft&&S.scDraft.month===mo?S.scDraft:null,doc=dr||(S.sched||{})[mo],tab=S.scTab||'day';
-  const up=head&&S.imgOK?`<label class="btn" style="flex:1;margin:0;justify-content:center">📷 ${doc?'Replace':'Add'} timetable photo<input type="file" accept="image/*" multiple data-scimg hidden></label>`:'';
+  const G=scGroups(doc),g=G.includes(S.scGrp)?S.scGrp:'';
+  const up=head&&S.imgOK?`<label class="btn" style="flex:1;margin:0;justify-content:center">📷 Add timetable photo${doc?' (another grade or an update)':''}<input type="file" accept="image/*" multiple data-scimg hidden></label>`:'';
+  const gbar=G.length>1&&!dr?`<div class="scpp" style="margin-bottom:8px"><button class="chip${!g?' on':''}" data-scgrp="">Everyone</button>${G.map(x=>`<button class="chip${g===x?' on':''}" data-scgrp="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'';
   let body='';
   if(S.scBusy)body=`<div class="card empty" style="font-size:18px">⏳ ${esc(S.scBusy)}</div>`;
-  else if(!doc)body=`<div class="card empty">No timetable for ${esc(mName(mo))} yet.${head?' Photograph the monthly rota and it will be read automatically.':' The head of department adds it.'}</div>`;
-  else if(dr)body=`<div class="banner" style="margin-bottom:8px">Check the table – tap any cell to correct it, then save.</div>${scGrid(dr,true)}<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="ok" data-scok="1" style="flex:2;margin:0">✓ Save timetable</button><button data-scno="1" style="flex:1;margin:0">Cancel</button></div>`;
-  else{const me=scMe(doc.people);
-    if(tab==='day'){const d=S.scDay&&S.scDay.slice(0,7)===mo?S.scDay:(today().slice(0,7)===mo?today():mo+'-01'),k=String(+d.slice(8)),G={};
-      doc.people.forEach(p=>{const w=p.days[k];if(w)(G[w]=G[w]||[]).push(p.name)});const keys=Object.keys(G).sort((a,b)=>scRank(a)-scRank(b)||a.localeCompare(b));
+  else if(!doc)body=`<div class="card empty">No timetable for ${esc(mName(mo))} yet.${head?' Photograph each monthly rota (interns, residents, specialists, consultants…) – they are read and combined automatically.':' The head of department adds it.'}</div>`;
+  else if(dr)body=`<div class="banner" style="margin-bottom:8px">Check the table – tap any cell to correct it, then save.${(S.sched||{})[mo]?' Saving adds these people to the month (same names are updated).':''}</div>${scGrid(dr,true,'')}<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="ok" data-scok="1" style="flex:2;margin:0">✓ Save timetable</button><button data-scno="1" style="flex:1;margin:0">Cancel</button></div>`;
+  else{const I=scIdx(doc,g),me=scMe(doc.people);
+    if(tab==='day'){const d=S.scDay&&S.scDay.slice(0,7)===mo?S.scDay:(today().slice(0,7)===mo?today():mo+'-01'),k=String(+d.slice(8)),GR={};
+      I.forEach(pi=>{const p=doc.people[pi],w=p.days[k];if(w){const c=pcat(p,k);(GR[c]=GR[c]||[]).push({n:p.name,w,g:p.group})}});const keys=SCCN.filter(c=>GR[c]);
       body=`<div class="scnav"><button data-scday="-1" aria-label="Previous day">‹</button><b>${esc(waDay(d))} · ${esc(new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}))}</b><button data-scday="1" aria-label="Next day">›</button></div>
       ${me>=0?`<div class="card" style="padding:10px 12px;margin-bottom:8px">You: <b>${esc(doc.people[me].days[k]||'Not on the table')}</b></div>`:''}
-      ${keys.length?keys.map(w=>`<div class="scg"><div class="scg-h">${esc(w)} <span class="note">${G[w].length}</span></div><div class="scg-n">${G[w].map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div></div>`).join(''):'<div class="card empty">Nothing recorded for this day</div>'}`}
-    else if(tab==='per'){const pi=S.scPer!=null&&doc.people[S.scPer]?S.scPer:(me>=0?me:0),p=doc.people[pi],n=new Date(+mo.slice(0,4),+mo.slice(5,7),0).getDate();
-      body=`<div class="scpp">${doc.people.map((x,i)=>`<button class="chip${i===pi?' on':''}" data-scper="${i}">${esc(x.name)}${i===me?' (you)':''}</button>`).join('')}</div>
-      <div class="list">${[...Array(n)].map((_,i)=>{const ds=mo+'-'+String(i+1).padStart(2,'0'),w=p.days[String(i+1)];return w?`<div class="item${ds===today()?' sctoday':''}"><div class="t"><b style="font-weight:600">${esc(new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}</b></div><span>${esc(w)}</span></div>`:''}).join('')}</div>`}
-    else body=scGrid(doc,head)+(doc.legend?`<p class="note">${esc(doc.legend)}</p>`:'')}
+      ${keys.length?keys.map(c=>`<div class="scg"><div class="scg-h">${SCC.find(x=>x[0]===c)[1]} ${esc(c)} <span class="note">${GR[c].length}</span></div><div class="scg-n">${GR[c].map(x=>`<span class="chip">${esc(x.n)}${x.w&&x.w.toLowerCase()!==c.toLowerCase()?` <span class="note">· ${esc(x.w)}</span>`:''}</span>`).join('')}</div></div>`).join(''):'<div class="card empty">Nothing recorded for this day</div>'}`}
+    else if(tab==='per'){const pi=S.scPer!=null&&doc.people[S.scPer]&&I.includes(S.scPer)?S.scPer:(I.includes(me)?me:I[0]),p=doc.people[pi],n=new Date(+mo.slice(0,4),+mo.slice(5,7),0).getDate();
+      body=p?`<div class="scpp">${I.map(i=>`<button class="chip${i===pi?' on':''}" data-scper="${i}">${esc(doc.people[i].name)}${i===me?' (you)':''}</button>`).join('')}</div>
+      <div class="list">${[...Array(n)].map((_,i)=>{const ds=mo+'-'+String(i+1).padStart(2,'0'),w=p.days[String(i+1)];return w?`<div class="item${ds===today()?' sctoday':''}"><div class="t"><b style="font-weight:600">${esc(new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}</b></div><span>${esc(w)}</span></div>`:''}).join('')}</div>`:'<div class="card empty">No one in this group</div>'}
+    else if(tab==='st')body=scStatHtml(doc,g);
+    else body=scGrid(doc,head,g)+(doc.legend?`<p class="note">${esc(doc.legend)}</p>`:'')+(head&&g?`<button data-scgdel="${esc(g)}" style="width:100%;margin-top:10px;color:var(--red)">Remove the ${esc(g)} table from ${esc(mName(mo))}</button>`:'')}
   app.innerHTML=`<a class="back" href="#home">←</a><div class="hrow"><h2 style="margin:0">🗓 Team schedule</h2></div>
   <div class="scnav" style="margin:8px 0"><button data-scmo="-1" aria-label="Previous month">‹</button><b>${esc(mName(mo))}</b><button data-scmo="1" aria-label="Next month">›</button></div>
-  ${doc&&!dr&&!S.scBusy?`<div class="seg wst" style="margin-bottom:10px">${[['day','Who is where'],['per','By person'],['tbl','Month table']].map(([k,n])=>`<button data-sctab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`:''}
+  ${doc&&!dr&&!S.scBusy?`<div class="seg wst sct4" style="margin-bottom:8px">${[['day','Who is where'],['per','By person'],['tbl','Table'],['st','Statistics']].map(([k,n])=>`<button data-sctab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${gbar}`:''}
   ${body}${up&&!dr&&!S.scBusy?`<div class="row" style="margin-top:14px">${up}</div>`:''}`}
 function statsDoc(){
   const s=teamStats(),C=s.comp,rng=(S.sp||7)+' days to '+new Date().toLocaleDateString('en-GB');
@@ -1282,11 +1314,11 @@ function applyAI(id){
 }
 
 /* ---------- images ---------- */
-async function shrink(blob,max=1600){
+async function shrink(blob,max=1600,q=.85){
   try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-    return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',.85))}catch(e){return blob}
+    return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',q))}catch(e){return blob}
 }
-function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type)&&!(S.pdfOK&&f.type==='application/pdf'))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1)}
+function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type)&&!(S.pdfOK&&f.type==='application/pdf'))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1);if(id==='adata')qsPre()}
 async function storeShots(id,blobs){
   for(const b of blobs){try{const r=await S.assets.upload(b);const p=clone(S.pts[id]);p.media=[...p.media,{id:r.id,type:r.contentType||'image/jpeg',kind:'Screenshot',at:now(),by:S.uid||''}];save(p)}catch(e){}}
 }
@@ -1863,11 +1895,9 @@ Data: «${note}»`,{modelTier:'default'});
       const ty=sec==='path'?'pathology':sec==='dis'?'discharge':sec==='op'?'operative_note':(['pathology','operative_note','discharge','cardex','id','orders','clinic_history','scan'].includes(r.type)?'other':r.type);
       await adFile(p.id,{r:{...r,type:ty,phase:sec,english:r.english||note},blobs:[]});done();return}
     S.adst={busy:`Reading ${pend.length} file${pend.length===1?'':'s'}…`};render(1);
-    const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1600)));const per=Math.max(1,Math.min(S.maxImg||4,3)),jobs=[];
-    for(let i=0;i<imgs.length;i+=per){const ch=imgs.slice(i,i+per),i0=i;
-      jobs.push(S.sample.json(`QUICK SORT – do NOT transcribe. These ${ch.length} files are pages of medical documents of ONE surgical patient (${p.name||''}, MRN ${p.mrn||''}); the doctor is filing them in the ${ADN[sec]} section.
-${note?'The doctor added: «'+note+'». ':''}Return ONLY JSON {"type":"cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other – scan = actual radiology images; cardex = ward chart / observation sheet; clinic_history = clinic or outpatient record","date":"YYYY-MM-DD","title":"short"}`,{modelTier:'default',images:ch,fast:true}).then(r=>({r:r||{},imgs:pend.slice(i0,i0+per),blobs:ch,lite:1})))}
-    const docs=await Promise.all(jobs);
+    qsPre();const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1600))),Promise.all(pend.map(x=>qsOne(x).catch(()=>({}))))]);
+    const docs=[];rs.forEach((r,k)=>{const l=docs[docs.length-1],t=r.type||'other';if(l&&l.r.type===t){l.imgs.push(pend[k]);l.blobs.push(imgs[k])}else docs.push({r:{type:t,date:r.date||'',title:r.title||''},imgs:[pend[k]],blobs:[imgs[k]],lite:1})});
+
     S.adst={busy:'Filing…'};S.adPlan=docs.map(d=>({d,pid:p.id,mrn:String(p.mrn||''),name:p.name||'',dest:sec,sub:'',sug:{d:sec}}));
     S.cfBatch=1;for(const it of [...S.adPlan]){const i=S.adPlan.indexOf(it);if(i>=0)await adGo(i,true)}S.cfBatch=0;
     const left=S.adPlan.length;if(left){S.adPlan=[];S.adst={err:'Could not file '+left+' item'+(left>1?'s':'')+' – please try again'};render(1);return}
@@ -1892,11 +1922,18 @@ function vAdata(){
   ${thumbsHtml('adata')}${(S.adVid||[]).length?`<div class="card" style="padding:10px;margin-top:8px">🎬 ${S.adVid.length} video${S.adVid.length>1?'s':''} – ${S.adVid.map(f=>esc(f.name)).join(', ')} <button data-advx="1" style="width:auto;margin:0 0 0 8px;min-height:32px">✕</button></div>`:''}${(n||tx||(S.adVid||[]).length)&&!st.busy&&S.sample?`<button class="ok" data-adgo="1" style="font-size:20px">OK – file ${n?n+' photo'+(n===1?'':'s'):(S.adVid||[]).length?'the video':'the data'}</button>`:''}`;
 }
 function adCand(q){const nm=(q.r.name||'').toLowerCase().split(/\s+/).filter(w=>w.length>2);if(!nm.length)return[];return all().map(p=>({p,s:nm.filter(w=>((p.name||'')+' '+(p.nameAr||'')).toLowerCase().includes(w)).length})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,5).map(x=>x.p)}
+const QSP=`QUICK SORT – do NOT transcribe. One photo of a medical document of a surgical patient (Arabic or English). Return the MRN exactly as written (empty if not clearly visible – never guess), the patient name, the document type, the date, where it belongs, a short title and why (max 6 words).
+Return ONLY JSON {"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty","title":"","why":""}
+type: id = only identifies the patient (sticker, card, wristband); cardex = ward chart / observation or vital-signs sheet; scan = an actual radiology image (CT/MRI/X-ray/US on screen or film), not a report; orders = mainly a list of requested tests / consultations; clinic_history = clinic or outpatient record or hospital computer screen with history / examination.
+where: pre = before surgery (history, work-up labs, imaging / endoscopy reports, clinic notes); op = operative note / anaesthesia; post = after surgery or during admission (cardex, ward notes, post-op labs); path = histopathology; img = radiology images; dis = discharge letter; duty = tests to do.`;
+// starts reading a photo the moment it is added; the result is reused when OK is pressed
+function qsOne(x){if(!S.sample)return Promise.reject({code:'error',message:'AI not available'});if(x._qs)return x._qs;
+  x._qs=(async()=>{const b=await shrink(x.blob,1024,.7);const r=await S.sample.json(QSP,{modelTier:'quick',images:[b],fast:true,quick:true});return r&&typeof r==='object'?r:{}})();
+  x._qs.catch(()=>{x._qs=null});return x._qs}
+function qsPre(){if(!S.sample||S.adFix?.sec==='img')return;for(const x of S.imgs.adata||[])qsOne(x).catch(()=>{})}
 async function adPeek(){
   const pend=S.imgs.adata||[];if(!S.sample||!pend.length||S.adPeekBusy||S.pb?.ad?.ok||String(S.pb?.ad?.q||'').trim())return;S.adPeekBusy=1;S.adPeek={busy:1};render(1);
-  try{const imgs=await Promise.all(pend.slice(0,Math.min(2,S.maxImg||2)).map(x=>shrink(x.blob,1600)));
-    const r=await S.sample.json(`Read the patient identifiers on these photos (hospital sticker, card, lab or report header). Copy them exactly as written; leave empty if not clearly legible – never guess.${HWR}
-Return ONLY JSON {"mrn":"digits only","name":""}`,{modelTier:'default',images:imgs});
+  qsPre();try{const r=await qsOne(pend[0]);
     const m=String(r?.mrn||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');S.adPeek={mrn:m,name:String(r?.name||'')};
     if(m&&!S.pb?.ad?.ok&&!String(S.pb?.ad?.q||'').trim()){S.pb=S.pb||{};S.pb.ad={q:m};S.adPeek.filled=1}
   }catch(e){S.adPeek={}}
@@ -1913,12 +1950,10 @@ Data: «${note}»`,{modelTier:'default',fast:true});
     const m=typed||String(r.mrn||'').trim(),p=m&&all().find(x=>String(x.mrn||'').trim()===m),sg=adSug(r,p),unk=r.type==='other'&&!ADN[r.where];
     S.adPlan=[...(S.adPlan||[]),{d:{r:{...r,english:r.english||note},imgs:[],blobs:[],note},mrn:m,name:(p?p.name:r.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}];S.draft.adata='';S.adst={};toast('Check the patient, then where it goes')}catch(e){S.adst={err:aiErr(e)}}render(1);scrollTo(0,0);return}
   S.adst={busy:`Reading ${pend.length} photo${pend.length===1?'':'s'}…`};render(1);
-  try{const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1600)));const per=Math.max(1,Math.min(S.maxImg||4,3)),out=[],jobs=[];
-    for(let i=0;i<imgs.length;i+=per){const ch=imgs.slice(i,i+per),i0=i;jobs.push(S.sample.json(`QUICK SORT – do NOT transcribe. These ${ch.length} photos (in order) are medical documents for surgical patients: cardex / ward chart, lab results, pathology, imaging / endoscopy reports, clinic or operative notes (Arabic or English).
-${note?'The doctor added this note about the same patient: «'+note+'». ':''}For each photo return only: the MRN exactly as written (empty if not clearly visible – never guess), the patient name, the document type, the date, where it belongs, a short title and why (max 8 words). If a photo is clearly the next page of the previous photo, set "same":true.
-Return ONLY JSON {"photos":[{"i":0,"same":false,"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other – scan = an actual radiology image (CT/MRI/X-ray/US slices on a screen or film), not a written report; cardex = the ward chart / observation sheet / cardex of an admitted patient; orders = a paper or form that mainly lists requested investigations / consultations to do (duties); use id when the photo only identifies the patient (sticker, card, wristband) with no clinical data; cardex = ward chart / nursing or vital-signs sheet of an inpatient; clinic_history = a clinic or outpatient record, e.g. a photo of the hospital computer screen with the history, examination or orders","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty – where this belongs in the patient file: pre = before surgery (history, work-up labs, imaging and endoscopy reports, clinic notes); op = operative note / anaesthesia record; post = after surgery or during admission (cardex, ward notes, post-op labs, drain charts); path = histopathology; img = actual radiology images; dis = discharge letter; duty = requested tests to do","title":"short","why":"max 8 words"}]}`,{modelTier:'default',images:ch,fast:true}).then(r=>({r,i0,n:ch.length})))}
-    for(const {r,i0,n} of await Promise.all(jobs))for(let k=0;k<n;k++){const x=(r?.photos||[]).find(a=>+a.i===k)||(r?.photos||[])[k]||{};out.push({x,img:pend[i0+k],blob:imgs[i0+k]})}
-    const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&(o.x.same||(!o.x.mrn&&!o.x.name&&o.x.type===l.r.type))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob],lite:1})}
+  try{qsPre();let k0=0;const tot=pend.length;
+    const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1600))),Promise.all(pend.map(x=>qsOne(x).then(r=>{k0++;if(tot>1){S.adst={busy:`Reading ${tot} photos… ${k0} done`};render(1)}return r},e=>({__e:e}))))]);
+    if(rs.every(r=>r.__e))throw rs[0].__e;const out=rs.map((x,k)=>({x:x.__e?{}:x,img:pend[k],blob:imgs[k]}));
+    const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&o.x.type!=='id'&&(o.x.same||(o.x.type===l.r.type&&((!o.x.mrn&&!o.x.name)||(o.x.mrn&&String(o.x.mrn)===String(l.r.mrn||'')))))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob],lite:1})}
     delete S.imgs.adata;const idd=(docs.find(d=>d.r.type==='id'&&(d.r.mrn||d.r.name))||{r:{}}).r,idm=String(idd.mrn||'').trim();
     const add=docs.filter(d=>d.r.type!=='id').map(d=>{const m=typed||String(d.r.mrn||'').trim()||idm,p=m&&all().find(x=>String(x.mrn||'').trim()===m);const sg=adSug(d.r,p),unk=d.r.type==='other'&&!ADN[d.r.where];return{d,mrn:m,name:(p?p.name:d.r.name||idd.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}});
     S.adPlan=[...(S.adPlan||[]),...add];S.draft.adata='';S.adst={};
@@ -2018,6 +2053,7 @@ Earlier chat: ${JSON.stringify(S.aihC.asst.slice(-4).map(x=>({q:x.q,a:x.a})))}
 PATIENTS MENTIONED (full data): ${JSON.stringify(det)}
 ALL PATIENTS (brief): ${JSON.stringify(list)}
 TEAM SCHEDULE (today and next 6 days, who is where): ${JSON.stringify(scWeek())}
+THIS MONTH'S ROTA STATISTICS (days per area per person): ${JSON.stringify(scMonthStats())}
 OPERATIONS LOGBOOK (every operation with its team and roles – use for statistics, count carefully): ${JSON.stringify(opLogAll())}
 ORDER: ${q}`,{modelTier:'complex'});
     const acts=(Array.isArray(r?.actions)?r.actions:[]).filter(a=>ASACT[a?.type]).slice(0,6);
@@ -2146,7 +2182,7 @@ function vApprq(){if(!(isHead()||S.owner)){vHome();return}
   const rl=a=>`${esc(a.scope==='inpatients'?'Inpatients':a.scope==='clinic'?'Clinic patients':'All patients')}${(a.rules||[]).length?' where '+a.rules.map(r=>`${esc(APN[r.field]||r.field)} ${esc(String(r.op).replace('_',' '))}${['is_true','is_false','exists'].includes(r.op)?'':' '+esc(String(r.value))}`).join(' and '):''}`;
   app.innerHTML=`<a class="back" href="#home">←</a><h2>🛡️ Approvals</h2>
   ${typeof vTeam==='function'?`<a class="tile" href="#team" style="margin-bottom:14px">${IC.find}<div><b>Team &amp; settings</b><span>${stp?stp+' account'+(stp>1?'s':'')+' waiting · ':''}people, roles, AI key</span></div></a>`:''}
-  ${(()=>{const W=stPend();return `<h3 style="margin:6px 0 8px">People waiting <span class="note">${W.length}</span></h3>${W.length?W.map(([u,s])=>`<div class="card" style="padding:12px"><b style="font-size:18px">${esc(s.name||'')}</b><div class="note">${esc([s.username||s.email||'',s.at?'asked '+fmt(s.at):''].filter(Boolean).join(' · '))}</div><div class="note" style="margin:10px 0 4px">Approve as</div><div class="mchips">${ROLES.filter(r=>r!=='Head of department').map(r=>`<button data-stok="${esc(u)}|${esc(r)}">${esc(r)}</button>`).join('')}</div><button data-stno="${esc(u)}" style="margin:10px 0 0;color:var(--red)">Reject</button></div>`).join(''):'<div class="card empty" style="padding:16px">No one waiting</div>'}`})()}
+  ${(()=>{const W=stPend();return `<h3 style="margin:6px 0 8px">People waiting <span class="note">${W.length}</span></h3>${W.length?W.map(([u,s])=>`<div class="card" style="padding:12px"><b style="font-size:18px">${esc(s.name||'')}</b><div class="note">${esc([s.username||s.email||'',s.at?'asked '+fmt(s.at):''].filter(Boolean).join(' · '))}</div><div class="note" style="margin:10px 0 4px">Approve as</div><div class="mchips">${ROLES.filter(r=>r!=='Head of department').map(r=>`<button data-stok="${esc(u)}|${esc(r)}">${esc(r)}</button>`).join('')}<button data-stother="${esc(u)}">Other…</button></div><button data-stno="${esc(u)}" style="margin:10px 0 0;color:var(--red)">Reject</button></div>`).join(''):'<div class="card empty" style="padding:16px">No one waiting</div>'}`})()}
   ${(()=>{const W=rmPend();return `<h3 style="margin:16px 0 8px">Patients to remove <span class="note">${W.length}</span></h3>${W.length?W.map(p=>`<div class="card" style="padding:12px"><a href="#j-${esc(p.id)}" style="color:inherit;text-decoration:none"><b style="font-size:18px"><bdi>${esc(p.name||'Unnamed')}</bdi></b> <span class="note">· MRN ${esc(p.mrn||'–')}</span></a><div class="note">${esc(dxS(p)||'')}</div><div class="note">Asked by ${esc(nameOf(p.rmReq.by))} · ${esc(fmt(p.rmReq.at))}${p.rmReq.why?' · “'+esc(p.rmReq.why)+'”':''}</div><div class="row" style="margin:10px 0 0;flex-wrap:nowrap"><button data-rmyes="${esc(p.id)}" style="flex:1;margin:0;color:var(--red)">🗑 Remove</button><button class="ok" data-rmno="${esc(p.id)}" style="flex:1;margin:0">Keep</button></div></div>`).join(''):'<div class="card empty" style="padding:16px">No requests</div>'}`})()}
   <h3 style="margin:16px 0 8px">New apps waiting <span class="note">${P.length}</span></h3>
   ${P.length?P.map(a=>`<div class="card" style="padding:12px"><div class="apcard" style="margin:0 0 8px"><span class="ios-ic" style="background:${esc(a.color||'#475569')};width:52px;height:52px;font-size:26px;border-radius:13px;flex:none">${esc(a.icon||'📌')}</span><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><div class="note">${esc(a.desc||'')}</div><div class="note">By ${esc(nameOf(a.by))} · ${esc(fmt(a.upd||a.at))} · ${apMatch(a).length} patients now</div></div></div>
@@ -2605,6 +2641,8 @@ document.addEventListener('click',e=>{
   const dp=t.closest('[data-dutyprog]');if(dp){S.fprog=dp.dataset.dutyprog;S.fday='';S.tv='prog';return}
   const ob=t.closest('[data-openimg]');if(ob){e.preventDefault();openImg(ob.dataset.openimg);return}
   const im=t.closest('img[data-imgid]');if(im&&!t.closest('button')){openImg(im.dataset.imgid);return}
+  const sto=t.closest('[data-stother]');if(sto){if(!isHead())return;const u=sto.dataset.stother;sheet('Other role',`<p class="note" style="margin:0 0 8px">${esc(staffOf(u)?.name||'')}</p><input id="orole" dir="auto" placeholder="e.g. Lecturer, Fellow, Physician assistant"><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="omed" checked style="width:22px;height:22px"> Doctor – can enter medical data</label><button class="ok" data-stoth="${esc(u)}" style="margin-top:12px">✓ Approve with this role</button>`);setTimeout(()=>$('#orole')?.focus(),80);return}
+  const sth=t.closest('[data-stoth]');if(sth){if(!isHead())return;const u=sth.dataset.stoth,r=($('#orole')?.value||'').trim();if(!r){toast('Write the role');return}const st={...clone(S.staff[u]||{}),role:r,med:!!$('#omed')?.checked,approved:true,status:'ok',okBy:S.uid||'',okAt:now()};delete st.rejected;S.staff[u]=st;closeSheet();if(S.db&&S.mode==='db')S.db.collection('staff').doc(u).set(st).then(()=>toast('Approved: '+r),e=>toast(e.message||'Not saved'));else toast('Approved: '+r);render(1);return}
   const tcm=t.closest('[data-tcm]');if(tcm){const m=(S.tchat||[]).find(x=>x.id===tcm.dataset.tcm);if(m&&(m.by===S.uid||isHead()))sheet('Message',`<p class="note" style="margin:0 0 10px">${esc(nameOf(m.by))} · ${esc(fmtT(m.at))}</p><button data-tcdel="${esc(m.id)}" style="width:100%;color:var(--red)">🗑 Delete for everyone</button>`);return}
   const scc=t.closest('[data-scset]');if(scc&&isHead()){const [pi,d]=scc.dataset.scset.split('|'),mo=S.scMonth||today().slice(0,7),doc=S.scDraft&&S.scDraft.month===mo?S.scDraft:(S.sched||{})[mo],p=doc?.people[+pi];if(!p)return;
     sheet(p.name+' · '+d+' '+mName(mo),`<input id="scv" dir="auto" value="${esc(p.days[d]||'')}" placeholder="e.g. OR, Clinic, On call, Off"><button class="ok" data-scsave="${pi}|${d}" style="margin-top:10px">Save</button>`);setTimeout(()=>$('#scv')?.focus(),80);return}
@@ -2656,7 +2694,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.ibfind)return ibFind();
   if(b.dataset.ibgo)return ibGo(b.dataset.ibgo);
   if(b.dataset.appr){const u=b.dataset.appr,st=clone(S.staff[u]);st.approved=!st.approved;S.db.collection('staff').doc(u).set(st).then(()=>toast(st.approved?'Approved':'Removed'),e=>toast(e.message));return}
-  if(b.dataset.setrole){const u=b.dataset.setrole;return pick('Role',ROLES.map(r=>[r,r]),S.staff[u]?.role||'',v=>{const st=clone(S.staff[u]);st.role=v;S.db.collection('staff').doc(u).set(st).then(()=>toast('Role: '+v),e=>toast(e.message))})}
+  if(b.dataset.setrole){const u=b.dataset.setrole;return pick('Role',[...ROLES.map(r=>[r,r]),['__o','Other…']],S.staff[u]?.role||'',v=>{if(v==='__o'){setTimeout(()=>{const x=document.createElement('button');x.dataset.stother=u;x.hidden=true;document.body.appendChild(x);x.click();x.remove()},60);return}const st=clone(S.staff[u]);st.role=v;delete st.med;S.db.collection('staff').doc(u).set(st).then(()=>toast('Role: '+v),e=>toast(e.message))})}
   if(b.id==='ai-save'){const cfg={key:$('#ai-key').value.trim(),model:$('#ai-model').value.trim()||'gemini-3.8-flash'};LS.set('ppp-lang',$('#ai-lang').value.trim()||'ar-EG');S.db.collection('config').doc('ai').set(cfg).then(()=>toast('Saved'),e=>toast(e.message));return}
   if(!canMed()){const onNew=location.hash==='#new';
     if(b.dataset.inl||b.dataset.inlok||b.dataset.inlmic||b.id==='vgo'||b.id==='vapply'||b.id==='addinv'||b.dataset.rminv||b.dataset.invdel||b.dataset.pickf||b.dataset.pk==='stage'||b.dataset.conf||b.id==='del'||b.dataset.ask||b.dataset.askmic||b.dataset.askw||b.dataset.gpp||b.dataset.gpnew||(b.dataset.ipgo&&b.dataset.ipgo!=='inew')||((b.id==='mic'||b.dataset.w)&&!onNew&&!location.hash.startsWith('#ip')&&location.hash!=='#inew'&&!b.dataset.key)||b.dataset.ndadd)return noMed()}
@@ -2670,6 +2708,7 @@ document.addEventListener('click',e=>{
     if(w==='prog')return exportMenu(listDoc(PN[b.dataset.k]+' patients',all().filter(p=>p.prog===b.dataset.k)));
     if(w==='stats')return exportMenu(statsDoc());
     if(w==='logbook')return exportMenu(logDoc(b.dataset.lu||S.uid));
+    if(w==='schedstat')return exportMenu(scStatDoc());
     if(w==='surv'){const r=all().filter(p=>p.surv).flatMap(p=>p.surv.items.filter(i=>!i.done).map(i=>({p,i}))).sort((a,b)=>a.i.due.localeCompare(b.i.due));return exportMenu({title:'Surveillance schedule',sections:[{h:'Due',head:['Due','Patient','MRN','Test','Diagnosis','Phone'],rows:r.map(({p,i})=>[i.due,p.name,p.mrn,svName(i),dxS(p),p.phone])}]})}
     if(w==='find'){const r=searchRes();return exportMenu(listDoc(r.length?'Search: '+S.q:'Registered patients',r.length?r:all()))}
     if(w==='track'||w==='radio')return exportMenu(trackDoc());}
@@ -2820,10 +2859,13 @@ document.addEventListener('click',e=>{
   if(b.dataset.scmo){const [y,m]=(S.scMonth||today().slice(0,7)).split('-').map(Number),d=new Date(y,m-1+(+b.dataset.scmo),1);S.scMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');S.scDay='';S.scDraft=null;render(1);return}
   if(b.dataset.scday){const mo=S.scMonth||today().slice(0,7),cur=S.scDay&&S.scDay.slice(0,7)===mo?S.scDay:(today().slice(0,7)===mo?today():mo+'-01'),d=new Date(cur+'T00:00:00');d.setDate(d.getDate()+(+b.dataset.scday));const ds=lday(d);S.scDay=ds;S.scMonth=ds.slice(0,7);render(1);return}
   if(b.dataset.sctab){S.scTab=b.dataset.sctab;render(1);return}
+  if(b.dataset.scgrp!==undefined){S.scGrp=b.dataset.scgrp;S.scPer=null;render(1);return}
+  if(b.dataset.scsm){S.scSm=b.dataset.scsm;render(1);return}
+  if(b.dataset.scgdel){if(!isHead())return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}const mo=S.scMonth||today().slice(0,7),doc=clone((S.sched||{})[mo]);if(!doc)return;doc.people=doc.people.filter(p=>(p.group||'')!==b.dataset.scgdel);scSave(doc);S.scGrp='';toast('Removed');render(1);return}
   if(b.dataset.scper!==undefined){S.scPer=+b.dataset.scper;render(1);return}
-  if(b.dataset.scok){if(S.scDraft){scSave(S.scDraft);toast('Timetable saved for '+mName(S.scDraft.month));S.scDraft=null;S.scTab='day'}render(1);return}
+  if(b.dataset.scok){if(S.scDraft){scSave(scMerge(S.scDraft));toast('Timetable saved for '+mName(S.scDraft.month));S.scDraft=null;S.scTab='day'}render(1);return}
   if(b.dataset.scno){S.scDraft=null;render(1);return}
-  if(b.dataset.scsave){const [pi,d]=b.dataset.scsave.split('|'),v=($('#scv')?.value||'').trim(),mo=S.scMonth||today().slice(0,7),base=S.scDraft&&S.scDraft.month===mo?S.scDraft:clone((S.sched||{})[mo]);if(!base)return;const p=base.people[+pi];if(v)p.days[d]=v;else delete p.days[d];closeSheet();if(S.scDraft&&S.scDraft.month===mo)S.scDraft=base;else scSave(base);render(1);return}
+  if(b.dataset.scsave){const [pi,d]=b.dataset.scsave.split('|'),v=($('#scv')?.value||'').trim(),mo=S.scMonth||today().slice(0,7),base=S.scDraft&&S.scDraft.month===mo?S.scDraft:clone((S.sched||{})[mo]);if(!base)return;const p=base.people[+pi];p.cats=p.cats||{};if(v){p.days[d]=v;p.cats[d]=scCat(v)}else{delete p.days[d];delete p.cats[d]}closeSheet();if(S.scDraft&&S.scDraft.month===mo)S.scDraft=base;else scSave(base);render(1);return}
   if(b.dataset.asv){if(location.hash!=='#asst'){history.pushState(null,'','#asst');(S.nav=S.nav||[]).push('#asst')}render(1);const t0=$('#vtext');if(t0){t0.focus();toast('Tap 🎤 on the keyboard to dictate')}return}
   if(b.dataset.asact){const [mi,ai]=b.dataset.asact.split('|').map(Number);return asstDo(mi,ai)}
   if(b.dataset.aihu){S.aihU=b.dataset.aihu;render(1);return}
@@ -3042,18 +3084,23 @@ const downloads={async save({filename,data}){const blob=data instanceof Blob?dat
 const b64=async b=>(await toURL(b)).split(',')[1];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function gem(prompt,opts={}){
+  // quick reads: if the first model is slow (Google busy), start the backup model in parallel after 6 s and take whichever answers first
+  if(opts.quick&&!opts._h){let won=0,kick;const trig=new Promise(r=>kick=r);const a=gem(prompt,{...opts,_h:1});a.then(()=>{won=1},()=>kick());const t=setTimeout(kick,6000);a.then(()=>clearTimeout(t),()=>{});
+    const b=trig.then(()=>won?new Promise(()=>{}):gem(prompt,{...opts,_h:1,_alt:1}));
+    return Promise.any([a,b]).catch(e=>{throw (e&&e.errors||[]).find(x=>x)||e})}
   const key=S.cfg.key;if(!key)throw{code:'nokey',message:'AI key not set – the admin adds it in Team'};
   const parts=[{text:prompt}];for(const b of opts.images||[])parts.push({inline_data:{mime_type:b.type||'image/jpeg',data:await b64(b)}});
   // main model first; if Google is busy, retry, then use the backup models
-  const models=[...new Set([S.cfg.model||'gemini-3.8-flash','gemini-3.5-flash','gemini-3.5-flash-lite'])].filter(m=>!(S.badM||{})[m]);
+  let models=[...new Set([S.cfg.model||'gemini-3.8-flash','gemini-3.5-flash','gemini-3.5-flash-lite'])].filter(m=>!(S.badM||{})[m]);if(opts._alt&&models.length>1)models=[...models.slice(1),models[0]];
   let last=null;
   for(const model of models){
     for(let a=0;a<2;a++){
-      const body={contents:[{role:'user',parts}]};if(opts.json)body.generationConfig={responseMimeType:'application/json'};if(opts.fast&&!S.noFast)body.generationConfig={...(body.generationConfig||{}),thinkingConfig:{thinkingLevel:'low'}};
-      let r,j;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch(e){last={code:'error',message:'No internet connection'};await sleep(1200);continue}
+      const body={contents:[{role:'user',parts}]};if(opts.json)body.generationConfig={responseMimeType:'application/json'};if(opts.fast&&!S.noFast)body.generationConfig={...(body.generationConfig||{}),thinkingConfig:{thinkingLevel:opts.quick&&!S.noMin?'minimal':'low'}};if(opts.quick&&!S.noMR)body.generationConfig={...(body.generationConfig||{}),mediaResolution:'MEDIA_RESOLUTION_MEDIUM'};
+      let r,j;const ac=opts.quick&&window.AbortController?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),signal:ac?.signal});j=await r.json().catch(()=>({}))}catch(e){clearTimeout(to);if(ac?.signal.aborted){last={code:'error',message:'The AI took too long – trying the backup'};break}last={code:'error',message:'No internet connection'};await sleep(1200);continue}clearTimeout(to);
       if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t||a)return{text:t};last={code:'error',message:'Empty answer'};continue}
       const msg=j.error?.message||('HTTP '+r.status);
-      if(r.status===400&&opts.fast&&!S.noFast&&/thinking/i.test(msg)){S.noFast=1;a--;continue}
+      if(r.status===400&&opts.quick&&!S.noMR&&/media|resolution/i.test(msg)){S.noMR=1;a--;continue}
+      if(r.status===400&&opts.fast&&!S.noFast&&/thinking/i.test(msg)){if(opts.quick&&!S.noMin)S.noMin=1;else S.noFast=1;a--;continue}
       if(r.status===401||(r.status===403&&/key|permission|API_KEY/i.test(msg)))throw{code:'error',message:msg};
       if(r.status===404||(r.status===400&&/model/i.test(msg))){S.badM={...(S.badM||{}),[model]:1};last={code:'error',message:msg};break}
       last={code:r.status===429?'rate_limited':'error',message:msg};
