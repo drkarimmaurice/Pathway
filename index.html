@@ -333,6 +333,9 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .phstrip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.phstrip::-webkit-scrollbar{display:none}.phstrip img{flex:0 0 auto;width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--line);scroll-snap-align:start;cursor:pointer}
 .cvtxt{white-space:pre-wrap;line-height:1.45;padding:6px 0;font-size:15px}.cvtxt[data-cve]{cursor:pointer}.cvact{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.55;border-top:1px solid var(--line);padding-top:6px}
 .cvtoday{font-size:12px;background:#dcfce7;color:#166534;border-radius:8px;padding:2px 8px}.cvbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.cvbtns>*{margin:0!important;min-height:44px;justify-content:center;padding:0 4px;font-size:14px;width:auto}
+.jri{padding:0;overflow:hidden}.jrread .jrti{color:var(--mute);font-weight:600}.jrh{display:block;width:100%;text-align:left;border:0;background:none;margin:0;padding:12px 14px;min-height:0;font-weight:400}.jrti{display:block;font-size:15.5px;line-height:1.35;margin:4px 0 3px}
+.jrm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.jrt{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#e0f2fe;color:#075985}.jrt-rct{background:#dcfce7;color:#166534}.jrt-meta-analysis{background:#ede9fe;color:#5b21b6}.jrt-systematic{background:#fef3c7;color:#92400e}.jrt-guideline{background:#fee2e2;color:#991b1b}
+.jrb{padding:0 14px 12px}.jrbl{background:var(--bg,#f3f4f6);border-radius:10px;padding:10px;margin-bottom:8px;line-height:1.45}.jrabs{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:6px}.jrbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jrbtn>*{margin:0!important;min-height:38px;padding:0 12px;font-size:14px;width:auto}
 </style>
 </head>
 <body class="nodock">
@@ -529,6 +532,10 @@ const MEDROLES=['Head of department','Consultant','Senior specialist','Specialis
 const canMed=()=>isHead()||!staffOf(S.uid)||MEDROLES.includes(roleOf())||staffOf(S.uid)?.med===true;
 const ADMIN_F=['fu.next','sdate','name','mrn','phone'];
 const noMed=()=>{toast('Only doctors can add or edit medical data');return true};
+const APPV='4 Dec 2026 · 22:00';
+// checks GitHub for a newer index.html (the phone otherwise keeps an old copy)
+async function verCheck(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?nc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!S.newVer){S.newVer=m[1];if(location.hash==='#home'||location.hash==='')render(1);toast('New version available – tap Update on Home')}}catch(e){}}
+setTimeout(verCheck,4000);setInterval(verCheck,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
 function vHome(){
   if(!canIn()){vOut(true);return}
   const crit=inpts().filter(p=>ilev(p)===2).length,noUp=inpts().filter(p=>lastUpd(p).slice(0,10)!==today()).length,red=all().filter(p=>assess(p).l===2).length,na=all().filter(p=>alertsFor(p).length).length,orN=all().filter(p=>p.orList&&!p.inpt?.active&&p.stage!=='operated').length,admN=all().filter(p=>p.admPlan&&!p.inpt?.active).length;
@@ -537,7 +544,7 @@ function vHome(){
     ['My patients','href="#mine"','#334e9e','👤',all().filter(isMine).length],['Team chat','href="#tchat"','#16a34a','💬',tcUnread()],['Team schedule','href="#sched"','#0369a1','🗓',0],...(canMed()?[['Logbook','href="#logbook"','#92400e','📒',0]]:[]),['New patient','href="#new"','#0ea5b7','🆕',0],['Add data','href="#adata"','#5b3fd6','📎',0],['Needs attention','href="#aih"','#e0a100','⚠️',na],['Favorites','href="#fav"','#f5b301','⭐',all().filter(isFav).length],
     ['Operative list','data-tvgo="or"','#d23f3f','🗓',orN],['Mission','data-tvgo="adm"','#2f855a','📥',admN],['Daily summary','data-wsum="1"','#0b7a75','📝',sumNew()],['New duty','href="#duty" data-dreset="1"','#8a5a00','✅',0]];
   if(isHead())A.push(['Approvals','href="#apprq"','#0f766e','🛡️',apPend().length+stPend().length+rmPend().length]);
-  if(isHead())A.push(['Team KPIs','href="#stats"','#6d28d9','📊',0]);if(isHead())A.push(['Backup','href="#backup"','#0f766e','💾',0]);
+  A.push(['Journal','href="#journal"','#0e7490','📚',jrNew()]);if(isHead())A.push(['Team KPIs','href="#stats"','#6d28d9','📊',0]);if(isHead())A.push(['Backup','href="#backup"','#0f766e','💾',0]);
   apList().forEach(a=>A.push([a.status==='pending'?a.name+' ⏳':a.name,`href="#xa-${esc(a.id)}"`,esc(a.color||'#475569'),esc(a.icon||'📌'),a.status==='pending'?0:apMatch(a).length,0,'app:'+a.id]));
   const HO=LS.get('ppp-home',[]),hi=n=>{const i=HO.indexOf(n);return i<0?999:i};A.forEach((a,i)=>{a[5]=i;a[6]=a[6]||a[0]});A.sort((a,b)=>hi(a[6])-hi(b[6])||a[5]-b[5]);
   const TL=A.map(([n,at,c,ic,b,_i,k])=>`<${/^href/.test(at)?'a':'button'} class="ios-app" draggable="false" data-hk="${esc(k)}" ${at}><span class="ios-ic" style="background:${c}">${ic}${b?`<i>${b>99?'99+':b}</i>`:''}${String(k).startsWith('app:')?`<b class="ios-del" data-apx="${esc(String(k).slice(4))}" aria-label="Delete ${esc(n)}">−</b>`:''}</span><span class="ios-lb">${esc(n)}</span></${/^href/.test(at)?'a':'button'}>`);
@@ -546,7 +553,8 @@ function vHome(){
   const me=staffOf(S.uid)||{};
   app.innerHTML=`<div class="ios-top"><div><div class="ios-date">${esc(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div><h1 class="ios-h">${g}${fn?', '+esc(fn):''}</h1></div><a class="ios-me" href="#me" aria-label="Profile – ${esc(me.name||'')} · ${esc(me.role||'')}">${esc((me.ini||(me.name||'?').replace(/^(dr\.?|prof\.?)\s+/i,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('')).toUpperCase().slice(0,3))}</a></div>${gsBox()}
   <div class="iosw${S.hedit?' jig':''}"><div class="hbar"><span>Drag to move</span><button data-hreset="1">Reset</button><button class="ok" data-hdone="1">Done</button></div><div class="ios-pager" id="hpg">${PG.map(t=>`<div class="ios-grid">${t.join('')}</div>`).join('')}</div>${PG.length>1?`<div class="ios-dots">${PG.map((_,i)=>`<i class="${i===(S.hpage||0)?'on':''}"></i>`).join('')}</div>`:''}</div>
-  ${noUp?`<p class="note" style="text-align:center;margin-top:6px">${noUp} inpatient${noUp>1?'s':''} without an update today</p>`:''}`;
+  ${noUp?`<p class="note" style="text-align:center;margin-top:6px">${noUp} inpatient${noUp>1?'s':''} without an update today</p>`:''}
+  ${S.newVer?`<button class="ok" data-appupd="1" style="width:100%;margin-top:10px">⬆ New version available – tap to update</button>`:''}<p class="note" style="text-align:center;margin-top:14px;opacity:.6">Version ${APPV}</p>`;
   const pg=$('#hpg');if(pg&&S.hpage)pg.scrollLeft=S.hpage*pg.clientWidth;
 }
 function vOut(top){
@@ -740,11 +748,23 @@ function orSheet(id){
   <label for="or-op">Operation</label><input id="or-op" dir="auto" value="${esc(p.orOp||p.surg?.op||'')}" style="margin-bottom:12px">
   <button class="ok" data-orsave="${esc(id)}">OK</button>${p.orList?`<button class="opt" data-ordel="${esc(id)}" style="margin-top:8px;justify-content:center">Remove from list</button>`:''}`);
 }
-function admit(id){
+function admitAsk(id,u){const p=S.pts[id];if(!p)return;u=u||'ward';const un=u==='ward'?'Ward':u.toUpperCase();
+  sheet('Admit to '+un,`<p class="note" style="margin-top:0">${esc(p.name||'')}${p.mrn?' · MRN '+esc(p.mrn):''}</p><div class="seg2" style="margin-bottom:12px"><button class="on" data-admst="pre">Pre-op</button><button data-admst="post">Post-op</button></div>
+  <div id="adm-pre"><label for="adm-sd">Planned operation date (optional)</label><input id="adm-sd" type="date" value="${esc(p.sdate||'')}"></div>
+  <div id="adm-post" hidden><label for="adm-od">Operation date</label><input id="adm-od" type="date" value="${esc(today())}"></div>
+  <label for="adm-op" style="margin-top:10px">Operation</label><input id="adm-op" dir="auto" value="${esc(p.orOp||p.surg?.op||'')}" placeholder="e.g. Laparoscopic total gastrectomy">
+  <button class="ok" data-admgo="${esc(id)}|${esc(u)}" style="margin-top:12px">Admit to ${esc(un)}</button>`)}
+function admitAs(id,u,post,date,op){admit(id,1);const q=clone(S.pts[id]);if(!q.inpt)return;q.inpt.unit=u;if(op){q.inpt.op=op;if(!q.orOp)q.orOp=op}
+  if(post){q.inpt.opDate=date||today();q.inpt.opMan=1;q.stage='operated'}else{if(date){q.inpt.opDate=date;q.sdate=date}q.inpt.preMan=0}
+  log(q,'Admitted to '+(u==='ward'?'ward':u.toUpperCase())+(post?' – post-op (operated '+(date||today())+')':' – pre-op'));save(q);toast('Admitted '+(post?'post-op':'pre-op'));render(1)}
+function setOpStatus(id,post,date){const q=clone(S.pts[id]);if(!q.inpt)return;if(post){q.inpt.opDate=date||today();q.inpt.opMan=1;q.inpt.preMan=0;q.stage='operated'}else{q.inpt.opMan=0;q.inpt.preMan=1;q.inpt.opDate=''}
+  log(q,post?'Marked post-op (operated '+(date||today())+')':'Marked pre-op');save(q);render(1);toast(post?'Now post-op':'Now pre-op')}
+function admit(id,quiet){
   const p=clone(S.pts[id]);const old=p.inpt;
   if(old&&!old.active&&(old.updates||[]).length)p.adms=[...(p.adms||[]),old].slice(-5);
   p.inpt={active:true,adm:today(),op:p.orOp||p.surg?.op||'',opDate:p.sdate||'',sheet:{},events:[],updates:[]};
   if(p.stage==='clinic')p.stage='ready';p.orList=false;
+  if(quiet){S.pts[id]=p;return}
   log(p,'Admitted to ward');save(p);toast('Admitted – now in the Ward');render(1);
 }
 /* follow-up */
@@ -1411,7 +1431,11 @@ const LV={red:2,yellow:1,green:0};
 const inpts=()=>all().filter(p=>p.inpt?.active);
 const ilev=p=>{const a=p.inpt?.ai;return a&&LV[a.level]!=null?LV[a.level]:1};
 const lastUpd=p=>(p.inpt?.updates||[])[0]?.at||'';
-const podOf=p=>p.inpt?.opDate?dd(p.inpt.opDate):null;
+// the operation date of this admission: set by hand > operative evidence filed (op note, op team, structured note, surgery date) > planned date
+function opEvid(p){const a=String(p.inpt?.adm||'').slice(0,10),t=today(),D=[];const add=d=>{d=String(d||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=t&&(!a||d>=a))D.push(d)};
+  add(p.surg?.date);add(p.onc?.v?.opdate);(p.opNotes||[]).forEach(n=>add(n.date));(p.opTeams||[]).forEach(x=>add(x.date));(p.docs||[]).filter(d=>d.type==='operative_note'||d.phase==='op').forEach(d=>add(d.date||d.at));return D.sort().pop()||''}
+function opDateOf(p){const i=p.inpt;if(!i)return '';if(i.opMan)return i.opDate||'';if(i.preMan)return '';return opEvid(p)||i.opDate||''}
+const podOf=p=>{const d=opDateOf(p);return d?dd(d):null};
 const SHG=['Vitals','Intake/Output','Drains','CBC','Coagulation','Chemistry','Blood gases','Cultures','Lines & tubes','Other'];
 function ipCard(p){
   const a=p.inpt.ai||{},l=ilev(p),lu=lastUpd(p),stale=!lu||lu.slice(0,10)!==today(),pod=podOf(p);
@@ -1782,7 +1806,7 @@ function dotSheet(id){
   if(!canMed()){sheet('Add '+(p.name||'patient')+' to…','<p class="note">Only doctors can add patients to lists.</p>');return}
   const st={or:p.orList?'On the list'+(p.sdate?' · '+fmt(p.sdate):p.orMonth?' · '+monthName(p.orMonth):''):'',mis:p.admPlan?'On the list · '+monthName(p.admPlan.month):'',fu:p.fu?.next?(PN[p.fu.prog||p.prog]||'')+' · '+fmt(p.fu.next):'',ward:inW?'In '+inTag(p):''};
   const M=[['or','🗓','Operative list','Book for surgery by month or date'],['mis','🚑','Mission','Admission list by month'],['fu','📅','Follow-up clinic','Pick the clinic and the day']].concat(canIn()?[['ward','🛏',inW?'Ward':'Admit',inW?'Move, daily summary, discharge':'Ward, ICU or HDU']]:[]);
-  if(!kind){sheet('Add '+(p.name||'patient')+' to…',`<div class="dmenu"><button data-pmine="${esc(id)}"><span class="dmi">👤</span><span class="dmt"><b>${isMine(p)?'Remove from My patients':'Add to My patients'}</b><span class="${isMine(p)?'dmon':''}">${isMine(p)?'✓ In My patients – tap to remove':'Keep this patient in your own list'}</span></span><span class="chev">›</span></button><button data-dsk="${esc(id)}|prog"><span class="dmi">🗂</span><span class="dmt"><b>Program</b><span class="dmon">✓ ${esc(PN[p.prog]||'General Clinic')}${p.progMan?'':' · set automatically'}</span></span><span class="chev">›</span></button><button data-padd="${esc(id)}"><span class="dmi">📎</span><span class="dmt"><b>Add data</b><span>Choose the section, then type, dictate or photograph</span></span><span class="chev">›</span></button>${canMed()?`<button data-pduty="${esc(id)}"><span class="dmi">✅</span><span class="dmt"><b>Add duty</b><span>Request investigations or consultations</span></span><span class="chev">›</span></button>`:''}${M.map(([x,ic,n,d])=>`<button data-dsk="${esc(id)}|${x}"><span class="dmi">${ic}</span><span class="dmt"><b>${n}</b><span class="${st[x]?'dmon':''}">${esc(st[x]?'✓ '+st[x]:d)}</span></span><span class="chev">›</span></button>`).join('')}${rmBtn(p)}</div>`);return}
+  if(!kind){sheet('Add '+(p.name||'patient')+' to…',`<div class="dmenu">${M.filter(x=>x[0]==='ward').map(([x,ic,n,d])=>`<button data-dsk="${esc(id)}|${x}"><span class="dmi">${ic}</span><span class="dmt"><b>${n}</b><span class="${st[x]?'dmon':''}">${esc(st[x]?'✓ '+st[x]:d)}</span></span><span class="chev">›</span></button>`).join('')}<button data-padd="${esc(id)}"><span class="dmi">📎</span><span class="dmt"><b>Add data</b><span>Choose the section, then type, dictate or photograph</span></span><span class="chev">›</span></button>${canMed()?`<button data-pduty="${esc(id)}"><span class="dmi">✅</span><span class="dmt"><b>Add duty</b><span>Request investigations or consultations</span></span><span class="chev">›</span></button>`:''}${M.filter(x=>x[0]!=='ward').map(([x,ic,n,d])=>`<button data-dsk="${esc(id)}|${x}"><span class="dmi">${ic}</span><span class="dmt"><b>${n}</b><span class="${st[x]?'dmon':''}">${esc(st[x]?'✓ '+st[x]:d)}</span></span><span class="chev">›</span></button>`).join('')}<button data-dsk="${esc(id)}|prog"><span class="dmi">🗂</span><span class="dmt"><b>Program</b><span class="dmon">✓ ${esc(PN[p.prog]||'General Clinic')}${p.progMan?'':' · set automatically'}</span></span><span class="chev">›</span></button><div class="note" style="margin:10px 0 2px">Lists & record</div><button data-pmine="${esc(id)}"><span class="dmi">👤</span><span class="dmt"><b>${isMine(p)?'Remove from My patients':'Add to My patients'}</b><span class="${isMine(p)?'dmon':''}">${isMine(p)?'✓ In My patients – tap to remove':'Keep this patient in your own list'}</span></span><span class="chev">›</span></button>${rmBtn(p)}</div>`);return}
   const T=kind==='prog'?['prog','🗂','Program']:M.find(x=>x[0]===kind)||M[0];
   const top=`<button class="dmback" data-dsk="${esc(id)}|">‹ All options</button>`;
   let body='';
@@ -1792,7 +1816,7 @@ function dotSheet(id){
   <button class="ok" data-addto="${esc(id)}" style="margin:2px 0 4px">+ Add to ${kind==='or'?'operative list':'mission'} · ${esc(monthName(m))}</button>`;
   else if(kind==='fu')body=fuPick(p);
   else if(kind==='prog')body=progPick(p);
-  else body=`<div class="note" style="margin:0 0 6px">${inW?'Move to':'Admit to'}</div><div class="row" style="align-items:center;margin:0 0 12px;flex-wrap:nowrap">${[['ward','Ward'],['icu','ICU'],['hdu','HDU']].map(([u,n])=>`<button data-padm="${esc(id)}|${u}" class="${inW&&unitOf(p)===u?'on':''}" style="flex:1;margin:0;min-height:46px">${n}</button>`).join('')}</div>
+  else body=(inW?`<div class="note" style="margin:0 0 6px">Status${opDateOf(p)&&!p.inpt.opMan&&!p.inpt.preMan&&opEvid(p)?' – operation recognised from the operative notes':''}</div><div class="row" style="align-items:center;margin:0 0 12px;flex-wrap:nowrap"><button data-opst="${esc(id)}|pre" class="${ipPost(p)?'':'ok'}" style="flex:1;margin:0;min-height:46px">Pre-op</button><button data-opst="${esc(id)}|post" class="${ipPost(p)?'ok':''}" style="flex:1;margin:0;min-height:46px">Post-op</button><input id="opst-d" type="date" value="${esc(opDateOf(p)||today())}" style="flex:1.3;margin:0;min-height:46px" aria-label="Operation date"></div>`:'')+`<div class="note" style="margin:0 0 6px">${inW?'Move to':'Admit to'}</div><div class="row" style="align-items:center;margin:0 0 12px;flex-wrap:nowrap">${[['ward','Ward'],['icu','ICU'],['hdu','HDU']].map(([u,n])=>`<button data-padm="${esc(id)}|${u}" class="${inW&&unitOf(p)===u?'on':''}" style="flex:1;margin:0;min-height:46px">${n}</button>`).join('')}</div>
   ${inW&&location.hash==='#inpt'?`<button class="opt" data-wselp="${esc(id)}" style="justify-content:center">+ Daily summary${S.wsel?.[id]?' ✓':''}</button>`:''}
   ${inW?`<button class="opt" id="ipdis" data-id="${esc(id)}" style="justify-content:center;color:var(--red);font-weight:600">Discharge</button>`:''}`;
   sheet(`${T[1]} ${T[2]} – ${p.name||'patient'}`,top+body);
@@ -1947,6 +1971,62 @@ function clinHtml(p){const id=p.id,ed=canMed(),busy=S.cvBusy?.[id],days=cvDays(p
     ${x.act.length?`<div class="cvact">${x.act.map(a=>`<div>• ${esc(a)}</div>`).join('')}</div>`:''}
     ${ed?`<button class="sm" data-cvplus="${esc(p.id)}|${esc(x.d)}" style="margin-top:8px">＋ Add to this day</button>`:''}</div>`};
   return prop+comp+(days.length?days.map(card).join(''):'<div class="card empty">No clinic visits yet. Add the first one above – notes, a photo of the clinic sheet, or orders.</div>')}
+// ===== Journal: recent evidence from PubMed on the team's topics =====
+const JRT=[["eso", "Oesophageal cancer", "(esophageal neoplasms[mh] OR esophagectomy[tiab] OR oesophagectomy[tiab] OR \"esophageal cancer\"[tiab] OR \"oesophageal cancer\"[tiab] OR \"esophageal adenocarcinoma\"[tiab] OR \"esophageal squamous cell carcinoma\"[tiab] OR \"gastroesophageal junction\"[tiab])"], ["gas", "Gastric cancer", "(stomach neoplasms[mh] OR \"gastric cancer\"[tiab] OR \"gastric adenocarcinoma\"[tiab] OR gastrectomy[tiab])"], ["crc", "Colorectal cancer", "(colorectal neoplasms[mh] OR \"colon cancer\"[tiab] OR \"colorectal cancer\"[tiab] OR colectomy[tiab])"], ["rec", "Rectal cancer", "(rectal neoplasms[mh] OR \"rectal cancer\"[tiab] OR \"total mesorectal excision\"[tiab] OR \"watch and wait\"[tiab])"], ["gerd", "GERD & hiatus hernia", "(gastroesophageal reflux[mh] OR hernia, hiatal[mh] OR fundoplication[tiab] OR \"hiatal hernia\"[tiab] OR \"hiatus hernia\"[tiab] OR \"paraesophageal hernia\"[tiab])"], ["ach", "Achalasia & motility", "(esophageal achalasia[mh] OR achalasia[tiab] OR \"peroral endoscopic myotomy\"[tiab] OR \"Heller myotomy\"[tiab])"], ["her", "Abdominal wall hernia", "(hernia, inguinal[mh] OR hernia, ventral[mh] OR \"incisional hernia\"[tiab] OR \"inguinal hernia\"[tiab] OR \"ventral hernia\"[tiab] OR TAPP[tiab] OR \"totally extraperitoneal\"[tiab])"], ["pan", "Pancreatic cancer", "(pancreatic neoplasms[mh] OR \"pancreatic cancer\"[tiab] OR pancreatoduodenectomy[tiab] OR pancreaticoduodenectomy[tiab])"], ["liv", "Liver surgery", "(hepatectomy[mh] OR \"liver resection\"[tiab] OR hepatectomy[tiab] OR \"colorectal liver metastases\"[tiab])"], ["eras", "ERAS & perioperative care", "(enhanced recovery after surgery[mh] OR \"enhanced recovery\"[tiab] OR prehabilitation[tiab] OR \"perioperative nutrition\"[tiab])"], ["mis", "Robotic & minimally invasive", "((robotic surgical procedures[mh] OR robotic[ti] OR \"robot-assisted\"[tiab]) AND (colorectal[tiab] OR rectal[tiab] OR gastrectomy[tiab] OR esophagectomy[tiab] OR hernia[tiab] OR pancreatectomy[tiab] OR pancreatoduodenectomy[tiab] OR hepatectomy[tiab]))"], ["sbs", "Intestinal failure & SBS", "(short bowel syndrome[mh] OR \"intestinal failure\"[tiab] OR \"short bowel\"[tiab] OR teduglutide[tiab])"]];
+const JRJ=['Ann Surg','JAMA Surg','Br J Surg','Lancet','N Engl J Med','JAMA','Lancet Oncol','J Clin Oncol','Lancet Gastroenterol Hepatol','Gut','Gastroenterology','Surg Endosc','Dis Colon Rectum','Ann Surg Oncol','Eur J Surg Oncol','Int J Surg','Dis Esophagus','Hernia','Gastric Cancer','Colorectal Dis','HPB (Oxford)','Surgery','J Am Coll Surg','Endoscopy','Am J Gastroenterol','JAMA Oncol','Nat Rev Gastroenterol Hepatol','BMJ'];
+const JRPT='(randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR practice guideline[pt] OR guideline[pt] OR consensus[ti])';
+const EU='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+function jrCfg(){const d={topics:['eso','gas','crc','rec','gerd','her'],own:[],hi:1,top:0,days:90,saved:{},read:{},seen:''};S.jrc=S.jrc||{...d,...LS.get('ppp-jr',{})};return S.jrc}
+const jrSave=()=>LS.set('ppp-jr',S.jrc);
+function jrQuery(c,k){const t=JRT.find(x=>x[0]===k);const own=(c.own||[]).find(x=>x.k===k);const base=t?t[2]:own?'('+own.q.split(',').map(w=>'"'+w.trim()+'"[tiab]').join(' OR ')+')':'';
+  return base+(c.hi?' AND '+JRPT:'')+(c.top?' AND ('+JRJ.map(j=>'"'+j+'"[ta]').join(' OR ')+')':'')+` AND ("last ${c.days||90} days"[dp]) AND english[la] AND hasabstract`}
+async function jrLoad(force){const c=jrCfg(),key=JSON.stringify([c.topics,c.own,c.hi,c.top,c.days]),cache=LS.get('ppp-jrcache',null);
+  if(!force&&cache&&cache.key===key&&Date.now()-cache.t<6*3600e3){S.jr={items:cache.items,t:cache.t};return}
+  S.jr={...(S.jr||{}),busy:1,err:''};render(1);
+  try{const per={};const ks=[...c.topics,...(c.own||[]).map(x=>x.k)];
+    await Promise.all(ks.map(async k=>{const r=await fetch(EU+'esearch.fcgi?db=pubmed&retmode=json&sort=pub_date&retmax=15&term='+encodeURIComponent(jrQuery(c,k)));const j=await r.json();per[k]=j?.esearchresult?.idlist||[]}));
+    const ids=[...new Set(Object.values(per).flat())];let items=[];
+    for(let i=0;i<ids.length;i+=150){const r=await fetch(EU+'esummary.fcgi?db=pubmed&retmode=json&id='+ids.slice(i,i+150).join(','));const j=await r.json();
+      for(const id of ids.slice(i,i+150)){const x=j?.result?.[id];if(!x)continue;const pt=(x.pubtype||[]).join(' ');
+        items.push({id,title:String(x.title||'').replace(/<[^>]+>/g,''),j:x.source||'',jf:x.fulljournalname||'',date:x.sortpubdate?.slice(0,10).replace(/\//g,'-')||x.pubdate||'',au:(x.authors||[]).slice(0,3).map(a=>a.name).join(', ')+((x.authors||[]).length>3?' et al.':''),
+          type:/Meta-Analysis/i.test(pt)?'Meta-analysis':/Systematic Review/i.test(pt)?'Systematic review':/Randomized Controlled Trial/i.test(pt)?'RCT':/Guideline/i.test(pt)?'Guideline':/Review/i.test(pt)?'Review':'Study',
+          top:JRJ.some(t=>t.toLowerCase()===String(x.source||'').toLowerCase()),tp:Object.keys(per).filter(k=>per[k].includes(id)),doi:(x.articleids||[]).find(a=>a.idtype==='doi')?.value||''})}}
+    items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.jr={items,t:Date.now()};LS.set('ppp-jrcache',{key,t:Date.now(),items})}
+  catch(e){S.jr={items:S.jr?.items||[],err:'Could not reach PubMed – check the internet connection.'+(location.hostname.includes('claude')?' (The Journal works in the Google version of the app.)':'')}}
+  render(1)}
+async function jrAbs(id){S.jra=S.jra||{};if(S.jra[id])return;S.jra[id]={busy:1};render(1);
+  try{const r=await fetch(EU+'efetch.fcgi?db=pubmed&rettype=abstract&retmode=xml&id='+id);const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+    const t=[...x.querySelectorAll('AbstractText')].map(a=>(a.getAttribute('Label')?a.getAttribute('Label')+': ':'')+a.textContent).join('\n\n');S.jra[id]={t:t||'No abstract available.'}}
+  catch(e){S.jra[id]={t:'Could not load the abstract.'}}render(1)}
+async function jrBottom(id){const it=(S.jr?.items||[]).find(x=>x.id===id)||jrCfg().saved[id];const a=S.jra?.[id]?.t;if(!it||!a||!S.sample)return;S.jrb=S.jrb||{};S.jrb[id]={busy:1};render(1);
+  try{const r=await S.sample.json(`Summarise this paper for a busy GI surgeon, using ONLY the abstract – no outside knowledge, no opinions.
+Return ONLY JSON {"design":"study design, population and size in one line","bottom":["2-4 short bullets: main findings with the key numbers as reported"],"limit":"main limitation stated or obvious from the design, one line"}
+TITLE: ${it.title}
+JOURNAL: ${it.jf||it.j} ${it.date}
+ABSTRACT: ${a}`,{modelTier:'default',fast:true,quick:true});S.jrb[id]={d:r||{}}}catch(e){S.jrb[id]={err:typeof aiErr==='function'?aiErr(e):'AI error'}}render(1)}
+const jrNew=()=>{const c=jrCfg(),cache=LS.get('ppp-jrcache',null);if(!cache?.items)return 0;return cache.items.filter(x=>!c.read[x.id]&&String(x.date)>(c.seen||'')).length};
+function jrItem(x,c){const op=S.jro===x.id,ab=S.jra?.[x.id],bl=S.jrb?.[x.id];
+  return `<div class="card jri${c.read[x.id]?' jrread':''}"><button class="jrh" data-jro="${esc(x.id)}"><div class="jrm"><span class="jrt jrt-${esc(x.type.split(' ')[0].toLowerCase())}">${esc(x.type)}</span>${x.top?'<span class="jrt">★ Top journal</span>':''}<span class="note">${esc(x.j)} · ${esc(String(x.date).slice(0,10))}</span></div><b class="jrti">${esc(x.title)}</b><div class="note">${esc(x.au)}</div></button>
+  ${op?`<div class="jrb">${bl?.d?`<div class="jrbl"><div class="note" style="margin-bottom:4px">✦ Bottom line (from the abstract)</div>${bl.d.design?`<div><b>Design:</b> ${esc(bl.d.design)}</div>`:''}${(bl.d.bottom||[]).map(b=>`<div>• ${esc(b)}</div>`).join('')}${bl.d.limit?`<div class="note" style="margin-top:4px">Limitation: ${esc(bl.d.limit)}</div>`:''}</div>`:bl?.busy?'<p class="note">✦ Reading the abstract…</p>':bl?.err?`<p class="note">${esc(bl.err)}</p>`:''}
+   ${ab?.busy?'<p class="note">Loading abstract…</p>':ab?.t?`<details${bl?.d?'':' open'}><summary class="note">Abstract</summary><div class="jrabs">${esc(ab.t)}</div></details>`:''}
+   <div class="jrbtn">${S.sample&&ab?.t&&!bl?.d&&!bl?.busy?`<button class="ok" data-jrbl="${esc(x.id)}">✦ Bottom line</button>`:''}<a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/${esc(x.id)}/" target="_blank" rel="noopener">PubMed</a>${x.doi?`<a class="btn" href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">Full text</a>`:''}<button data-jrsv="${esc(x.id)}">${c.saved[x.id]?'★ Saved':'☆ Save'}</button>${typeof tcSend==='function'&&S.mode!=='local'?`<button data-jrsh="${esc(x.id)}">Share to team</button>`:''}</div></div>`:''}</div>`}
+function vJournal(){const c=jrCfg();if(!S.jr&&!S.jrStarted){S.jrStarted=1;setTimeout(()=>jrLoad(),30)}
+  const tab=S.jrTab||'feed',all0=S.jr?.items||[],tf=S.jrF||'';let L=tab==='saved'?Object.values(c.saved).sort((a,b)=>String(b.date).localeCompare(String(a.date))):all0.filter(x=>!tf||x.tp.includes(tf));
+  if(tab==='feed'&&!S.jrSeenSet&&all0.length){S.jrSeenSet=1;setTimeout(()=>{c.seen=today();jrSave()},3000)}
+  const TN=k=>JRT.find(x=>x[0]===k)?.[1]||(c.own||[]).find(x=>x.k===k)?.n||k;
+  app.innerHTML=`<div class="wa-top"><a href="#home" aria-label="Back">←</a><span class="wa-av" style="width:40px;height:40px;background:#0e7490;font-size:20px">📚</span><div style="flex:1;min-width:0"><div class="wa-ttl">Journal</div><div class="wa-sub">Recent evidence · PubMed</div></div><button data-jrset="1" aria-label="Topics">⚙︎</button></div>
+  <div class="jbody"><div class="seg2" style="margin-bottom:10px"><button class="${tab==='feed'?'on':''}" data-jrtab="feed">Latest</button><button class="${tab==='saved'?'on':''}" data-jrtab="saved">Saved ${Object.keys(c.saved).length||''}</button></div>
+  ${tab==='feed'?`<div class="fuch" style="margin-bottom:8px"><button class="${tf?'':'on'}" data-jrf="">All ${all0.length}</button>${[...c.topics,...(c.own||[]).map(x=>x.k)].map(k=>`<button class="${tf===k?'on':''}" data-jrf="${esc(k)}">${esc(TN(k))} ${all0.filter(x=>x.tp.includes(k)).length}</button>`).join('')}</div>
+   <p class="note" style="margin:0 0 8px">${c.hi?'Trials, meta-analyses, reviews and guidelines':'All study types'} · last ${c.days} days${c.top?' · top journals only':''} · <a href="#" data-jrset="1">change</a>${S.jr?.t?` · <a href="#" data-jrref="1">refresh</a>`:''}</p>`:''}
+  ${S.jr?.busy?'<div class="card empty">Searching PubMed…</div>':''}${S.jr?.err?`<div class="card empty">${esc(S.jr.err)}</div>`:''}
+  ${L.length?L.slice(0,80).map(x=>jrItem(x,c)).join(''):S.jr?.busy?'':`<div class="card empty">${tab==='saved'?'Nothing saved yet – tap ☆ Save on a paper.':'No papers found for these settings – widen the time range or turn off “top journals only”.'}</div>`}</div>`}
+function jrSettings(){const c=jrCfg();sheet('Journal topics',`<div class="note" style="margin-bottom:6px">Your topics</div><div class="ochips">${JRT.map(([k,n])=>`<button class="ochip${c.topics.includes(k)?' on':''}" data-jrtp="${k}">${esc(n)}</button>`).join('')}${(c.own||[]).map(x=>`<button class="ochip on" data-jrown="${esc(x.k)}">${esc(x.n)} ✕</button>`).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap;margin:10px 0"><input id="jr-own" placeholder="Add a topic, e.g. POEM, esophageal atresia" dir="auto" style="flex:1;margin:0"><button data-jrownadd="1" style="margin:0">Add</button></div>
+  <div class="note" style="margin:6px 0">Study types</div><div class="ochips"><button class="ochip${c.hi?' on':''}" data-jrhi="1">Trials · meta-analyses · guidelines</button><button class="ochip${c.hi?'':' on'}" data-jrhi="0">All studies</button></div>
+  <div class="note" style="margin:10px 0 6px">Journals</div><div class="ochips"><button class="ochip${c.top?'':' on'}" data-jrtop="0">All journals</button><button class="ochip${c.top?' on':''}" data-jrtop="1">Top surgical & GI journals</button></div>
+  <div class="note" style="margin:10px 0 6px">Time</div><div class="ochips">${[30,90,180,365].map(d=>`<button class="ochip${+c.days===d?' on':''}" data-jrdays="${d}">${d<365?d+' days':'1 year'}</button>`).join('')}</div>
+  <button class="ok" data-jrgo="1" style="margin-top:14px">Done</button>`)}
+
 function preSig(p){return JSON.stringify([p.dx,p.h,(p.inv||[]).map(i=>[i.type,i.det,i.done,i.appt,i.report?.summary]),(p.docs||[]).map(d=>d.summary),p.plan,p.mdt]).length+'|'+(p.dx||'').length}
 async function preAI(id){
   const p=S.pts[id];if(!S.sample||!p||!canMed())return;const sig=preSig(p);if(p.preSum?.sig===sig||S.preBusy?.[id])return;
@@ -2207,7 +2287,7 @@ function vOnc(id){const p=S.pts[id];if(!p){vHome();return}const o=p.onc,ed=canMe
 function opHtml(p){
   const s=p.surg||{},k='op:'+p.id,busy=S.ai[k]?.busy,R=(n,v)=>v?`<div class="dsec"><span>${n}</span><div>${esc(v)}</div></div>`:'';
   const oc=p.onc?.tpl?oncMiss(p.onc.tpl,p.onc.v||{}).length:null;
-  return R('Operation',s.op||p.orOp||p.inpt?.op)+R('Date',fmt(s.date||p.inpt?.opDate))+R('Approach',s.appr)+opTeamHtml(p)
+  return R('Operation',s.op||p.orOp||p.inpt?.op)+R('Date',fmt(s.date||opDateOf(p)))+R('Approach',s.appr)+opTeamHtml(p)
    +`<a class="btn${p.onc?.tpl?'':' pri'}" href="#on-${esc(p.id)}" style="width:100%;justify-content:center;margin:10px 0">📋 Cancer operative note${p.onc?.tpl?' – '+esc(ONC[p.onc.tpl].n)+(oc?' · '+oc+' missing':' · complete ✓'):' (structured)'}</a>`
    +((p.opNotes||[]).map(n=>`<div class="card" style="padding:12px;margin:10px 0"><div class="note">${esc(fmt(n.date))} · ${esc(nameOf(n.by))}</div><div style="white-space:pre-wrap;margin-top:4px">${esc(n.text)}</div></div>`).join('')||'<p class="note" style="margin-top:10px">No operative note yet.</p>')
    +(canMed()?`<div class="card voice" style="margin-top:12px"><h3 style="margin-bottom:8px">Operative note</h3><textarea id="vtext" dir="auto" placeholder="Dictate or write – procedure, anaesthesia, findings, steps…">${esc(S.draft[k]||'')}</textarea><p class="hint" id="vlive"></p><div class="row" style="flex-wrap:nowrap"><button class="ib${S.dictFor===k?' live':''}" id="mic" data-key="${esc(k)}" aria-label="Voice">${IC.mic}</button><button class="ok" data-opsave="${esc(p.id)}" style="flex:1;margin:0"${busy?' disabled':''}>${busy?'Writing…':'Save note'}</button></div></div>`:'');
@@ -2476,7 +2556,7 @@ function gallery(ids,i){galClose();const pid=photoPid(ids[i]),p=S.pts[pid],d=doc
   sc.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   requestAnimationFrame(()=>{sc.scrollLeft=i*sc.clientWidth;upd()})}
 // images that belong to a section of the journey (pre-op / operative / post-op)
-function phImgs(p,ph){const od=String(p.surg?.date||p.inpt?.opDate||opTeams(p)[0]?.date||'').slice(0,10),ids=[],add=x=>{if(x&&!ids.includes(x))ids.push(x)};
+function phImgs(p,ph){const od=String(p.surg?.date||(p.inpt?opDateOf(p):'')||opTeams(p)[0]?.date||'').slice(0,10),ids=[],add=x=>{if(x&&!ids.includes(x))ids.push(x)};
   const phOf=m=>m.phase||(od?(String(m.at||'').slice(0,10)<od?'pre':String(m.at||'').slice(0,10)===od?'op':'post'):(isPost(p)?'post':'pre'));
   (p.media||[]).filter(m=>!/^video|pdf/.test(m.type||'')).forEach(m=>{if(phOf(m)===ph)add(m.id)});
   (p.docs||[]).filter(d=>(d.phase||'pre')===ph).forEach(d=>(d.imgs||[]).forEach(add));
@@ -2589,7 +2669,7 @@ const ADN=Object.fromEntries(ADD);
 const ADT={id:'Patient ID',scan:'Radiology images',cardex:'Ward cardex',clinic_history:'Clinic history',orders:'Orders / duties',lab:'Lab results',pathology:'Pathology',imaging:'Imaging report',endoscopy:'Endoscopy report',clinic_note:'Clinic note',operative_note:'Operative note',discharge:'Discharge letter',other:'Document'};
 function adDef(t){return {scan:'img',cardex:'post',orders:'duty',pathology:'path',operative_note:'op',discharge:'dis'}[t]||'pre'}
 function adSug(r,p){const t=r.type,fix={scan:['img','radiology images'],cardex:['post','ward cardex'],orders:['duty','requested tests'],pathology:['path','histopathology report'],operative_note:['op','operative note'],discharge:['dis','discharge letter']}[t];if(fix)return{d:fix[0],why:'It looks like a '+fix[1]};
-  const opd=(p?.inpt?.opDate||p?.surg?.date||'').slice(0,10),dt=String(r.date||'').slice(0,10);
+  const opd=String((p?.inpt?opDateOf(p):'')||p?.surg?.date||'').slice(0,10),dt=String(r.date||'').slice(0,10);
   if(p?.inpt?.active)return{d:'post',why:'Patient is in the '+inTag(p)+' now'};
   if(/^\d{4}-\d{2}-\d{2}$/.test(opd)&&/^\d{4}-\d{2}-\d{2}$/.test(dt))return dt>=opd?{d:'post',why:'Dated after the operation ('+fmt(opd)+')'}:{d:'pre',why:'Dated before the operation ('+fmt(opd)+')'};
   if(ADN[r.where])return{d:r.where,why:'Suggested from what the paper says'};
@@ -2680,7 +2760,7 @@ async function inptAI(key){
   try{
     const images=await Promise.all(pend.map(x=>shrink(x.blob,2000)));
     const y=new Date().getFullYear();
-    const prev=p0?{name:p0.name,mrn:p0.mrn,bed:p0.inpt?.bed,op:p0.inpt?.op,op_date:p0.inpt?.opDate,last_ai:p0.inpt?.ai?.summary,recent_events:(p0.inpt?.events||[]).slice(-6)}:null;
+    const prev=p0?{name:p0.name,mrn:p0.mrn,bed:p0.inpt?.bed,op:p0.inpt?.op,op_date:p0.inpt?opDateOf(p0):'',last_ai:p0.inpt?.ai?.summary,recent_events:(p0.inpt?.events||[]).slice(-6)}:null;
     const prompt=`You are an experienced consultant general / GI surgeon reviewing an inpatient's daily update on a surgical ward in Egypt. Today is ${today()}.
 Attached: ${images.length} photo(s) – usually the patient's paper chart ("cardex": name, MRN, bed/room label such as R11, vitals, fluid balance, drains, CBC, coagulation, chemistry, blood gases, cultures, CVL, operative data, daily events), possibly wound / drain / X-ray photos. ${txt?'Also a voice note below – it may be Arabic (Egyptian), English or mixed; understand it fully and translate it to English. Put every clinical fact from it (e.g. vomiting, passed flatus, pain, fever, drain output, plan) as events dated today.':''}
 Read every value carefully. Handwriting rule: copy legible handwriting exactly as written; if any handwritten word or value is not clearly legible, leave it out completely – never guess, interpret or explain it. Chart dates are day-month (e.g. 13-11): convert to YYYY-MM-DD using ${y} (use ${y-1} if that date would be in the future).
@@ -2961,7 +3041,7 @@ function render(force){if(S.hdrag)return;dockSync();
   else if(h==='mkapp')vMkApp();
   else if(h==='apprq')vApprq();
   else if(h==='fulist')vFuList();
-  else({logbook:()=>vLog(S.uid),tchat:vTChat,sched:vSched,backup:vBackup,mine:vMine,fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
+  else({logbook:()=>vLog(S.uid),tchat:vTChat,sched:vSched,journal:vJournal,backup:vBackup,mine:vMine,fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
   if(S.db)fillImgs();
   if(!canMed()){app.querySelectorAll('[data-f]').forEach(el=>{if(!ADMIN_F.includes(el.dataset.f))el.disabled=true});app.querySelectorAll('[data-pickf],[data-inl]').forEach(el=>el.disabled=true);app.querySelectorAll('[data-rminv],[data-invdel],[data-conf],#del,[data-pk="stage"],[data-up]').forEach(el=>{if(el.tagName==='INPUT')el.closest('label')?.remove();else el.remove()})}
   if(S.cov&&S.pts[S.cov])app.insertAdjacentHTML('beforeend',covHtml());
@@ -3037,6 +3117,25 @@ document.addEventListener('click',e=>{
   const im=t.closest('img[data-imgid]');if(im&&!t.closest('button')){openImg(im.dataset.imgid);return}
   const sto=t.closest('[data-stother]');if(sto){if(!isHead())return;const u=sto.dataset.stother;sheet('Other role',`<p class="note" style="margin:0 0 8px">${esc(staffOf(u)?.name||'')}</p><input id="orole" dir="auto" placeholder="e.g. Lecturer, Fellow, Physician assistant"><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="omed" checked style="width:22px;height:22px"> Doctor – can enter medical data</label><button class="ok" data-stoth="${esc(u)}" style="margin-top:12px">✓ Approve with this role</button>`);setTimeout(()=>$('#orole')?.focus(),80);return}
   if(t.closest('[data-galx]')){galClose();return}
+  if(t.closest('[data-appupd]')){caches?.keys?.().then(k=>Promise.all(k.filter(x=>x!=='shared').map(x=>caches.delete(x)))).finally(()=>location.replace(location.pathname+'?v='+Date.now()+'#home'));return}
+  const ast=t.closest('[data-admst]');if(ast){const post=ast.dataset.admst==='post';ast.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===ast));$('#adm-pre').hidden=post;$('#adm-post').hidden=!post;return}
+  const agoB=t.closest('[data-admgo]');if(agoB){const [i,u]=agoB.dataset.admgo.split('|');const post=!$('#adm-post').hidden,dv=post?$('#adm-od').value:$('#adm-sd').value,ov=($('#adm-op')?.value||'').trim();closeSheet();admitAs(i,u,post,dv,ov);return}
+  const ops=t.closest('[data-opst]');if(ops){const [i,st]=ops.dataset.opst.split('|');if(st==='post'){const d=$('#opst-d')?.value||today();setOpStatus(i,1,d)}else setOpStatus(i,0);if($('#sh'))dotSheet(i);return}
+  const jro=t.closest('[data-jro]');if(jro){const id=jro.dataset.jro,c=jrCfg();S.jro=S.jro===id?null:id;if(S.jro){c.read[id]=1;jrSave();jrAbs(id)}render(1);return}
+  const jrbl=t.closest('[data-jrbl]');if(jrbl){jrBottom(jrbl.dataset.jrbl);return}
+  const jrsv=t.closest('[data-jrsv]');if(jrsv){const id=jrsv.dataset.jrsv,c=jrCfg();if(c.saved[id])delete c.saved[id];else{const it=(S.jr?.items||[]).find(x=>x.id===id);if(it)c.saved[id]=it}jrSave();render(1);return}
+  const jrsh=t.closest('[data-jrsh]');if(jrsh){const id=jrsh.dataset.jrsh,it=(S.jr?.items||[]).find(x=>x.id===id)||jrCfg().saved[id];if(!it)return;const bl=S.jrb?.[id]?.d;S.draft.tchat=`📚 ${it.title}\n${it.jf||it.j} · ${String(it.date).slice(0,10)} · ${it.type}${bl?'\n'+(bl.bottom||[]).map(b=>'• '+b).join('\n'):''}\nhttps://pubmed.ncbi.nlm.nih.gov/${id}/`;location.hash='#tchat';toast('Tap send to share');return}
+  const jrtab=t.closest('[data-jrtab]');if(jrtab){S.jrTab=jrtab.dataset.jrtab;render(1);return}
+  const jrf=t.closest('[data-jrf]');if(jrf){S.jrF=jrf.dataset.jrf;render(1);return}
+  if(t.closest('[data-jrset]')){e.preventDefault();jrSettings();return}
+  if(t.closest('[data-jrref]')){e.preventDefault();jrLoad(1);return}
+  const jrtp=t.closest('[data-jrtp]');if(jrtp){const c=jrCfg(),k=jrtp.dataset.jrtp;c.topics=c.topics.includes(k)?c.topics.filter(x=>x!==k):[...c.topics,k];jrSave();jrtp.classList.toggle('on');return}
+  const jrown=t.closest('[data-jrown]');if(jrown){const c=jrCfg();c.own=(c.own||[]).filter(x=>x.k!==jrown.dataset.jrown);jrSave();jrown.remove();return}
+  if(t.closest('[data-jrownadd]')){const v=($('#jr-own')?.value||'').trim();if(!v)return;const c=jrCfg();c.own=[...(c.own||[]),{k:'o'+rid(),n:v,q:v}];jrSave();jrSettings();return}
+  const jrhi=t.closest('[data-jrhi]');if(jrhi){jrCfg().hi=+jrhi.dataset.jrhi;jrSave();jrSettings();return}
+  const jrtop=t.closest('[data-jrtop]');if(jrtop){jrCfg().top=+jrtop.dataset.jrtop;jrSave();jrSettings();return}
+  const jrd=t.closest('[data-jrdays]');if(jrd){jrCfg().days=+jrd.dataset.jrdays;jrSave();jrSettings();return}
+  if(t.closest('[data-jrgo]')){closeSheet();jrLoad();return}
   const cla=t.closest('a[href^="#p-"]');const claId=cla?.getAttribute('href').slice(3);if(cla&&!t.closest('button')&&S.pts[claId]&&!S.pts[claId].inpt?.active&&(String(location.hash).startsWith('#out')||cla.matches('.covnm,.cl-nm,a.item'))){e.preventDefault();const id=claId;S.cov=null;S.jt={...(S.jt||{}),[id]:'clin'};S.lastList=location.hash;location.hash='#j-'+id;return}
   const cvb=t.closest('[data-cvsave]');if(cvb){const [i,ai]=cvb.dataset.cvsave.split('|');const tx=($('#cv-t')?.value||'').trim();if(!tx){toast('Write a note, or tap 📷 Photo');return}cvGo(i,$('#cv-d')?.value||today(),tx,null,ai==='1');return}
   const cvo=t.closest('[data-cvord]');if(cvo){closeSheet();dutyFor(cvo.dataset.cvord);return}
@@ -3174,7 +3273,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.or)return orSheet(b.dataset.or);
   if(b.dataset.orsave){const p=clone(S.pts[b.dataset.orsave]);p.sdate=$('#or-date').value;p.orOp=$('#or-op').value.trim();p.orList=true;p.by.sdate=mine();if((p.stage||'clinic')==='clinic')p.stage='ready';log(p,'Operative list'+(p.sdate?' '+p.sdate:''));save(p);closeSheet();render(1);toast('On the operative list');return}
   if(b.dataset.ordel){const p=clone(S.pts[b.dataset.ordel]);p.orList=false;log(p,'Removed from operative list');save(p);closeSheet();render(1);return}
-  if(b.dataset.admit){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to admit';return}return admit(b.dataset.admit)}
+  if(b.dataset.admit){return admitAsk(b.dataset.admit,'ward')}
   if(b.dataset.gpp){addPath(b.dataset.gpp,S.gp.entry);S.gp=null;closeSheet();render(1);return}
   if(b.dataset.gpnew){const {entry,r}=S.gp;const p=norm({id:'p'+rid(),name:r.name||r.name_ar||'Unnamed patient',nameAr:r.name_ar||'',mrn:r.mrn||'',prog:'onc',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.path=[entry];p.dx=entry.histology||'';log(p,'Registered from pathology report');save(p);S.gp=null;closeSheet();location.hash='#p-'+p.id;return}
   if(b.dataset.ie){const [pid,iid]=b.dataset.ie.split('|');return invEdit(pid,iid)}
@@ -3309,7 +3408,7 @@ document.addEventListener('click',e=>{
     log(q,'Dr. AI text edited');save(q);closeSheet();toast('Saved');render(1);return}
   if(b.dataset.ormic){const id=b.dataset.ormic,k='or:'+id,d=S.dict;S.draft[k]=$('#vtext')?.value||'';if(!d){$('#vtext')?.focus();toast('Tap 🎤 on the keyboard to dictate');return}if(S.dictFor===k){d.stop().catch(()=>{});b.classList.remove('live');return}S.dictFor=k;b.classList.add('live');d.start().catch(e=>{S.dictFor=null;toast(micMsg(e));b.classList.remove('live');});return}
   if(b.dataset.oradd){const id=b.dataset.oradd,q=clone(S.pts[id]);if(S.dictFor)S.dict?.stop().catch(()=>{});q.orOp=($('#vtext')?.value||'').trim();q.sdate=$('#or-date')?.value||'';q.orList=true;q.orMonth=(q.sdate||'').slice(0,7)||S.dsm?.[id]||q.orMonth||curMonth();q.by.sdate=mine();if((q.stage||'clinic')==='clinic')q.stage='ready';log(q,'Operative list'+(q.sdate?' '+q.sdate:'')+(q.orOp?' – '+q.orOp:''));save(q);delete S.draft['or:'+id];closeSheet();toast('Added to operative list');render(1);return}
-  if(b.dataset.padm){const [id,u]=b.dataset.padm.split('|');closeSheet();if(S.pts[id]?.inpt?.active){const q=clone(S.pts[id]);q.inpt.unit=u;log(q,'Moved to '+u.toUpperCase());save(q);toast('Moved to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}admit(id);const q=clone(S.pts[id]);if(q.inpt){q.inpt.unit=u;save(q)}toast('Admitted to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}
+  if(b.dataset.padm){const [id,u]=b.dataset.padm.split('|');closeSheet();if(S.pts[id]?.inpt?.active){const q=clone(S.pts[id]);q.inpt.unit=u;log(q,'Moved to '+u.toUpperCase());save(q);toast('Moved to '+(u==='ward'?'Ward':u.toUpperCase()));render(1);return}S.cov=null;admitAsk(id,u);return}
   if(b.dataset.por){const id=b.dataset.por;closeSheet();return orSheet(id)}
   if(b.dataset.wsrch){S.wsOpen=!S.wsOpen;if(!S.wsOpen)S.wsq='';render(1);if(S.wsOpen)setTimeout(()=>$('#wsq')?.focus(),60);return}
   if(b.dataset.wfu){S.wdd=S.wdd==='u'?null:'u';render(1);return}
