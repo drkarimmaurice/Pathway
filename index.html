@@ -336,6 +336,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .jri{padding:0;overflow:hidden}.jrread .jrti{color:var(--mute);font-weight:600}.jrh{display:block;width:100%;text-align:left;border:0;background:none;margin:0;padding:12px 14px;min-height:0;font-weight:400}.jrti{display:block;font-size:15.5px;line-height:1.35;margin:4px 0 3px}
 .jrm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.jrt{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#e0f2fe;color:#075985}.jrt-rct{background:#dcfce7;color:#166534}.jrt-meta-analysis{background:#ede9fe;color:#5b21b6}.jrt-systematic{background:#fef3c7;color:#92400e}.jrt-guideline{background:#fee2e2;color:#991b1b}
 .jrb{padding:0 14px 12px}.jrbl{background:var(--bg,#f3f4f6);border-radius:10px;padding:10px;margin-bottom:8px;line-height:1.45}.jrabs{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:6px}.jrbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jrbtn>*{margin:0!important;min-height:38px;padding:0 12px;font-size:14px;width:auto}
+[data-ed]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body class="nodock">
@@ -555,7 +556,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;clearTimeout
 // errors the user saw
 window.addEventListener('error',e=>ue('js: '+(e.message||'error')));window.addEventListener('unhandledrejection',e=>ue('js: '+(e.reason?.message||e.reason||'promise')));
 
-const APPV='4 Dec 2026 · 22:20';
+const APPV='4 Dec 2026 · 23:10';
 // checks GitHub for a newer index.html (the phone otherwise keeps an old copy)
 async function verCheck(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?nc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!S.newVer){S.newVer=m[1];if(location.hash==='#home'||location.hash==='')render(1);toast('New version available – tap Update on Home')}}catch(e){}}
 setTimeout(verCheck,4000);setInterval(verCheck,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
@@ -1517,7 +1518,7 @@ function vIp(id){
   const p=S.pts[id];if(!p||!p.inpt){app.innerHTML='<div class="card empty">Not found. <a href="#inpt">Ward</a></div>';return}
   const key='ip:'+id,ai=S.ai[key]||{},a=p.inpt.ai||{},l=ilev(p),pod=podOf(p),ups=p.inpt.updates||[],st=S.ask[id]||{};
   const it=[];
-  ups.forEach(u=>{it.push({at:u.at,h:waUp(u)});if(u.ai?.headline)it.push({at:u.at+'~',h:waAI(u.ai,u.at)})});
+  ups.forEach(u=>{it.push({at:u.at,h:waUp(u,id)});if(u.ai?.headline)it.push({at:u.at+'~',h:waAI(u.ai,u.at)})});
   if(a.headline&&!ups.some(u=>u.ai))it.push({at:(a.at||'')+'~',h:waAI(a,a.at)});
   (p.qa||[]).forEach(x=>{if(x.q)it.push({at:x.at,h:`<div class="wa-b wa-out">${esc(x.q)}<span class="wa-t">${esc(iniOf(x.by))} ${waTime(x.at)} <span style="color:#53bdeb">✓✓</span></span></div>`});it.push({at:x.at+'~',h:`<div class="wa-b wa-in" data-aied="q|${esc(x.at)}" title="Tap to edit"><span class="wa-nm">Dr. AI${x.ed?' · edited':''}</span>${esc(x.a)}<span class="wa-t">${waTime(x.at)}</span></div>`})});
   it.sort((x,y)=>String(x.at).localeCompare(String(y.at)));
@@ -1532,9 +1533,9 @@ function vIp(id){
   ${waComp(key,ai.busy)}`;
   if(S.ipScroll!==id+'|'+it.length+'|'+(ai.busy?1:0)+(st.busy?1:0)){S.ipScroll=id+'|'+it.length+'|'+(ai.busy?1:0)+(st.busy?1:0);setTimeout(()=>scrollTo(0,document.body.scrollHeight),40)}
 }
-function waUp(u){
+function waUp(u,pid){
   const im=(u.imgs||[]),tx=u.voice_en||u.voice||'';
-  return `<div class="wa-b wa-out">${im.length?`<div class="wa-im${im.length===1?' one':''}">${im.slice(0,4).map((m,i)=>`<a href="/_blob/${encodeURIComponent(m)}" target="_blank" rel="noopener"><img src="/_blob/${encodeURIComponent(m)}" alt="Cardex or wound photo" loading="lazy">${i===3&&im.length>4?`<span class="wa-more">+${im.length-4}</span>`:''}</a>`).join('')}</div>`:''}${esc(tx)}${u.wound?(tx?'\n':'')+'Wound: '+esc(u.wound):''}${!tx&&!u.wound&&im.length?'Cardex':''}<span class="wa-t">${esc(iniOf(u.by))} ${waTime(u.at)} <span style="color:#53bdeb">✓✓</span></span></div>`;
+  return `<div class="wa-b wa-out"${pid&&tx?` data-ed="${esc(pid)}|upd|${esc(u.at)}"`:''}>${im.length?`<div class="wa-im${im.length===1?' one':''}">${im.slice(0,4).map((m,i)=>`<a href="/_blob/${encodeURIComponent(m)}" target="_blank" rel="noopener"><img src="/_blob/${encodeURIComponent(m)}" alt="Cardex or wound photo" loading="lazy">${i===3&&im.length>4?`<span class="wa-more">+${im.length-4}</span>`:''}</a>`).join('')}</div>`:''}${esc(tx)}${u.wound?(tx?'\n':'')+'Wound: '+esc(u.wound):''}${!tx&&!u.wound&&im.length?'Cardex':''}<span class="wa-t">${esc(iniOf(u.by))} ${waTime(u.at)} <span style="color:#53bdeb">✓✓</span></span></div>`;
 }
 function waAI(a,at){
   const l={red:2,yellow:1,green:0}[a.level]??-1;
@@ -1765,10 +1766,18 @@ DATA: ${JSON.stringify(dayData(p))}`,{modelTier:'default',fast:true,quick:true})
   refreshDay(id);
 }
 function refreshDay(id){if($('#wsum')&&S.wsumIds)wardSumSheet(S.wsumIds,1);if(S.wov===id||S.cov===id)render(1)}
-function dayText(p,day){const h=dayGet(p,day||today());if(!h)return'';return h.para||DSEC.filter(([k])=>h.d?.[k]).map(([k,n])=>n+': '+h.d[k].replace(/\n/g,', ')).join('. ')}
+function rawDay(p,day){day=day||today();const ip=p?.inpt;if(!ip)return '';const L=[];
+  const ch=[];for(const g of Object.keys(ip.sheet||{})){const G=ip.sheet[g]||{},v=Object.keys(G).filter(k=>G[k]?.[day]!=null&&G[k][day]!=='').map(k=>k+' '+G[k][day]);if(v.length)ch.push(g+': '+v.join(', '))}
+  if(ch.length)L.push(...ch);
+  for(const e of (ip.events||[]).filter(e=>(e.date||'').slice(0,10)===day))L.push('Event: '+e.text);
+  for(const u of (ip.updates||[]).filter(u=>(u.at||'').slice(0,10)===day)){const t=(u.voice_en||u.voice||'').trim();if(t)L.push(t);if(u.wound)L.push('Wound: '+u.wound)}
+  if(!L.length){const last=(ip.updates||[]).map(u=>(u.at||'').slice(0,10)).filter(d=>d<day).sort().pop();return last?'No update yet today (last update '+fmt(last)+')':'No update yet today'}
+  return L.join('\n')}
+// the daily summary never waits: the AI summary when it is up to date, otherwise what the team entered today
+function dayText(p,day){day=day||today();const h=dayGet(p,day);if(h&&(day!==today()||dayFresh(p)))return h.para||DSEC.filter(([k])=>h.d?.[k]).map(([k,n])=>n+': '+h.d[k].replace(/\n/g,', ')).join('. ');return rawDay(p,day)}
 function dayHtml(id,day){
   const p=S.pts[id];day=day||today();const h=dayGet(p,day),c=S.psum[id]||{},ed=S.dedit===id&&day===today();
-  if(!h&&!ed){if(day===today()){prefetchDays([p]);return c.err?`<p class="note" style="color:var(--red)">${esc(c.err)}</p>`:'<p class="note">Writing today’s update…</p>'}return '<p class="note">No summary for this day.</p>'}
+  if(!h&&!ed){if(day===today()){prefetchDays([p]);return `<div style="white-space:pre-wrap" dir="auto">${esc(rawDay(p,day))}</div>`}const r=rawDay(p,day);return r&&!/^No update yet/.test(r)?`<div style="white-space:pre-wrap" dir="auto">${esc(r)}</div>`:'<p class="note">No summary for this day.</p>'}
   const d=h?.d||{};const rows=ed?DSEC:DSEC.filter(([k])=>d[k]);
   return (rows.length?rows.map(([k,n])=>`<div class="dsec"><span data-wsec="${k}" role="button" tabindex="0">${n}</span><div${ed?` contenteditable="true" data-dsk="${k}" class="dedit"`:''}>${esc(d[k]||'')}</div></div>`).join(''):'<p class="note">No data for this day yet.</p>')
    +(h?.ed?`<p class="note">Edited by ${esc(nameOf(h.ed.u||h.ed))}</p>`:'')+(day===today()&&c.busy&&h?'<p class="note">Updating…</p>':'');
@@ -1805,7 +1814,7 @@ function wardSumPick(){
 function wardSumSheet(ids,again){
   LS.set('ppp-sumseen',now());S.wsumIds=ids;const ps=ids.map(i=>S.pts[i]).filter(p=>p?.inpt);
   if(!again)prefetchDays(ps);
-  sheet('Daily summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),`<div id="wsum"></div>${['icu','hdu','ward'].map(u=>{const L=ps.filter(p=>unitOf(p)===u);return L.length?`<div class="wa-sec" style="margin:4px 0;padding-left:0">${u==='ward'?'Ward':u.toUpperCase()}</div>${L.map(p=>{const t=dayText(p),c=S.psum[p.id]||{};return `<div class="card" style="padding:12px;margin-bottom:8px;font-size:16px;line-height:1.5"><b>${esc(p.name||'')}</b> <span class="note">· ${esc(p.mrn||'')}</span><div class="note" style="margin-bottom:6px">${esc([p.inpt.bed,ipShort(p)].filter(Boolean).join(' · '))}</div>${t?`<div style="white-space:pre-wrap">${esc(t)}</div>`:c.err?`<div class="note" style="color:var(--red)">${esc(c.err)}</div>`:'<div class="note">Writing…</div>'}</div>`}).join('')}`:''}).join('')||'<p class="note">No patients</p>'}
+  sheet('Daily summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),`<div id="wsum"></div>${['icu','hdu','ward'].map(u=>{const L=ps.filter(p=>unitOf(p)===u);return L.length?`<div class="wa-sec" style="margin:4px 0;padding-left:0">${u==='ward'?'Ward':u.toUpperCase()}</div>${L.map(p=>{const t=dayText(p),c=S.psum[p.id]||{};return `<div class="card" style="padding:12px;margin-bottom:8px;font-size:16px;line-height:1.5"><b>${esc(p.name||'')}</b> <span class="note">· ${esc(p.mrn||'')}</span><div class="note" style="margin-bottom:6px">${esc([p.inpt.bed,ipShort(p)].filter(Boolean).join(' · '))}</div><div style="white-space:pre-wrap" dir="auto" data-ed="${esc(p.id)}|day|${today()}">${esc(t)}</div>${!dayFresh(p)&&!/^No update yet/.test(t)?`<div class="note" style="margin-top:4px">${c.busy?'✦ Summarising in the background…':'As entered today'}</div>`:''}</div>`}).join('')}`:''}).join('')||'<p class="note">No patients</p>'}
   <div class="row" style="margin-top:8px">${S.dl?`<button class="ok" data-wsx="1" style="flex:1;margin:0">Word · PDF · Excel</button>`:''}<button data-wsc="1" style="flex:1;margin:0">Copy text</button></div><p class="note" style="text-align:center">Tap anywhere to close</p>`);$('#sheet .sheet')?.classList.add('full','tapx');
 }
 const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n-1).trimEnd()+'…':t};
@@ -2060,6 +2069,26 @@ function jrSettings(){const c=jrCfg();sheet('Journal topics',`<div class="note" 
   <div class="note" style="margin:10px 0 6px">Time</div><div class="ochips">${[30,90,180,365].map(d=>`<button class="ochip${+c.days===d?' on':''}" data-jrdays="${d}">${d<365?d+' days':'1 year'}</button>`).join('')}</div>
   <button class="ok" data-jrgo="1" style="margin-top:14px">Done</button>`)}
 
+// ===== Press and hold any text to edit it =====
+// data-ed="patientId|scope|key"  scope: pre / op (section rows) · opn (operative note #) · doc (document by time) · upd (ward note by time)
+const EDMAP={'pre:Diagnosis':['dx'],'pre:Plan':['plan'],'op:Operation':['surg','op'],'op:Approach':['surg','appr']};
+function edGet(p,sc,k){if(sc==='day')return dayText(p,k);if(sc==='opn')return p.opNotes?.[+k]?.text||'';if(sc==='doc')return (p.docs||[]).find(d=>d.at===k)?.summary||'';if(sc==='upd'){const u=(p.inpt?.updates||[]).find(u=>u.at===k);return u?(u.voice_en||u.voice||''):''}
+  const o=p.txo?.[sc+':'+k];if(o!=null)return o;const m=EDMAP[sc+':'+k];if(m){let x=p;for(const z of m)x=x?.[z];if(typeof x==='string')return x}return null}
+function edOpen(el){const [id,sc,k]=el.dataset.ed.split('|');const p=S.pts[id];if(!p||!canMed())return;let v=edGet(p,sc,k);if(v==null)v=el.innerText.trim();
+  sheet('Edit'+(sc==='pre'||sc==='op'?' – '+k:''),`<textarea id="ed-t" dir="auto" rows="${Math.min(16,Math.max(4,String(v).split('\n').length+2))}">${esc(v)}</textarea><button class="ok" data-edsave="${esc(el.dataset.ed)}">Save</button>${(sc==='pre'||sc==='op')&&p.txo?.[sc+':'+k]!=null?`<button class="opt" data-edreset="${esc(el.dataset.ed)}">Undo my edit (show the original)</button>`:''}`);setTimeout(()=>{const t=$('#ed-t');t?.focus();t?.setSelectionRange(t.value.length,t.value.length)},80)}
+function edSave(key,val,reset){const [id,sc,k]=key.split('|');const q=clone(S.pts[id]);if(!q)return;
+  if(sc==='day'){if(!q.inpt)return;q.inpt.dayHist=q.inpt.dayHist||{};q.inpt.dayHist[k]={para:val,at:lastUpd(q)||'x',t:now(),ed:{u:S.uid||'',at:now()}};save(q);closeSheet();if(S.wsumIds)wardSumSheet(S.wsumIds,1);else render(1);toast('Saved');return}
+  if(sc==='opn'){if(q.opNotes?.[+k]){q.opNotes[+k].text=val;q.opNotes[+k].edited=now()}}
+  else if(sc==='doc'){const d=(q.docs||[]).find(d=>d.at===k);if(d){d.summary=val;d.edited=now()}}
+  else if(sc==='upd'){const u=(q.inpt?.updates||[]).find(u=>u.at===k);if(u){if(u.voice_en)u.voice_en=val;else u.voice=val;u.edited=now()}}
+  else{const m=EDMAP[sc+':'+k];q.txo=q.txo||{};if(reset)delete q.txo[sc+':'+k];else if(m){let x=q;for(const z of m.slice(0,-1))x=x[z]=x[z]||{};x[m[m.length-1]]=val;delete q.txo[sc+':'+k]}else q.txo[sc+':'+k]=val}
+  log(q,'Edited text: '+(sc==='opn'?'operative note':sc==='doc'?'document':sc==='upd'?'ward note':k));save(q);closeSheet();render(1);toast(reset?'Original restored':'Saved')}
+(()=>{let tm=0,sx=0,sy=0,el=null;const go=()=>{if(el){S.edLong=Date.now();S.edEl=el;navigator.vibrate?.(15);edOpen(el);el=null}};
+  document.addEventListener('touchstart',e=>{const x=e.target.closest?.('[data-ed]');if(!x||!canMed())return;el=x;sx=e.touches[0].clientX;sy=e.touches[0].clientY;clearTimeout(tm);tm=setTimeout(go,550)},{passive:true});
+  document.addEventListener('touchmove',e=>{if(el&&(Math.abs(e.touches[0].clientX-sx)>10||Math.abs(e.touches[0].clientY-sy)>10)){clearTimeout(tm);el=null}},{passive:true});
+  document.addEventListener('touchend',()=>{clearTimeout(tm);el=null},{passive:true});
+  document.addEventListener('contextmenu',e=>{const x=e.target.closest?.('[data-ed]');if(x&&canMed()){e.preventDefault();edOpen(x)}});
+  document.addEventListener('click',e=>{if(S.edLong&&Date.now()-S.edLong<900&&S.edEl?.contains(e.target)){e.preventDefault();e.stopPropagation()}},true)})();
 function preSig(p){return JSON.stringify([p.dx,p.h,(p.inv||[]).map(i=>[i.type,i.det,i.done,i.appt,i.report?.summary]),(p.docs||[]).map(d=>d.summary),p.plan,p.mdt]).length+'|'+(p.dx||'').length}
 async function preAI(id){
   const p=S.pts[id];if(!S.sample||!p||!canMed())return;const sig=preSig(p);if(p.preSum?.sig===sig||S.preBusy?.[id])return;
@@ -2072,7 +2101,7 @@ DATA: ${JSON.stringify({dx:p.dx,age:p.age,sex:p.sex,history:p.h,investigations:(
   S.preBusy[id]=0;if(location.hash==='#j-'+id)render(1);
 }
 function preHtml(p){
-  const R=(n,v,href)=>v?`<div class="dsec"><span>${href?`<a href="${href}" style="color:inherit">${n}</a>`:n}</span><div>${esc(v)}</div></div>`:'';
+  const R=(n,v,href)=>{const o=p.txo?.['pre:'+n];if(o!=null)v=o;return v?`<div class="dsec"><span>${href?`<a href="${href}" style="color:inherit">${n}</a>`:n}</span><div data-ed="${esc(p.id)}|pre|${esc(n)}">${esc(v)}</div></div>`:''};
   const dec=p.mdt?.dec==='Other'?p.mdt.other:p.mdt?.dec,want=S.preShow?.[p.id],ps=want?p.preSum:null,fresh=ps&&ps.sig===preSig(p);if(want&&!fresh)setTimeout(()=>preAI(p.id),50);
   const h=p.h||{},hist=ps?.history||[h.complaint,h.present,h.past,h.personal,h.family].filter(Boolean).join(' '),exam=ps?ps.exam:h.exam;
   const ixr=ixSort((p.ix||[]).filter(r=>r.c||r.src==='man')),inv=ixr.length?ixr.map(r=>'• '+r.name+(r.date?' ('+fmt(r.date)+')':'')+(r.c?' – '+r.c.split('\n')[0]:'')).join('\n'):ps?.inv?.length?ps.inv.map(x=>'• '+x.name+(x.c?' – '+x.c:'')).join('\n'):[...(p.inv||[]).map(i=>'• '+invName(i)+(i.report?.summary?' – '+i.report.summary.split('\n')[0]:i.done==='yes'?' – done':i.appt?' – appointment '+fmt(i.appt):' – pending')),...(p.docs||[]).filter(d=>!d.phase||d.phase==='pre').slice(0,8).map(d=>'• '+(d.title||d.type)+(d.summary?' – '+d.summary.split('\n')[0]:''))].join('\n');
@@ -2318,11 +2347,11 @@ function vOnc(id){const p=S.pts[id];if(!p){vHome();return}const o=p.onc,ed=canMe
    ${S.dl?`<button data-exp="onc" data-k="${esc(id)}" style="width:100%;margin-top:8px">Export this note – Word · PDF</button><button data-exp="oncds" data-k="${esc(k)}" style="width:100%;margin-top:8px">Research dataset – all ${esc(ONC[k].n)} patients (Excel)</button>`:''}</div>`}
 
 function opHtml(p){
-  const s=p.surg||{},k='op:'+p.id,busy=S.ai[k]?.busy,R=(n,v)=>v?`<div class="dsec"><span>${n}</span><div>${esc(v)}</div></div>`:'';
+  const s=p.surg||{},k='op:'+p.id,busy=S.ai[k]?.busy,R=(n,v)=>{const o=p.txo?.['op:'+n];if(o!=null)v=o;return v?`<div class="dsec"><span>${n}</span><div data-ed="${esc(p.id)}|op|${esc(n)}">${esc(v)}</div></div>`:''};
   const oc=p.onc?.tpl?oncMiss(p.onc.tpl,p.onc.v||{}).length:null;
   return R('Operation',s.op||p.orOp||p.inpt?.op)+R('Date',fmt(s.date||opDateOf(p)))+R('Approach',s.appr)+opTeamHtml(p)
    +`<a class="btn${p.onc?.tpl?'':' pri'}" href="#on-${esc(p.id)}" style="width:100%;justify-content:center;margin:10px 0">📋 Cancer operative note${p.onc?.tpl?' – '+esc(ONC[p.onc.tpl].n)+(oc?' · '+oc+' missing':' · complete ✓'):' (structured)'}</a>`
-   +((p.opNotes||[]).map(n=>`<div class="card" style="padding:12px;margin:10px 0"><div class="note">${esc(fmt(n.date))} · ${esc(nameOf(n.by))}</div><div style="white-space:pre-wrap;margin-top:4px">${esc(n.text)}</div></div>`).join('')||'<p class="note" style="margin-top:10px">No operative note yet.</p>')
+   +((p.opNotes||[]).map((n,ni)=>`<div class="card" style="padding:12px;margin:10px 0"><div class="note">${esc(fmt(n.date))} · ${esc(nameOf(n.by))}</div><div style="white-space:pre-wrap;margin-top:4px" data-ed="${esc(p.id)}|opn|${ni}">${esc(n.text)}</div></div>`).join('')||'<p class="note" style="margin-top:10px">No operative note yet.</p>')
    +(canMed()?`<div class="card voice" style="margin-top:12px"><h3 style="margin-bottom:8px">Operative note</h3><textarea id="vtext" dir="auto" placeholder="Dictate or write – procedure, anaesthesia, findings, steps…">${esc(S.draft[k]||'')}</textarea><p class="hint" id="vlive"></p><div class="row" style="flex-wrap:nowrap"><button class="ib${S.dictFor===k?' live':''}" id="mic" data-key="${esc(k)}" aria-label="Voice">${IC.mic}</button><button class="ok" data-opsave="${esc(p.id)}" style="flex:1;margin:0"${busy?' disabled':''}>${busy?'Writing…':'Save note'}</button></div></div>`:'');
 }
 function disHtml(p){
@@ -2387,7 +2416,7 @@ Data: «${note}»`,{modelTier:'default'});
     done();
   }catch(e){S.cfBatch=0;S.adst={err:aiErr(e)};render(1)}}
 function phDocs(p,ph){const L=(p.docs||[]).filter(d=>d.phase===ph||(ph==='dis'&&!d.phase&&d.type==='discharge'));if(!L.length)return'';
-  return `<div class="dsec"><span>${ph==='dis'?'Discharge documents':'Results & notes'}</span><div>${L.slice(0,12).map(d=>`<div style="margin-bottom:8px"><b>${esc(d.title||DOCT[d.type]||'Document')}</b>${d.date?' <span class="note">· '+esc(fmt(d.date))+'</span>':''}${d.summary?'<div style="white-space:pre-wrap">'+esc(d.summary)+'</div>':''}${(d.imgs||[]).length?'<div class="note">📎 '+d.imgs.length+' page'+(d.imgs.length>1?'s':'')+'</div>':''}</div>`).join('')}</div></div>`}
+  return `<div class="dsec"><span>${ph==='dis'?'Discharge documents':'Results & notes'}</span><div>${L.slice(0,12).map(d=>`<div style="margin-bottom:8px"><b>${esc(d.title||DOCT[d.type]||'Document')}</b>${d.date?' <span class="note">· '+esc(fmt(d.date))+'</span>':''}${d.summary?'<div style="white-space:pre-wrap" data-ed="'+esc(p.id)+'|doc|'+esc(d.at)+'">'+esc(d.summary)+'</div>':''}${(d.imgs||[]).length?'<div class="note">📎 '+d.imgs.length+' page'+(d.imgs.length>1?'s':'')+'</div>':''}</div>`).join('')}</div></div>`}
 function vAdata(){
   if(S.adFix&&S.pts[S.adFix.pid])return vAdFix();
   const n=(S.imgs.adata||[]).length,st=S.adst||{};
@@ -3155,6 +3184,9 @@ document.addEventListener('click',e=>{
   const ast=t.closest('[data-admst]');if(ast){const post=ast.dataset.admst==='post';ast.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===ast));$('#adm-pre').hidden=post;$('#adm-post').hidden=!post;return}
   const agoB=t.closest('[data-admgo]');if(agoB){const [i,u]=agoB.dataset.admgo.split('|');const post=!$('#adm-post').hidden,dv=post?$('#adm-od').value:$('#adm-sd').value,ov=($('#adm-op')?.value||'').trim();closeSheet();admitAs(i,u,post,dv,ov);return}
   const ops=t.closest('[data-opst]');if(ops){const [i,st]=ops.dataset.opst.split('|');if(st==='post'){const d=$('#opst-d')?.value||today();setOpStatus(i,1,d)}else setOpStatus(i,0);if($('#sh'))dotSheet(i);return}
+  if(t.closest('[data-wspgo]')){const ids=[...document.querySelectorAll('[data-wsp]:checked')].map(x=>x.dataset.wsp);if(!ids.length){toast('Tick at least one patient');return}wardSumSheet(ids);return}
+  const eds=t.closest('[data-edsave]');if(eds){edSave(eds.dataset.edsave,($('#ed-t')?.value||'').trim());return}
+  const edr=t.closest('[data-edreset]');if(edr){edSave(edr.dataset.edreset,'',1);return}
   const jro=t.closest('[data-jro]');if(jro){const id=jro.dataset.jro,c=jrCfg();S.jro=S.jro===id?null:id;if(S.jro){c.read[id]=1;jrSave();jrAbs(id)}render(1);return}
   const jrbl=t.closest('[data-jrbl]');if(jrbl){jrBottom(jrbl.dataset.jrbl);return}
   const jrsv=t.closest('[data-jrsv]');if(jrsv){const id=jrsv.dataset.jrsv,c=jrCfg();if(c.saved[id])delete c.saved[id];else{const it=(S.jr?.items||[]).find(x=>x.id===id);if(it)c.saved[id]=it}jrSave();render(1);return}
@@ -3451,7 +3483,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.wddv){const [w,k]=b.dataset.wddv.split('|');if(w==='u')S.wtab=k;else S.wpp=k;S.wdd=null;render(1);return}
   if(b.dataset.wpp){S.wpp=b.dataset.wpp;render(1);return}
   if(b.dataset.wsum)return wardSumPick();
-  if(b.dataset.wsumsel){const k=b.dataset.wsumsel;if(k==='pick'){closeSheet();S.wselMode=1;S.wsel=S.wsel||{};render(1);toast('Tap the patients to include');return}if(k==='clinic')return exportMenu(listDoc('Clinic patients',all().filter(p=>!p.inpt?.active)));return wardSumSheet(inpts().filter(p=>k==='all'||unitOf(p)===k).map(p=>p.id))}
+  if(b.dataset.wsumsel){const k=b.dataset.wsumsel;if(k==='pick'){const ps=inpts();sheet('Select patients',ps.map(p=>`<label class="chg"><input type="checkbox" data-wsp="${esc(p.id)}"><div><b style="font-weight:600">${esc(p.name||'')}</b> <span class="note">${esc([unitOf(p).toUpperCase(),p.inpt.bed].filter(Boolean).join(' · '))}</span></div></label>`).join('')+'<button class="ok" data-wspgo="1" style="margin-top:8px">Show daily summary</button>');return}if(k==='clinic')return exportMenu(listDoc('Clinic patients',all().filter(p=>!p.inpt?.active)));return wardSumSheet(inpts().filter(p=>k==='all'||unitOf(p)===k).map(p=>p.id))}
   if(b.dataset.wsumgo){const ids=[...document.querySelectorAll('[data-wpk]')].filter(x=>x.checked).map(x=>x.dataset.wpk);if(!ids.length){toast('Choose at least one patient');return}return wardSumSheet(ids)}
   if(b.dataset.dsx)return exportMenu(dischDoc(b.dataset.dsx));
   if(b.dataset.dsc){const p=S.pts[b.dataset.dsc],d=p.inpt.dsum||{};navigator.clipboard.writeText('Discharge summary – '+(p.name||'')+' ('+(p.mrn||'')+')\n'+DSF.filter(([k])=>d[k]).map(([k,n])=>n+': '+d[k]).join('\n')).then(()=>toast('Copied'),()=>toast('Copy blocked'));return}
