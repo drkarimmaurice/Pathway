@@ -535,7 +535,7 @@ function vHome(){
   const d=new Date(),h=d.getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',fn=String((nameOf(S.uid)||'').replace(/^(unknown|you)$/i,'')).replace(/^(dr\.?|prof\.?)\s+/i,'').split(/\s+/)[0];
   const A=[['Clinic','href="#out"','#1e6fe0','🩺',red],['Ward','href="#inpt"','#00a884','🛏',crit],['Programs','href="#programs"','#7a4ff0','🗂',0],['Tracking','href="#track" data-tvreset="1"','#f08a24','📋',0],
     ['My patients','href="#mine"','#334e9e','👤',all().filter(isMine).length],['Team chat','href="#tchat"','#16a34a','💬',tcUnread()],['Team schedule','href="#sched"','#0369a1','🗓',0],...(canMed()?[['Logbook','href="#logbook"','#92400e','📒',0]]:[]),['New patient','href="#new"','#0ea5b7','🆕',0],['Add data','href="#adata"','#5b3fd6','📎',0],['Needs attention','href="#aih"','#e0a100','⚠️',na],['Favorites','href="#fav"','#f5b301','⭐',all().filter(isFav).length],
-    ['Operative list','data-tvgo="or"','#d23f3f','🗓',orN],['Mission','data-tvgo="adm"','#2f855a','📥',admN],['Daily summary','data-wsum="1"','#0b7a75','📝',0],['New duty','href="#duty" data-dreset="1"','#8a5a00','✅',0]];
+    ['Operative list','data-tvgo="or"','#d23f3f','🗓',orN],['Mission','data-tvgo="adm"','#2f855a','📥',admN],['Daily summary','data-wsum="1"','#0b7a75','📝',sumNew()],['New duty','href="#duty" data-dreset="1"','#8a5a00','✅',0]];
   if(isHead())A.push(['Approvals','href="#apprq"','#0f766e','🛡️',apPend().length+stPend().length+rmPend().length]);
   if(isHead())A.push(['Team KPIs','href="#stats"','#6d28d9','📊',0]);if(isHead())A.push(['Backup','href="#backup"','#0f766e','💾',0]);
   apList().forEach(a=>A.push([a.status==='pending'?a.name+' ⏳':a.name,`href="#xa-${esc(a.id)}"`,esc(a.color||'#475569'),esc(a.icon||'📌'),a.status==='pending'?0:apMatch(a).length,0,'app:'+a.id]));
@@ -727,7 +727,7 @@ function vFind(){
 }
 async function stickerAI(file){
   if(!S.sample)return;S.stk='busy';render(1);
-  try{const img=await shrink(file,1600);const r=await S.sample.json(`This is a photo of a hospital patient sticker / wristband / file cover / screen. Read the patient's MRN, name (Arabic as written and in English letters) and phone. Copy exactly; if a value is not clearly legible, leave it empty – never guess. Return ONLY JSON {"mrn":"","name":"","name_ar":"","phone":""}`,{modelTier:'default',images:[img]});
+  try{const img=await shrink(file,1280);const r=await S.sample.json(`This is a photo of a hospital patient sticker / wristband / file cover / screen. Read the patient's MRN, name (Arabic as written and in English letters) and phone. Copy exactly; if a value is not clearly legible, leave it empty – never guess. Return ONLY JSON {"mrn":"","name":"","name_ar":"","phone":""}`,{modelTier:'default',images:[img]});
     const hit=(r.mrn&&all().find(p=>String(p.mrn||'').trim()===String(r.mrn).trim()));
     S.q=hit?String(r.mrn):(r.mrn||r.name_ar||r.name||'');if(hit)toast('Found: '+(hit.name||''));else if(!S.q)toast('Could not read the sticker');
   }catch(e){toast(aiErr(e))}
@@ -931,7 +931,7 @@ function tcUnread(){const seen=LS.get('ppp-tcseen','');return (S.tchat||[]).filt
 function tcSave(m){S.tchat=[...(S.tchat||[]).filter(x=>x.id!==m.id),m].sort((a,b)=>a.at.localeCompare(b.at));if(S.mode==='db')S.db.collection('tchat').doc(m.id).set(clone(m)).catch(e=>toast('Not sent: '+(e.message||e.code)));else LS.set('ppp-tchat',S.tchat.slice(-300))}
 function tcDel(id){S.tchat=(S.tchat||[]).filter(x=>x.id!==id);if(S.mode==='db')S.db.collection('tchat').doc(id).delete().catch(()=>toast('Delete failed'));else LS.set('ppp-tchat',S.tchat)}
 async function tcSend(){const t=($('#vtext')?.value||S.draft.tchat||'').trim(),imgs=S.imgs.tchat||[];if(!t&&!imgs.length)return;if(!S.uid){toast('Sign in first');return}
-  S.draft.tchat='';const ids=[];if(imgs.length){S.tcBusy=1;render(1);for(const x of imgs){try{ids.push((await S.assets.upload(await shrink(x.blob,1600))).id)}catch(e){toast(e.message||'Photo not sent')}}S.imgs.tchat=[];S.tcBusy=0}
+  S.draft.tchat='';const ids=[];if(imgs.length){S.tcBusy=1;render(1);for(const x of imgs){try{ids.push((await S.assets.upload(await shrink(x.blob,1280))).id)}catch(e){toast(e.message||'Photo not sent')}}S.imgs.tchat=[];S.tcBusy=0}
   tcSave({id:'m'+Date.now().toString(36)+rid(),by:S.uid,at:now(),t,img:ids});LS.set('ppp-tcseen',now());render(1);setTimeout(()=>scrollTo(0,document.body.scrollHeight),60)}
 document.addEventListener('input',e=>{if(e.target.id==='vtext'&&location.hash==='#tchat')S.draft.tchat=e.target.value});
 function vTChat(){const L=S.tchat||[],me=S.uid,mem=Object.entries(S.staff||{}).filter(([u,x])=>x&&x.name&&x.role&&x.status!=='rejected'&&x.approved!==false);LS.set('ppp-tcseen',now());
@@ -1382,7 +1382,7 @@ function applyAI(id){
 }
 
 /* ---------- images ---------- */
-async function shrink(blob,max=1600,q=.85){
+async function shrink(blob,max=1280,q=.72){
   try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',q))}catch(e){return blob}
 }
@@ -1575,7 +1575,7 @@ async function wallAI(){
   const pend=S.imgs.wall||[];if(!pend.length||!S.sample)return;S.cfBatch=1;setTimeout(()=>{},0);
   const ps=inpts();S.wst={busy:`Reading ${pend.length} photo${pend.length===1?'':'s'}…`};render(1);
   try{
-    const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1600)));
+    const imgs=await Promise.all(pend.map(x=>shrink(x.blob,1280)));
     const list=ps.map(p=>({id:p.id,name:p.name,name_ar:p.nameAr,also_written_as:p.aliases||[],mrn:p.mrn,bed:p.inpt.bed}));
     const per=Math.max(1,S.maxImg||4),who=[];let last=null;
     for(let i=0;i<imgs.length;i+=per){const chunk=imgs.slice(i,i+per);
@@ -1642,7 +1642,7 @@ async function csumAI(id){
   const sig=JSON.stringify([p.dx,p.plan,p.mdt,p.inv,p.surg,p.fu,p.stage,p.h&&Object.keys(p.h).length]).length+'|'+(p.log||[]).length;const c=S.csum[id];if(c&&(c.busy||c.sig===sig))return;
   S.csum[id]={busy:1,sig};if(S.cov===id)render(1);
   try{const r=await S.sample.json(`Today is ${today()}. Give a brief current status of this surgical patient from the data below, as facts only (no opinion, no suggestions). Return ONLY JSON {"status":"where the patient is now in the pathway, one line","done":"key investigations done with key results, brief","waiting":"what is pending / awaited","plan":"plan or MDT decision as recorded","next":"next appointment / operation / follow-up date if recorded"}. Leave a field empty if unknown.
-DATA: ${JSON.stringify({dx:p.dx,stage:p.stage,history:p.h,plan:p.plan,mdt:p.mdt,investigations:(p.inv||[]).map(i=>({test:invName(i),requested:i.req,appointment:i.appt,done:i.done,result:i.report?.summary||''})),surgery:p.surg,operative_list:p.orList?{date:p.sdate,op:p.orOp}:null,follow_up:p.fu,discharged:p.inpt?.dis||''})}`,{modelTier:'default'});
+DATA: ${JSON.stringify({dx:p.dx,stage:p.stage,history:p.h,plan:p.plan,mdt:p.mdt,investigations:(p.inv||[]).map(i=>({test:invName(i),requested:i.req,appointment:i.appt,done:i.done,result:i.report?.summary||''})),surgery:p.surg,operative_list:p.orList?{date:p.sdate,op:p.orOp}:null,follow_up:p.fu,discharged:p.inpt?.dis||''})}`,{modelTier:'default',fast:true,quick:true});
     const d={};for(const [k] of CSEC)if(r?.[k])d[k]=String(r[k]);S.csum[id]={sig,d}}catch(e){S.csum[id]={sig:'',err:aiErr(e)}}
   if(S.cov===id)render(1);
 }
@@ -1680,8 +1680,13 @@ const curMonth=()=>today().slice(0,7);
 function dayGet(p,day){return (p?.inpt?.dayHist||{})[day]||null}
 function dayFresh(p){const h=dayGet(p,today());return !!h&&h.at===(lastUpd(p)||'x')}
 const PQ=[];let pqRun=0;
-function prefetchDays(ps){if(!S.sample)return;for(const p of ps)if(p?.inpt&&!dayFresh(p)&&!PQ.includes(p.id)&&!S.psum[p.id]?.busy)PQ.push(p.id);if(!pqRun)pqNext()}
-async function pqNext(){const id=PQ.shift();if(!id){pqRun=0;return}pqRun=1;try{await psumAI(id)}catch(e){}pqNext()}
+function prefetchDays(ps){if(!S.sample)return;S.psum=S.psum||{};for(const p of ps)if(p?.inpt&&!dayFresh(p)&&!PQ.includes(p.id)&&!S.psum[p.id]?.busy)PQ.push(p.id);while(pqRun<3&&PQ.length){pqRun++;pqNext()}}
+async function pqNext(){const id=PQ.shift();if(!id){pqRun=Math.max(0,pqRun-1);sumBadge();return}try{await psumAI(id)}catch(e){}pqNext()}
+// automatic summaries: from 9 am (and again after the 3 pm round), and whenever the team adds an update – made in the background, shared with everyone
+function autoSum(){if(!S.sample||!canMed()||!S.pts)return;const h=new Date().getHours();if(h<9||h>=23)return;const ps=inpts();if(ps.length)prefetchDays(ps)}
+const sumNew=()=>{const seen=LS.get('ppp-sumseen','');return inpts().filter(p=>{const x=dayGet(p,today());return x?.t&&x.t>seen}).length};
+function sumBadge(){if(location.hash==='#home'||location.hash==='')render(1)}
+setInterval(autoSum,5*60000);setTimeout(autoSum,8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(autoSum,1500)});
 async function psumAI(id,force){
   const p=S.pts[id];if(!S.sample||!p?.inpt)return;const at=lastUpd(p)||'x';
   if(!force&&dayFresh(p))return;if(S.psum[id]?.busy)return;
@@ -1694,7 +1699,7 @@ Return ONLY JSON:
 {"general":"how the patient looks, mobility – if recorded; do not repeat diagnosis or operation","vitals":"relevant vitals: fever, pulse, BP, saturation, urine output","clinical":"pain, abdomen, vomiting / NGT, flatus / bowel motion / stoma, oral intake","drains_wound":"drains (amount, character), wound, lines","labs":"only abnormal or significantly changed labs, ONE PER LINE separated by \\n, with trend, e.g. Hb 11.2 → 8.9","ongoing":"active issues and treatments as recorded","plan":"only the plan the team wrote or said; empty if none","para":"1-2 short sentences for the daily summary: today's main events and significant changes only, and what the team's notes say. Do NOT repeat the diagnosis, operation, POD, name or MRN – they are shown separately. Facts only."}
 Leave a field empty if there is no data for it. Never invent values.
 ${prev?'Yesterday\'s summary (for continuity): '+JSON.stringify(prev[1].para||prev[1].d||''):''}
-DATA: ${JSON.stringify(dayData(p))}`,{modelTier:'default'});
+DATA: ${JSON.stringify(dayData(p))}`,{modelTier:'default',fast:true,quick:true});
     const d={};for(const [k] of DSEC)if(r?.[k])d[k]=String(r[k]);
     const q=clone(S.pts[id]);q.inpt.dayHist={...(q.inpt.dayHist||{})};q.inpt.dayHist[today()]={at,d,para:String(r?.para||''),t:now()};
     const ks=Object.keys(q.inpt.dayHist).sort();while(ks.length>30)delete q.inpt.dayHist[ks.shift()];
@@ -1741,7 +1746,7 @@ function wardSumPick(){
   $('#sheet .sheet')?.classList.add('top');
 }
 function wardSumSheet(ids,again){
-  S.wsumIds=ids;const ps=ids.map(i=>S.pts[i]).filter(p=>p?.inpt);
+  LS.set('ppp-sumseen',now());S.wsumIds=ids;const ps=ids.map(i=>S.pts[i]).filter(p=>p?.inpt);
   if(!again)prefetchDays(ps);
   sheet('Daily summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),`<div id="wsum"></div>${['icu','hdu','ward'].map(u=>{const L=ps.filter(p=>unitOf(p)===u);return L.length?`<div class="wa-sec" style="margin:4px 0;padding-left:0">${u==='ward'?'Ward':u.toUpperCase()}</div>${L.map(p=>{const t=dayText(p),c=S.psum[p.id]||{};return `<div class="card" style="padding:12px;margin-bottom:8px;font-size:16px;line-height:1.5"><b>${esc(p.name||'')}</b> <span class="note">· ${esc(p.mrn||'')}</span><div class="note" style="margin-bottom:6px">${esc([p.inpt.bed,ipShort(p)].filter(Boolean).join(' · '))}</div>${t?`<div style="white-space:pre-wrap">${esc(t)}</div>`:c.err?`<div class="note" style="color:var(--red)">${esc(c.err)}</div>`:'<div class="note">Writing…</div>'}</div>`}).join('')}`:''}).join('')||'<p class="note">No patients</p>'}
   <div class="row" style="margin-top:8px">${S.dl?`<button class="ok" data-wsx="1" style="flex:1;margin:0">Word · PDF · Excel</button>`:''}<button data-wsc="1" style="flex:1;margin:0">Copy text</button></div><p class="note" style="text-align:center">Tap anywhere to close</p>`);$('#sheet .sheet')?.classList.add('full','tapx');
@@ -1839,7 +1844,7 @@ async function mfSave(id){
 }
 async function mfImg(id,f){
   const l=S.mf?.label;if(!l||!f||!S.sample)return;S.mfBusy=1;render(1);
-  try{const b=await shrink(f,1600);const r=await S.sample.json(`From this photo, read only the patient's "${l}". Copy it exactly if it is a number; otherwise write it in clear English. Leave empty if it is not clearly there – never guess.${HWR}\nReturn ONLY JSON {"value":""}`,{modelTier:'default',images:[b]});S.draft['mf:'+id]=String(r?.value||'');if(!r?.value)toast('Not found on the photo')}catch(e){toast(aiErr(e))}
+  try{const b=await shrink(f,1280);const r=await S.sample.json(`From this photo, read only the patient's "${l}". Copy it exactly if it is a number; otherwise write it in clear English. Leave empty if it is not clearly there – never guess.${HWR}\nReturn ONLY JSON {"value":""}`,{modelTier:'default',images:[b]});S.draft['mf:'+id]=String(r?.value||'');if(!r?.value)toast('Not found on the photo')}catch(e){toast(aiErr(e))}
   S.mfBusy=0;render(1);
 }
 function jMenu(id){const p=S.pts[id];sheet(p.name||'Patient',`<button class="opt" data-pfull="${esc(id)}">Full clinic file</button><a class="opt" href="#f-${esc(id)}" style="text-decoration:none">Photos · ${(p.media||[]).length}</a><a class="opt" href="#s-${esc(id)}" style="text-decoration:none">Surgery details</a><a class="opt" href="#u-${esc(id)}" style="text-decoration:none">Follow-up</a><button class="opt" data-sum="${esc(id)}">Summary</button>${S.sample?`<button class="opt" data-jask="${esc(id)}">Ask the AI assistant</button>`:''}`)}
@@ -1910,7 +1915,7 @@ Return ONLY JSON {"summary":"• …","orders":[{"type":"${INV.map(i=>i[0]).join
   return r||null}
 function cvGo(id,date,text,files,useAI){const p=S.pts[id];if(!p||!canMed())return;date=date||today();S.cvBusy={...(S.cvBusy||{}),[id]:files?.length?'Reading the visit photos…':useAI?'Writing the visit summary…':'Saving…'};render(1);
   (async()=>{try{let ids=[],blobs=[];
-      if(files?.length){blobs=await Promise.all([...files].map(f=>shrink(f,1600)));ids=(await Promise.all(blobs.map(b=>S.assets.upload(b)))).map(x=>x.id)}
+      if(files?.length){blobs=await Promise.all([...files].map(f=>shrink(f,1280)));ids=(await Promise.all(blobs.map(b=>S.assets.upload(b)))).map(x=>x.id)}
       let sum=text||'',ord=[];if((useAI||blobs.length)&&S.sample){try{const r=await cvAI(id,date,text,blobs);if(r?.summary)sum=String(r.summary);ord=(r?.orders||[]).filter(v=>v&&IV[v.type]).map(v=>({type:v.type,det:{reg:(v.reg||[]).filter(x=>typeof x==='string'&&x),con:v.con||'',txt:v.txt||''}}))}catch(e){toast('AI could not read it – saved as written');}}
       const q=clone(S.pts[id]);q.cv=q.cv||[];let v=q.cv.find(x=>x.date===date);
       if(v){v.text=[v.text,sum].filter(Boolean).join('\n');v.imgs=[...(v.imgs||[]),...ids];if(text)v.raw=[v.raw,text].filter(Boolean).join('\n');v.edited=now()}
@@ -2260,7 +2265,7 @@ Data: «${note}»`,{modelTier:'default'});
       const ty=sec==='path'?'pathology':sec==='dis'?'discharge':sec==='op'?'operative_note':(['pathology','operative_note','discharge','cardex','id','orders','clinic_history','scan'].includes(r.type)?'other':r.type);
       await adFile(p.id,{r:{...r,type:ty,phase:sec,english:r.english||note},blobs:[]});done();return}
     S.adst={busy:`Reading ${pend.length} file${pend.length===1?'':'s'}…`};render(1);
-    qsPre();const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1600))),Promise.all(pend.map(x=>qsOne(x).catch(()=>({}))))]);
+    qsPre();const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1280))),Promise.all(pend.map(x=>qsOne(x).catch(()=>({}))))]);
     const docs=[];rs.forEach((r,k)=>{const l=docs[docs.length-1],t=r.type||'other';if(l&&l.r.type===t){l.imgs.push(pend[k]);l.blobs.push(imgs[k])}else docs.push({r:{type:t,date:r.date||'',title:r.title||''},imgs:[pend[k]],blobs:[imgs[k]],lite:1})});
 
     S.adst={busy:'Filing…'};S.adPlan=docs.map(d=>({d,pid:p.id,mrn:String(p.mrn||''),name:p.name||'',dest:sec,sub:'',sug:{d:sec}}));
@@ -2317,7 +2322,7 @@ Data: «${note}»`,{modelTier:'default',fast:true});
     S.adPlan=[...(S.adPlan||[]),{d:{r:{...r,english:r.english||note},imgs:[],blobs:[],note},mrn:m,name:(p?p.name:r.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}];S.draft.adata='';S.adst={};toast('Check the patient, then where it goes')}catch(e){S.adst={err:aiErr(e)}}render(1);scrollTo(0,0);return}
   S.adst={busy:`Reading ${pend.length} photo${pend.length===1?'':'s'}…`};render(1);
   try{qsPre();let k0=0;const tot=pend.length;
-    const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1600))),Promise.all(pend.map(x=>qsOne(x).then(r=>{k0++;if(tot>1){S.adst={busy:`Reading ${tot} photos… ${k0} done`};render(1)}return r},e=>({__e:e}))))]);
+    const [imgs,rs]=await Promise.all([Promise.all(pend.map(x=>shrink(x.blob,1280))),Promise.all(pend.map(x=>qsOne(x).then(r=>{k0++;if(tot>1){S.adst={busy:`Reading ${tot} photos… ${k0} done`};render(1)}return r},e=>({__e:e}))))]);
     if(rs.every(r=>r.__e))throw rs[0].__e;const out=rs.map((x,k)=>({x:x.__e?{}:x,img:pend[k],blob:imgs[k]}));
     const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&o.x.type!=='id'&&(o.x.same||(o.x.type===l.r.type&&((!o.x.mrn&&!o.x.name)||(o.x.mrn&&String(o.x.mrn)===String(l.r.mrn||'')))))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob],lite:1})}
     delete S.imgs.adata;const idd=(docs.find(d=>d.r.type==='id'&&(d.r.mrn||d.r.name))||{r:{}}).r,idm=String(idd.mrn||'').trim();
@@ -2784,7 +2789,7 @@ function vInbox(){
 }
 async function ibFind(){
   const img=(S.inbox||[]).find(x=>/^image/.test(x.type));if(!img||!S.sample)return;S.ibBusy=1;render(1);
-  try{const r=await S.sample.json(`Photo of a patient's chart, sticker, cardex or report. Read the patient's name (Arabic as written and English letters) and MRN. Leave out anything not clearly legible. Return ONLY JSON {"name":"","name_ar":"","mrn":""}`,{images:[await shrink(img.blob,1600)]});
+  try{const r=await S.sample.json(`Photo of a patient's chart, sticker, cardex or report. Read the patient's name (Arabic as written and English letters) and MRN. Leave out anything not clearly legible. Return ONLY JSON {"name":"","name_ar":"","mrn":""}`,{images:[await shrink(img.blob,1280)]});
     const nm=(r.name||'').toLowerCase().split(/\s+/).filter(w=>w.length>2),ar=(r.name_ar||'').split(/\s+/).filter(w=>w.length>1);
     const sc=p=>(r.mrn&&String(p.mrn||'').trim()===String(r.mrn).trim()?100:0)+nm.filter(w=>(p.name||'').toLowerCase().includes(w)).length*10+ar.filter(w=>(p.nameAr||'').includes(w)).length*10;
     S.ibCand=all().map(p=>({p,s:sc(p)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,5).map(x=>x.p);if(!S.ibCand.length)toast('No matching patient – search by name');
@@ -3032,7 +3037,7 @@ document.addEventListener('click',e=>{
   const im=t.closest('img[data-imgid]');if(im&&!t.closest('button')){openImg(im.dataset.imgid);return}
   const sto=t.closest('[data-stother]');if(sto){if(!isHead())return;const u=sto.dataset.stother;sheet('Other role',`<p class="note" style="margin:0 0 8px">${esc(staffOf(u)?.name||'')}</p><input id="orole" dir="auto" placeholder="e.g. Lecturer, Fellow, Physician assistant"><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="omed" checked style="width:22px;height:22px"> Doctor – can enter medical data</label><button class="ok" data-stoth="${esc(u)}" style="margin-top:12px">✓ Approve with this role</button>`);setTimeout(()=>$('#orole')?.focus(),80);return}
   if(t.closest('[data-galx]')){galClose();return}
-  const cla=String(location.hash).startsWith('#out')&&t.closest('a[href^="#p-"]');if(cla&&!t.closest('button')){e.preventDefault();const id=cla.getAttribute('href').slice(3);S.jt={...(S.jt||{}),[id]:'clin'};S.lastList=location.hash;location.hash='#j-'+id;return}
+  const cla=t.closest('a[href^="#p-"]');const claId=cla?.getAttribute('href').slice(3);if(cla&&!t.closest('button')&&S.pts[claId]&&!S.pts[claId].inpt?.active&&(String(location.hash).startsWith('#out')||cla.matches('.covnm,.cl-nm,a.item'))){e.preventDefault();const id=claId;S.cov=null;S.jt={...(S.jt||{}),[id]:'clin'};S.lastList=location.hash;location.hash='#j-'+id;return}
   const cvb=t.closest('[data-cvsave]');if(cvb){const [i,ai]=cvb.dataset.cvsave.split('|');const tx=($('#cv-t')?.value||'').trim();if(!tx){toast('Write a note, or tap 📷 Photo');return}cvGo(i,$('#cv-d')?.value||today(),tx,null,ai==='1');return}
   const cvo=t.closest('[data-cvord]');if(cvo){closeSheet();dutyFor(cvo.dataset.cvord);return}
   const cve=t.closest('[data-cve]');if(cve){const [i,v]=cve.dataset.cve.split('|');cvEdit(i,v);return}
@@ -3495,7 +3500,7 @@ function openImg(id){
 const toURL=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
 async function shrinkTo(blob,max,q){try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||blob),'image/jpeg',q))}catch(e){return blob}}
 async function compress(blob){
-  let max=1400,q=.72,u='';
+  let max=1200,q=.62,u='';
   for(let i=0;i<6;i++){const b=await shrinkTo(blob,max,q);u=await toURL(b);if(u.length<900000)return u;max=Math.round(max*.8);q=Math.max(.45,q-.08)}
   throw new Error('Image too large');
 }
