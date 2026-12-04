@@ -385,7 +385,7 @@ const dd=(a,b)=>Math.round((new Date(b||today())-new Date(a))/864e5);
 const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
 const fmtT=d=>d?new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const LS={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
+const toast=t=>{try{if(/fail|could not|couldn|error|denied|not available|too long|no internet|try again|not saved|wrong|not reach/i.test(t))ue('msg: '+t)}catch(_){}const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const S={pts:{},staff:{},names:{},mode:'loading',db:null,uid:null,user:null,sample:null,dict:null,assets:null,dl:null,why:'',fprog:'',fday:'',fst:'2',q:'',ai:{},draft:{},dictFor:null,np:{prog:'onc'},grouping:{},staffReady:false,imgs:{},repBusy:{},imgOK:false,showT:{},dopen:{},ask:{},tlist:LS.get('ppp-tlist',false),late:false};
 
@@ -531,8 +531,31 @@ const canIn=()=>['Head of department','Consultant','Specialist'].includes(roleOf
 const MEDROLES=['Head of department','Consultant','Senior specialist','Specialist','Resident','Intern'];
 const canMed=()=>isHead()||!staffOf(S.uid)||MEDROLES.includes(roleOf())||staffOf(S.uid)?.med===true;
 const ADMIN_F=['fu.next','sdate','name','mrn','phone'];
-const noMed=()=>{toast('Only doctors can add or edit medical data');return true};
-const APPV='4 Dec 2026 · 22:00';
+const noMed=()=>{toast('Only doctors can add or edit medical data');return true};// ===== Usage recorder: counts, timings and errors only – never patient data =====
+const UL={d:'',o:null,dirty:0};
+function uDay(){const d=today();if(UL.d!==d){UL.d=d;UL.o=LS.get('ppp-u-'+d,null)||{c:{},t:{},e:{}};}return UL.o}
+function uc(k,n=1){if(!k)return;const o=uDay();k=String(k).slice(0,80);o.c[k]=(o.c[k]||0)+n;UL.dirty=1}
+function ut(k,ms){if(!k||!(ms>=0))return;const o=uDay(),x=o.t[k]=o.t[k]||[0,0,0];x[0]+=Math.round(ms);x[1]++;x[2]=Math.max(x[2],Math.round(ms));UL.dirty=1}
+function ue(k){if(!k)return;const o=uDay();k=String(k).replace(/\d{4,}/g,'#').slice(0,90);o.e[k]=(o.e[k]||0)+1;UL.dirty=1}
+const uRoute=h=>{h=String(h||'#home').replace(/^#/,'')||'home';const m=h.match(/^([a-z]+)(-|$)/i);let r=m?m[1]:h.slice(0,12);if(r==='j'){const id=h.slice(2);r+=':'+(S.jt?.[id]||(S.pts?.[id]?jDef(S.pts[id]):''))}return r};
+async function uFlush(){if(!UL.dirty||!UL.o)return;UL.dirty=0;LS.set('ppp-u-'+UL.d,UL.o);
+  if(S.mode==='db'&&S.uid&&S.db?.collection){const st=staffOf(S.uid)||{};
+    try{await S.db.collection('usage').doc(S.uid+'_'+UL.d).set({uid:S.uid,who:st.name||'',role:st.role||'',date:UL.d,ver:typeof APPV!=='undefined'?APPV:'',dev:/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'Other',standalone:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),c:UL.o.c,t:UL.o.t,e:UL.o.e,at:now()})}catch(e){UL.dirty=1}}}
+setInterval(uFlush,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)uFlush();else uc('open')});
+// screens and quick "wrong place" returns
+let uLast={r:'',at:0,prev:''};
+addEventListener('hashchange',()=>{const r=uRoute(location.hash),n=Date.now();uc('view:'+r);if(uLast.prev===r&&n-uLast.at<5000)uc('bounce:'+uLast.r);uLast={r,at:n,prev:uLast.r}});
+// every tap on a button, tile or link, named by what it does
+document.addEventListener('click',e=>{const el=e.target.closest?.('button,a,label,[data-cov],[data-go]');if(!el)return;let k='';if(el.dataset.hk!==undefined){uc('tap:tile:'+String(el.innerText||'').trim().split('\n').pop().slice(0,30));return}
+  for(const a of el.attributes){if(a.name.startsWith('data-')&&!/^data-(k|ov|imgid|sure)$/.test(a.name)){k=a.name.slice(5);break}}
+  if(!k&&el.getAttribute('href'))k='link:'+uRoute(el.getAttribute('href'));if(!k&&el.closest('.tile,.app'))k='tile:'+(el.textContent||'').trim().slice(0,24);if(!k)k='btn:'+(el.textContent||'').trim().slice(0,24);
+  uc('tap:'+k)},true);
+// searches that found nothing
+document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;clearTimeout(UL.sq);UL.sq=setTimeout(()=>{const q=e.target.value.trim();if(q.length<2)return;uc('search');if(!document.querySelector('#gsr a,#gsr button,#gsr .item'))uc('search:empty')},1500)},true);
+// errors the user saw
+window.addEventListener('error',e=>ue('js: '+(e.message||'error')));window.addEventListener('unhandledrejection',e=>ue('js: '+(e.reason?.message||e.reason||'promise')));
+
+const APPV='4 Dec 2026 · 22:20';
 // checks GitHub for a newer index.html (the phone otherwise keeps an old copy)
 async function verCheck(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?nc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!S.newVer){S.newVer=m[1];if(location.hash==='#home'||location.hash==='')render(1);toast('New version available – tap Update on Home')}}catch(e){}}
 setTimeout(verCheck,4000);setInterval(verCheck,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
@@ -554,7 +577,7 @@ function vHome(){
   app.innerHTML=`<div class="ios-top"><div><div class="ios-date">${esc(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div><h1 class="ios-h">${g}${fn?', '+esc(fn):''}</h1></div><a class="ios-me" href="#me" aria-label="Profile – ${esc(me.name||'')} · ${esc(me.role||'')}">${esc((me.ini||(me.name||'?').replace(/^(dr\.?|prof\.?)\s+/i,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('')).toUpperCase().slice(0,3))}</a></div>${gsBox()}
   <div class="iosw${S.hedit?' jig':''}"><div class="hbar"><span>Drag to move</span><button data-hreset="1">Reset</button><button class="ok" data-hdone="1">Done</button></div><div class="ios-pager" id="hpg">${PG.map(t=>`<div class="ios-grid">${t.join('')}</div>`).join('')}</div>${PG.length>1?`<div class="ios-dots">${PG.map((_,i)=>`<i class="${i===(S.hpage||0)?'on':''}"></i>`).join('')}</div>`:''}</div>
   ${noUp?`<p class="note" style="text-align:center;margin-top:6px">${noUp} inpatient${noUp>1?'s':''} without an update today</p>`:''}
-  ${S.newVer?`<button class="ok" data-appupd="1" style="width:100%;margin-top:10px">⬆ New version available – tap to update</button>`:''}<p class="note" style="text-align:center;margin-top:14px;opacity:.6">Version ${APPV}</p>`;
+  ${S.newVer?`<button class="ok" data-appupd="1" style="width:100%;margin-top:10px">⬆ New version available – tap to update</button>`:''}${isHead()&&S.mode==='db'&&(()=>{const l=LS.get('ppp-ulast',''),f=Object.keys(localStorage).filter(k=>k.startsWith('ppp-u-2')).sort()[0];return f&&(Date.now()-new Date(f.slice(6)))>14*864e5&&(!l||Date.now()-new Date(l)>30*864e5)})()?`<a class="btn" href="#backup" style="width:100%;justify-content:center;margin-top:10px">📈 Usage report ready – send it to Claude</a>`:''}<p class="note" style="text-align:center;margin-top:14px;opacity:.6">Version ${APPV} · app use is counted to improve it – no patient data</p>`;
   const pg=$('#hpg');if(pg&&S.hpage)pg.scrollLeft=S.hpage*pg.clientWidth;
 }
 function vOut(top){
@@ -895,6 +918,14 @@ async function bkRestore(){const d=S.bkIn;if(!d||!isHead()||S.bkBusy)return;cons
     toast(`Restored ${ps.length} patients`);S.bkIn=null}
   catch(e){toast('Restore failed: '+(e.message||e.code))}
   S.bkBusy=0;S.bkSure=0;render(1)}
+async function uReport(){if(!isHead()||S.urBusy)return;S.urBusy='Collecting usage…';render(1);await uFlush();
+  try{const since=new Date(Date.now()-120*864e5).toISOString().slice(0,10);const sn=await S.db.collection('usage').where('date','>=',since).get();const docs=sn.docs.map(d=>d.data());
+    const tot={c:{},e:{}};for(const d of docs){for(const k in d.c||{})tot.c[k]=(tot.c[k]||0)+d.c[k];for(const k in d.e||{})tot.e[k]=(tot.e[k]||0)+d.e[k]}
+    const people=[...new Set(docs.map(d=>d.uid))].map(u=>{const D=docs.filter(d=>d.uid===u);return{who:D[0].who,role:D[0].role,days:D.length,taps:D.reduce((a,d)=>a+Object.entries(d.c||{}).filter(([k])=>k.startsWith('tap:')).reduce((x,[,v])=>x+v,0),0),dev:D[D.length-1].dev,ver:D[D.length-1].ver}});
+    const out={app:'Patient Pathway Portal',kind:'usage-report',v:1,at:now(),from:docs.map(d=>d.date).sort()[0]||'',to:today(),version:APPV,patients:Object.keys(S.pts||{}).length,staff:Object.keys(S.staff||{}).length,people,top:Object.entries(tot.c).sort((a,b)=>b[1]-a[1]).slice(0,60),errors:Object.entries(tot.e).sort((a,b)=>b[1]-a[1]).slice(0,60),days:docs};
+    await S.dl.save({filename:`Pathway-usage-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})});LS.set('ppp-ulast',now());toast(`Usage report saved – ${docs.length} person-days`)}
+  catch(e){toast('Usage report failed: '+(e.code==='permission-denied'?'publish the latest Firestore rules first':(e.message||e.code)))}
+  S.urBusy=0;render(1)}
 function vBackup(){if(!isHead()){vHome();return}
   S.bkLast=S.bkLast||LS.get('ppp-bklast',null);const sz=bkSize(),nPh=bkPhotoIds().length,estPh=nPh*250*1024,g=typeof RULES==='function';
   const lim=g?1073741824:100000000,used=sz+(g?estPh:0),pct=Math.min(100,Math.round(used/lim*100));
@@ -908,6 +939,8 @@ function vBackup(){if(!isHead()){vHome();return}
   <div class="card"><h3 style="margin-top:0">Make a backup</h3><p class="note">Saves one file to your phone (Files app). Keep it in iCloud Drive or Google Drive, or send it to Claude – it holds every patient, duty, note, app, chat and schedule.</p>
   ${S.bkBusy?`<div class="card empty">${esc(S.bkBusy)}</div>`:`<button class="ok" data-bk="0">⬇️ Backup – data (${bkMB(sz)})</button><button data-bk="1" style="width:100%;margin-top:8px">⬇️ Backup – data + ${nPh} photos${g?' (~'+bkMB(sz+estPh*1.35)+')':''}</button>`}
   ${S.bkLast?`<p class="note" style="margin-top:8px">Last backup: ${esc(lday(new Date(S.bkLast.at)))} · ${bkMB(S.bkLast.size)}${S.bkLast.ph?' · with photos':''}</p>`:''}</div>
+  ${g?`<div class="card"><h3 style="margin-top:0">📈 Usage report</h3><p class="note">How the team uses the app – screens, taps, AI speed, filing time, errors and searches that found nothing. No patient data. Send this file to Claude to get an optimisation plan.</p>
+   ${S.urBusy?`<div class="card empty">${esc(S.urBusy)}</div>`:`<button class="ok" data-ureport="1">⬇️ Usage report</button>`}${LS.get('ppp-ulast','')?`<p class="note" style="margin-top:8px">Last report: ${esc(String(LS.get('ppp-ulast','')).slice(0,10))}</p>`:''}</div>`:''}
   <div class="card"><h3 style="margin-top:0">Restore from a backup</h3><p class="note">Puts back every record in the file. Records with the same ID are replaced by the backup copy; anything added since stays.</p>
   ${d?`<div class="note" style="color:var(--ink);margin:8px 0">File from <b>${esc(String(d.at||'').slice(0,10))}</b>: ${d.counts?.patients||0} patients · ${d.counts?.apps||0} apps · ${d.counts?.chat||0} messages · ${d.counts?.schedules||0} schedules${d.images?' · '+Object.keys(d.images).length+' photos':''}</div>
     ${S.bkBusy?'':`<button class="${S.bkSure?'pri':'ok'}" data-bkgo="1">${S.bkSure?'Tap again to restore':'Restore this backup'}</button><button data-bkx="1" style="width:100%;margin-top:8px">Cancel</button>`}`
@@ -1406,7 +1439,7 @@ async function shrink(blob,max=1280,q=.72){
   try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',q))}catch(e){return blob}
 }
-function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type)&&!(S.pdfOK&&f.type==='application/pdf'))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1);if(id==='adata')qsPre()}
+function addImgs(id,files){const a=S.imgs[id]=S.imgs[id]||[];for(const f of files){if(!/^image\//.test(f.type)&&!(S.pdfOK&&f.type==='application/pdf'))continue;if(a.length>=30){toast('Up to 30 photos at a time');break}a.push({blob:f,url:URL.createObjectURL(f)})}render(1);if(id==='adata'){if(!UL.f0)UL.f0=Date.now();uc('photos added',files.length||1);qsPre()}}
 async function storeShots(id,blobs){
   for(const b of blobs){try{const r=await S.assets.upload(b);const p=clone(S.pts[id]);p.media=[...p.media,{id:r.id,type:r.contentType||'image/jpeg',kind:'Screenshot',at:now(),by:S.uid||''}];save(p)}catch(e){}}
 }
@@ -2411,7 +2444,8 @@ Data: «${note}»`,{modelTier:'default',fast:true});
     toast(add.length?'Confirm the patient name and MRN':'Only an ID was found – photograph the document too');render(1);scrollTo(0,0);
   }catch(e){S.adst={err:aiErr(e)};render(1)}
 }
-async function adFile(id,d){
+async function adFile(id,d){const _t0=Date.now();try{return await adFile0(id,d)}finally{ut('file one document',Date.now()-_t0);uc('filed: '+(d?.r?.type||'?'));if(UL.f0){ut('flow: first photo → filed',Date.now()-UL.f0);UL.f0=0}}}
+async function adFile0(id,d){
   let ids=[];if(S.assets)for(const b of d.blobs||[]){try{ids.push((await S.assets.upload(b)).id)}catch(e){}}
   const r=d.r;
   if(r.type==='cardex'&&d.imgs?.length){await wallRun(id,d.imgs);return}
@@ -2706,7 +2740,7 @@ async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return f
       if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();if(it.name)p.by.name=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
       const t=it.d.r.type,ty=act==='path'?'pathology':act==='op'?'operative_note':act==='dis'?'discharge':(['pathology','operative_note','cardex','clinic_history','orders','id','discharge'].includes(t)?'other':t);
       S.adPlan=S.adPlan.filter(x=>x!==it);
-      bgJob(it,async()=>{let r={...it.d.r};if(it.d.lite&&it.d.blobs?.length&&S.sample){const f=await S.sample.json(FULLRD(it.d.blobs.length,ty),{modelTier:'default',images:it.d.blobs});r={...r,...f,title:f.title||r.title,date:f.date||r.date}}await adFile(pid,{...it.d,r:{...r,type:ty,phase:it.dest}})},(ADN[it.dest]||'Filed')+' – '+(S.pts[pid]?.name||''));goTo='#p-'+pid}
+      bgJob(it,async()=>{let r={...it.d.r};if(it.d.lite&&it.d.blobs?.length&&S.sample){const f=await S.sample.json(FULLRD(it.d.blobs.length,ty),{modelTier:'default',images:it.d.blobs});r={...r,...f,title:f.title||r.title,date:f.date||r.date}}await (it.sug?.d&&it.sug.d!==it.dest?uc('corrected section: '+it.sug.d+' → '+it.dest):uc('accepted section: '+it.dest),adFile(pid,{...it.d,r:{...r,type:ty,phase:it.dest}}))},(ADN[it.dest]||'Filed')+' – '+(S.pts[pid]?.name||''));goTo='#p-'+pid}
     S.adPlan=S.adPlan.filter(x=>x!==it);
   }catch(e){it.busy=0;toast(aiErr(e))}
   if(!batch){toast('Added to '+(ADN[it.dest]||'patient'));if(goTo&&!(S.adPlan||[]).length)location.hash=goTo;else render(1);setTimeout(cfGo,60)}
@@ -3153,6 +3187,7 @@ document.addEventListener('click',e=>{
     const n={at:now(),by:S.uid||'',date:q.onc.v?.opdate||today(),text:txt,onc:1};const k0=(q.opNotes||[]).findIndex(x=>x.onc);if(k0>=0)q.opNotes[k0]=n;else q.opNotes=[n,...(q.opNotes||[])];
     log(q,'Structured operative note saved ('+ONC[q.onc.tpl].n+')');save(q);toast(m?`Saved – ${m} core fields still missing`:'Saved ✓ complete');location.hash='#j-'+i;return}
   const mst=t.closest('[data-misst]');if(mst){S.missOpen=S.missOpen||{};S.missOpen[mst.dataset.misst]=!S.missOpen[mst.dataset.misst];render(1);return}
+  if(t.closest('[data-ureport]')){uReport();return}
   const ixg=t.closest('[data-ixgo]');if(ixg){S.ixFail={};ixFill(ixg.dataset.ixgo);return}
   const ixa=t.closest('[data-ixadd]');if(ixa){ixEdit(ixa.dataset.ixadd,'');return}
   const ixe=t.closest('[data-ixe]');if(ixe){const [i,r]=ixe.dataset.ixe.split('|');ixEdit(i,r);return}
@@ -3642,7 +3677,8 @@ async function gem(prompt,opts={}){
   }
   throw last||{code:'error',message:'AI unavailable – try again in a minute'};
 }
-const AI=Object.assign((p,o)=>gem(p,o),{json:async(p,o)=>{const {text}=await gem(p,{...o,json:true});return JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))}});
+const aiLab=(p,o)=>(o?.quick?'quick ':'')+String(p).replace(/\$\{[\s\S]*/,'').replace(/[^A-Za-z –]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)+(o?.images?.length?' +img':'');
+const AI=Object.assign((p,o)=>gem(p,o),{json:async(p,o)=>{const t0=Date.now(),lb=aiLab(p,o);try{const {text}=await gem(p,{...o,json:true});const r=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));ut('ai: '+lb,Date.now()-t0);return r}catch(e){ut('ai fail: '+lb,Date.now()-t0);ue('ai: '+lb+' – '+(e.code||'')+' '+(e.message||''));throw e}}});
 const TXV=['POD','drain','serous','serosanguinous','haemoserous','NGT','Ryle','TPN','TLC','Hb','Plt','CRP','INR','creatinine','urea','albumin','lactate','procalcitonin','meropenem','tazocin','ceftriaxone','metronidazole','vancomycin','clexane','enoxaparin','omeprazole','pantoprazole','paracetamol','ketorolac','nalbuphine','tramadol','ondansetron','metoclopramide','insulin','noradrenaline','ICU','HDU','MRN','cardex','afebrile','febrile','tachycardia','saturation','urine output','oral fluids','soft diet','flatus','stoma','ileostomy','colostomy','anastomosis','leak','collection','wound','gastrectomy','oesophagectomy','esophagectomy','Whipple','cholecystectomy','laparoscopic','laparotomy','eTEP','TAPP','TEP','hernia','CT','MRI','PET-CT','endoscopy','EUS','biopsy','pathology','histopathology','adenocarcinoma','GIST','achalasia','POEM','Heller','fundoplication'];
 async function txAudio(blob){if(S.noTx)return null;const key=S.cfg?.key;if(!key)return null;
   const t=(blob.type||'').split(';')[0],mt=t==='audio/mp4'?'audio/m4a':t==='video/mp4'?'audio/m4a':t;if(!/^audio\/(m4a|webm|ogg|wav|mp3|aac|opus|mpeg)$/.test(mt))return null;
@@ -3719,6 +3755,7 @@ service cloud.firestore {
     match /apps/{id} { allow read, write: if approved(); }
     match /tchat/{id} { allow read: if approved(); allow create: if approved() && request.resource.data.by == request.auth.uid; allow delete: if isAdmin() || (approved() && resource.data.by == request.auth.uid); }
     match /sched/{id} { allow read: if approved(); allow write: if isAdmin(); }
+    match /usage/{id} { allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid; allow read, delete: if isAdmin(); }
   }
 }`;
 S.cfg={};
