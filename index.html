@@ -331,6 +331,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .gals{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}.gals img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}.galsp{opacity:.6}
 .galbot{padding:8px 12px calc(env(safe-area-inset-bottom) + 10px)}.galcap{font-size:14px;opacity:.85;margin-bottom:8px;min-height:18px;text-align:center}.galbot button,.galpdf{background:#1f2937;color:#fff;border:0}
 .phstrip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.phstrip::-webkit-scrollbar{display:none}.phstrip img{flex:0 0 auto;width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--line);scroll-snap-align:start;cursor:pointer}
+.cvtxt{white-space:pre-wrap;line-height:1.45;padding:6px 0;font-size:15px}.cvtxt[data-cve]{cursor:pointer}.cvact{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.55;border-top:1px solid var(--line);padding-top:6px}
+.cvtoday{font-size:12px;background:#dcfce7;color:#166534;border-radius:8px;padding:2px 8px}.cvbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.cvbtns>*{margin:0!important;min-height:44px;justify-content:center;padding:0 4px;font-size:14px;width:auto}
 </style>
 </head>
 <body class="nodock">
@@ -1648,12 +1650,12 @@ function covHtml(){
   const p=S.pts[S.cov];if(!p)return'';const inW=p.inpt?.active,c=S.csum[p.id]||{};
   const D={...(c.d||{}),...(p.csumEd||{})},ce=S.cedit;
   const sec=(k,n,v)=>ce===k?`<div class="dsec"><span>${n}</span><div><textarea id="cedt" dir="auto" rows="4" style="width:100%;font-size:17px">${esc(v||'')}</textarea><div class="row" style="margin:6px 0 0;flex-wrap:nowrap"><button class="ok" data-cesave="${k}" style="flex:1;margin:0">Save</button><button data-cecan="1" style="flex:1;margin:0">Cancel</button></div></div></div>`:`<div class="dsec" data-ck="${k}"><span>${n}</span><div>${esc(v)}${p.csumEd?.[k]!=null?' <span class="note">✎</span>':''}</div></div>`;
-  let body;if(inW)body=dayHtml(p.id)||'<p class="note">Writing today’s update…</p>';
-  else if(CSEC.some(([k])=>D[k]))body=CSEC.filter(([k])=>D[k]||ce===k).map(([k,n])=>sec(k,n,D[k])).join('');
-  else body=(c.busy?'<p class="note">Writing summary…</p>':c.err?`<p class="note" style="color:var(--red)">${esc(c.err)}</p>`:'')+[['f_dx','Diagnosis',p.dx],['','Waiting for',waitFor(p)],['f_plan','Plan',p.plan||planS(p)]].filter(x=>x[2]||ce===x[0]&&x[0]).map(([k,n,v])=>k?sec(k,n,v):`<div class="dsec"><span>${n}</span><div>${esc(v)}</div></div>`).join('');
+  let body;if(inW&&S.covDay===p.id)body=(dayHtml(p.id)||'<p class="note">Writing today’s update…</p>')+`<button data-covday="" style="width:100%;margin-top:10px">Show pre-op details</button>`;
+  else body=(inW&&S.sample?`<button data-covday="${esc(p.id)}" style="width:100%;margin:0 0 10px">✦ Today’s update</button>`:'')+preHtml(p)+(canMed()?`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><a class="btn" href="#h-${esc(p.id)}" style="flex:1;justify-content:center;margin:0">✎ Edit</a><a class="btn" href="#j-${esc(p.id)}" style="flex:1;justify-content:center;margin:0">Open patient</a></div>`:'');
+  if(0)body=(c.busy?'<p class="note">Writing summary…</p>':c.err?`<p class="note" style="color:var(--red)">${esc(c.err)}</p>`:'')+[['f_dx','Diagnosis',p.dx],['','Waiting for',waitFor(p)],['f_plan','Plan',p.plan||planS(p)]].filter(x=>x[2]||ce===x[0]&&x[0]).map(([k,n,v])=>k?sec(k,n,v):`<div class="dsec"><span>${n}</span><div>${esc(v)}</div></div>`).join('');
   return `<div class="wov" data-covx="1" role="dialog" aria-label="Summary – ${esc(p.name||'')}"><div class="wov-in"><div class="wov-h"><span class="dot l${assess(p).l}" style="width:18px;height:18px;flex:0 0 auto"></span><a href="#p-${esc(p.id)}" class="covnm" style="flex:1;min-width:0"><b>${esc(p.name||'')} <span class="chev">›</span></b><div class="note">${esc([p.mrn&&'MRN '+p.mrn,dxS(p)].filter(Boolean).join(' · '))}</div></a><button class="ib" data-shr="c:${esc(p.id)}" aria-label="Share">${SHIC}</button></div>
-  ${inW?`<div class="wa-inw">🛏 In ${esc(inTag(p))} – today</div>`:'<div class="note" style="margin:10px 0 6px">Current status</div>'}${body}
-  ${inW&&canIn()?`<a href="#ip-${esc(p.id)}" class="wa-go">Open ward chat</a>`:''}<p class="note" style="text-align:center;margin-top:18px">${S.cedit?'Change the text, then Save':(inW?'':canMed()?'Press and hold any text to change it · ':'')+'Tap anywhere to go back'}</p></div></div>`;
+  ${inW?`<div class="wa-inw">🛏 In ${esc(inTag(p))}</div>`:''}<div class="note" style="margin:10px 0 6px">${inW&&S.covDay===p.id?'Today':'Pre-op'}</div>${body}
+  ${inW&&canIn()?`<a href="#ip-${esc(p.id)}" class="wa-go">Open ward chat</a>`:''}<p class="note" style="text-align:center;margin-top:18px">${S.cedit?'Change the text, then Save':(inW?'':canMed()?'✎ Edit to change · ':'')+'Tap anywhere to go back'}</p></div></div>`;
 }
 const SHIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 function shareTxt(title,text){S.shTxt=text;const u=encodeURIComponent(text),ok=!!navigator.share;
@@ -1806,7 +1808,7 @@ function monthView(ps,key,empty){
 function orView(){return monthView(all().filter(p=>p.orList&&!p.inpt?.active&&p.stage!=='operated'&&(!S.fprog||p.prog===S.fprog)),p=>(p.sdate||'').slice(0,7)||p.orMonth,'No patients on the operative list')}
 function admView(){return monthView(all().filter(p=>p.admPlan&&!p.inpt?.active&&(!S.fprog||p.prog===S.fprog)),p=>p.admPlan.month,'No patients on the mission list')}
 /* ===== patient journey: pre-op · operative · post-op · discharge · pathology ===== */
-const JT=[['pre','Pre-op'],['op','Operative'],['post','Post-op'],['dis','Discharge'],['path','Pathology']];
+const JT=[['clin','Clinic visits'],['pre','Pre-op'],['op','Operative'],['post','Post-op'],['dis','Discharge'],['path','Pathology']];
 const jTabs=(id,cur)=>`<div class="jtabs">${JT.map(([k,n])=>`<button data-jt="${esc(id)}|${k}" class="${cur===k?'on':''}">${n}</button>`).join('')}</div>`;
 function jDef(p){return p.inpt&&(p.inpt.active||ipPost(p))?'post':isPost(p)?'post':'pre'}
 const MK={'MRN':['mrn','n'],'Age':['age','n'],'Sex':['sex','sex'],'Phone':['phone','n'],'Diagnosis':['dx','t'],'Complaint':['h.complaint','t'],'Present history':['h.present','t'],'Past history':['h.past','t'],'Plan':['plan','t'],'Investigations':['inv','inv']};
@@ -1847,7 +1849,7 @@ function vJ(id){
   if(t==='post'&&p.inpt){vIp(id);app.querySelector('.wa-top')?.insertAdjacentHTML('afterend',jTabs(id,'post')+(phDocs(p,'post')||phImgs(p,'post').length?'<div class="jbody">'+imgStrip(p,'post')+phDocs(p,'post')+'</div>':''));const bk=app.querySelector('.wa-top a');if(bk&&!p.inpt.active)bk.href=S.lastList||'#home';return}
   const l=assess(p).l,back=p.inpt?.active?'#inpt':(S.lastList||'#home');
   let body='';
-  if(t==='pre')body=preHtml(p)+imgStrip(p,'pre');else if(t==='op')body=imgStrip(p,'op')+opHtml(p);else if(t==='dis')body=disHtml(p)+phDocs(p,'dis');else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
+  if(t==='clin')body=clinHtml(p);else if(t==='pre')body=preHtml(p)+imgStrip(p,'pre');else if(t==='op')body=imgStrip(p,'op')+opHtml(p);else if(t==='dis')body=disHtml(p)+phDocs(p,'dis');else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
   else body=imgStrip(p,'post')+phDocs(p,'post')+`<div class="dsec"><span>Follow-up</span><div>${esc(fuState(p).t)}</div></div>${(p.fu?.visits||[]).slice(0,5).map(v=>`<div class="dsec"><span>${esc(fmt(v.date))}</span><div>${esc(v.note||'')}</div></div>`).join('')}<a class="btn" href="#u-${esc(id)}" style="margin-top:12px">Open follow-up</a>`;
   app.innerHTML=`<div class="wa-top"><a href="${esc(back)}" aria-label="Back">←</a><button class="wa-av l${p.inpt?.active?ilev(p):l}" data-pdot="${esc(id)}" aria-label="Lists" style="width:44px;height:44px;border:0;padding:0;margin:0;min-height:0">${mrnAv(p)}</button><div style="flex:1;min-width:0"><div class="wa-ttl">${esc(p.name||'Unnamed')}</div><div class="wa-sub">${esc([p.mrn,dxS(p)].filter(Boolean).join(' · '))}</div></div><button data-jmenu="${esc(id)}" aria-label="More">⋮</button></div>${jTabs(id,t)}<div class="jbody">${t==='pre'?missHtml(p):''}${body}</div>`;
 }
@@ -1890,6 +1892,56 @@ function vIx(id){const p=S.pts[id];if(!p){vHome();return}const pend=ixPend(p),bu
   ${rows.length?`<p class="note">Tap an investigation to correct or delete it. Conclusions are copied from the reports – check them against the original.</p>`:''}
   ${S.dl&&rows.length?`<button data-exp="ix" data-k="${esc(id)}" style="width:100%;margin-top:8px">Export – Excel · Word · PDF</button>`:''}
   ${(p.inv||[]).length?`<a class="btn" href="#l-${esc(id)}" style="width:100%;margin-top:8px;justify-content:center">Requested tests (plan)</a>`:''}</div>`}
+// ===== Clinic visits: day-by-day timeline (newest first) =====
+const CVSKIP=/^(Moved to|Removal|Photo deleted|Operative team|Daily update edited|Cardex|Structured operative|Clinic visit|Edited investigation|Shared from)/;
+const cvDay=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+function cvInAdm(p,d){const a=p.inpt?.adm;if(!a)return false;const e=p.inpt.active?'9999':(p.inpt.dis||a);return d>=String(a).slice(0,10)&&d<=String(e).slice(0,10)}
+function cvDays(p){const M={},g=d=>{d=String(d||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;return M[d]=M[d]||{d,v:[],act:[],fu:[]}};
+  for(const v of p.cv||[]){const x=g(v.date);if(x)x.v.push(v)}
+  for(const v of p.fu?.visits||[]){const x=g(v.date);if(x&&(v.note||'').trim())x.fu.push(v)}
+  for(const e of p.tl||[]){const d=String(e.at||'').slice(0,10);if(!e.t||CVSKIP.test(e.t)||cvInAdm(p,d))continue;const x=g(d);if(x&&!x.act.includes(e.t))x.act.push(e.t)}
+  for(const i of p.inv||[]){if(i.done){const d=String(i.done).slice(0,10);if(!cvInAdm(p,d)){const x=g(d),t='Done: '+invName(i);if(x&&!x.act.includes(t))x.act.push(t)}}}
+  return Object.values(M).filter(x=>x.v.length||x.fu.length||x.act.length).sort((a,b)=>b.d.localeCompare(a.d))}
+async function cvAI(id,date,text,blobs){const p=S.pts[id];if(!S.sample)return null;
+  const r=await S.sample.json(`You write a surgeon's clinic visit note for ${p.name||'the patient'} (${p.dx||'diagnosis not recorded'}) on ${date}.${blobs?.length?' Read the attached photo(s) – clinic sheet, report, prescription or notes, Arabic or English.'+HWR:''}${text?'\nThe doctor dictated: '+text:''}
+Write a concise visit summary in English, facts only, short lines starting with "• " (complaint / findings / results reviewed / decision / plan / next visit). No opinions, nothing that is not written or said.
+Also list any investigations or consultations ORDERED at this visit.
+Return ONLY JSON {"summary":"• …","orders":[{"type":"${INV.map(i=>i[0]).join('|')}","reg":[],"con":"","txt":""}]}`,{modelTier:'default',images:blobs||[]});
+  return r||null}
+function cvGo(id,date,text,files,useAI){const p=S.pts[id];if(!p||!canMed())return;date=date||today();S.cvBusy={...(S.cvBusy||{}),[id]:files?.length?'Reading the visit photos…':useAI?'Writing the visit summary…':'Saving…'};render(1);
+  (async()=>{try{let ids=[],blobs=[];
+      if(files?.length){blobs=await Promise.all([...files].map(f=>shrink(f,1600)));ids=(await Promise.all(blobs.map(b=>S.assets.upload(b)))).map(x=>x.id)}
+      let sum=text||'',ord=[];if((useAI||blobs.length)&&S.sample){try{const r=await cvAI(id,date,text,blobs);if(r?.summary)sum=String(r.summary);ord=(r?.orders||[]).filter(v=>v&&IV[v.type]).map(v=>({type:v.type,det:{reg:(v.reg||[]).filter(x=>typeof x==='string'&&x),con:v.con||'',txt:v.txt||''}}))}catch(e){toast('AI could not read it – saved as written');}}
+      const q=clone(S.pts[id]);q.cv=q.cv||[];let v=q.cv.find(x=>x.date===date);
+      if(v){v.text=[v.text,sum].filter(Boolean).join('\n');v.imgs=[...(v.imgs||[]),...ids];if(text)v.raw=[v.raw,text].filter(Boolean).join('\n');v.edited=now()}
+      else q.cv.push({id:'v'+rid(),date,text:sum,raw:text||'',imgs:ids,by:S.uid||'',at:now()});
+      if(ids.length)q.media=[...(q.media||[]),...ids.map(i=>({id:i,type:'image/jpeg',kind:'Clinic visit',title:'Clinic visit '+date,phase:'',at:now(),by:S.uid||''}))];
+      if(ord.length)q.invProp=[...(q.invProp||[]),...ord];
+      log(q,'Clinic visit '+date);save(q);S.draft['cv'+id]='';toast(ord.length?'Visit saved – confirm the orders found':'Visit saved')}
+    catch(e){toast('Could not save – '+(e.message||e.code))}
+    S.cvBusy[id]=0;render(1)})()}
+function cvEdit(id,vid){const p=S.pts[id],v=(p?.cv||[]).find(x=>x.id===vid);if(!v||!canMed())return;
+  sheet('Clinic visit',`<div class="sec"><label for="cve-d">Visit date</label><input id="cve-d" type="date" value="${esc(v.date)}"></div><div class="sec"><label for="cve-t">Summary</label><textarea id="cve-t" dir="auto" rows="9">${esc(v.text||'')}</textarea></div>
+  ${v.raw&&v.raw!==v.text?`<details style="margin-bottom:10px"><summary class="note">What was dictated</summary><div class="note" dir="auto" style="white-space:pre-wrap">${esc(v.raw)}</div></details>`:''}
+  <button class="ok" data-cvs="${esc(id)}|${esc(vid)}">Save</button><button class="opt" data-cvd="${esc(id)}|${esc(vid)}" style="color:var(--red)">Delete visit</button>`)}
+function cvAdd(id,date){const p=S.pts[id];if(!p||!canMed())return;
+  sheet('Add to '+cvDay(date),`<div class="sec"><label for="cva-t">Note</label><textarea id="cva-t" dir="auto" rows="4" placeholder="Type, or use the keyboard microphone 🎤"></textarea></div>
+  <div class="row" style="flex-wrap:nowrap;margin:0 0 8px"><button class="ok" data-cvadd="${esc(id)}|${esc(date)}|0" style="flex:1;margin:0">Save</button>${S.sample?`<button data-cvadd="${esc(id)}|${esc(date)}|1" style="flex:1;margin:0">✦ Summarize & save</button>`:''}</div>
+  <label class="btn" style="width:100%;justify-content:center;margin-bottom:8px">📷 Photo of this visit<input type="file" accept="image/*" multiple data-cvph="${esc(id)}|${esc(date)}" hidden></label>
+  ${date===today()?`<button class="opt" data-cvord="${esc(id)}">＋ Order / duty</button>`:''}`)}
+function clinHtml(p){const id=p.id,ed=canMed(),busy=S.cvBusy?.[id],days=cvDays(p),td=today(),hasT=days.some(x=>x.d===td&&x.v.length);
+  const prop=(p.invProp||[]).length&&ed?`<div class="card" style="border:2px solid #1e6fe0"><h3 style="margin-bottom:6px">Orders found – add to duties?</h3>${p.invProp.map((x,i)=>`<label class="chg"><input type="checkbox" data-ipr="${i}" checked><div><b style="font-weight:600">${esc(invName(x))}</b></div></label>`).join('')}<div class="row" style="flex-wrap:nowrap;margin-top:8px"><button class="ok" data-iprok="${esc(id)}" style="flex:1;margin:0">Add to duties</button><button data-iprx="${esc(id)}" style="flex:1;margin:0">Not now</button></div></div>`:'';
+  const comp=ed?`<div class="card cvnew"><div class="hrow"><b>${hasT?'Add to today’s visit':'New visit'}</b><input id="cv-d" type="date" value="${esc(S.cvDate?.[id]||td)}" style="width:auto;margin:0;min-height:36px"></div>
+   <textarea id="cv-t" dir="auto" rows="3" placeholder="Visit notes – type or use the keyboard microphone 🎤" data-dk="cv${esc(id)}" style="margin-top:8px">${esc(S.draft['cv'+id]||'')}</textarea>
+   ${busy?`<div class="note" style="margin-top:8px">✦ ${esc(busy)}</div>`:`<div class="cvbtns"><label class="btn">📷 Photo<input type="file" accept="image/*" multiple data-cvph="${esc(id)}|" hidden></label><button data-cvsave="${esc(id)}|0">Save</button>${S.sample?`<button data-cvsave="${esc(id)}|1">✦ Summarize</button>`:''}<button data-cvord="${esc(id)}">＋ Order</button></div>`}</div>`:'';
+  const card=x=>{const vs=x.v,imgs=vs.flatMap(v=>v.imgs||[]);
+    return `<div class="card cvday"><div class="hrow"><b>${esc(cvDay(x.d))}</b>${x.d===td?'<span class="cvtoday">Today</span>':''}</div>
+    ${vs.map(v=>`<div class="cvtxt" dir="auto"${ed?` data-cve="${esc(p.id)}|${esc(v.id)}"`:''}>${esc(v.text||'(photos only)')}${ed?' <span class="note">✎</span>':''}<div class="note" style="margin-top:2px">${esc(nameOf(v.by)||'')}</div></div>`).join('')}
+    ${x.fu.map(v=>`<div class="cvtxt" dir="auto"><span class="note">Follow-up:</span> ${esc(v.note)}</div>`).join('')}
+    ${imgs.length?`<div class="phstrip" style="margin:8px 0">${imgs.map(i=>`<img src="/_blob/${encodeURIComponent(i)}" data-imgid="${esc(i)}" alt="Visit photo" loading="lazy">`).join('')}</div>`:''}
+    ${x.act.length?`<div class="cvact">${x.act.map(a=>`<div>• ${esc(a)}</div>`).join('')}</div>`:''}
+    ${ed?`<button class="sm" data-cvplus="${esc(p.id)}|${esc(x.d)}" style="margin-top:8px">＋ Add to this day</button>`:''}</div>`};
+  return prop+comp+(days.length?days.map(card).join(''):'<div class="card empty">No clinic visits yet. Add the first one above – notes, a photo of the clinic sheet, or orders.</div>')}
 function preSig(p){return JSON.stringify([p.dx,p.h,(p.inv||[]).map(i=>[i.type,i.det,i.done,i.appt,i.report?.summary]),(p.docs||[]).map(d=>d.summary),p.plan,p.mdt]).length+'|'+(p.dx||'').length}
 async function preAI(id){
   const p=S.pts[id];if(!S.sample||!p||!canMed())return;const sig=preSig(p);if(p.preSum?.sig===sig||S.preBusy?.[id])return;
@@ -2980,6 +3032,14 @@ document.addEventListener('click',e=>{
   const im=t.closest('img[data-imgid]');if(im&&!t.closest('button')){openImg(im.dataset.imgid);return}
   const sto=t.closest('[data-stother]');if(sto){if(!isHead())return;const u=sto.dataset.stother;sheet('Other role',`<p class="note" style="margin:0 0 8px">${esc(staffOf(u)?.name||'')}</p><input id="orole" dir="auto" placeholder="e.g. Lecturer, Fellow, Physician assistant"><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="omed" checked style="width:22px;height:22px"> Doctor – can enter medical data</label><button class="ok" data-stoth="${esc(u)}" style="margin-top:12px">✓ Approve with this role</button>`);setTimeout(()=>$('#orole')?.focus(),80);return}
   if(t.closest('[data-galx]')){galClose();return}
+  const cla=String(location.hash).startsWith('#out')&&t.closest('a[href^="#p-"]');if(cla&&!t.closest('button')){e.preventDefault();const id=cla.getAttribute('href').slice(3);S.jt={...(S.jt||{}),[id]:'clin'};S.lastList=location.hash;location.hash='#j-'+id;return}
+  const cvb=t.closest('[data-cvsave]');if(cvb){const [i,ai]=cvb.dataset.cvsave.split('|');const tx=($('#cv-t')?.value||'').trim();if(!tx){toast('Write a note, or tap 📷 Photo');return}cvGo(i,$('#cv-d')?.value||today(),tx,null,ai==='1');return}
+  const cvo=t.closest('[data-cvord]');if(cvo){closeSheet();dutyFor(cvo.dataset.cvord);return}
+  const cve=t.closest('[data-cve]');if(cve){const [i,v]=cve.dataset.cve.split('|');cvEdit(i,v);return}
+  const cvs=t.closest('[data-cvs]');if(cvs){const [i,v]=cvs.dataset.cvs.split('|');const q=clone(S.pts[i]),o=(q.cv||[]).find(x=>x.id===v);if(!o)return;o.date=$('#cve-d').value||o.date;o.text=$('#cve-t').value.trim();o.edited=now();o.editBy=S.uid||'';save(q);closeSheet();render(1);toast('Saved');return}
+  const cvd=t.closest('[data-cvd]');if(cvd){const [i,v]=cvd.dataset.cvd.split('|');if(S.cvDel!==v){S.cvDel=v;cvd.textContent='Tap again to delete';return}const q=clone(S.pts[i]);q.cv=(q.cv||[]).filter(x=>x.id!==v);save(q);S.cvDel=null;closeSheet();render(1);toast('Visit deleted');return}
+  const cvp=t.closest('[data-cvplus]');if(cvp){const [i,d]=cvp.dataset.cvplus.split('|');cvAdd(i,d);return}
+  const cva=t.closest('[data-cvadd]');if(cva){const [i,d,ai]=cva.dataset.cvadd.split('|');const tx=($('#cva-t')?.value||'').trim();if(!tx){toast('Write a note first');return}closeSheet();cvGo(i,d,tx,null,ai==='1');return}
   const onT=t.closest('[data-onct]');if(onT){const [i,k]=onT.dataset.onct.split('|');const q=clone(S.pts[i]);q.onc=q.onc||{v:{}};const v=q.onc.v=q.onc.v||{};const a=oncAuto(q);for(const x in a)if(!oncHas(v[x]))v[x]=a[x];q.onc.tpl=k;q.onc.at=now();save(q);S.oncSec={...(S.oncSec||{}),[i]:0};render(1);return}
   const onChg=t.closest('[data-oncchg]');if(onChg){const q=clone(S.pts[onChg.dataset.oncchg]);q.onc.tpl='';save(q);render(1);return}
   const onS=t.closest('[data-oncs]');if(onS){const [i,n]=onS.dataset.oncs.split('|');S.oncSec=S.oncSec||{};S.oncSec[i]=S.oncSec[i]===+n?-1:+n;render(1);onS.scrollIntoView?.({block:'nearest'});const e2=document.querySelector(`[data-oncs="${i}|${n}"]`);e2?.scrollIntoView({block:'start'});return}
@@ -3020,8 +3080,9 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-cecan]')){S.cedit=null;render(1);return}
   if(S.cov&&S.cedit&&t.closest('[data-covx]'))return;
   if(S.lpAt&&Date.now()-S.lpAt<700&&t.closest('.wov')){S.lpAt=0;return}
-  if(S.cov&&t.closest('[data-covx]')){S.cov=null;if(!t.closest('a'))render(1);return}
-  const co=t.closest('[data-cov]');if(co&&!t.closest('button,a,input,textarea')){S.cov=co.dataset.cov;csumAI(S.cov);render(1);return}
+  const cvdy=t.closest('[data-covday]');if(S.cov&&cvdy){S.covDay=cvdy.dataset.covday||null;if(S.covDay)csumAI(S.covDay);render(1);return}
+  if(S.cov&&t.closest('[data-covx]')&&!t.closest('button,input,textarea')){S.cov=null;if(!t.closest('a'))render(1);return}
+  const co=t.closest('[data-cov]');if(co&&!t.closest('button,a,input,textarea')){S.cov=co.dataset.cov;S.covDay=null;render(1);return}
   const ae=t.closest('[data-aied]');if(ae&&location.hash.startsWith('#ip-')){return aiEdit(location.hash.slice(4),ae.dataset.aied)}
   const tx=t.closest('#sheet .tapx');if(tx&&!t.closest('button,a,input,textarea,select,label,[contenteditable]')){closeSheet();return}
   if(S.wdd&&!t.closest('.wa-filt')){S.wdd=null;render(1);if(!t.closest('button,a'))return}
@@ -3315,6 +3376,8 @@ document.addEventListener('change',e=>{
   if(t.dataset.svdue){if(!canMed()){noMed();render(1);return}const [pid,iid]=t.dataset.svdue.split('|');const q=clone(S.pts[pid]);const i=q.surv?.items.find(x=>x.id===iid);if(i&&t.value){i.due=t.value;q.surv.items.sort((a,b)=>a.due.localeCompare(b.due));save(q);render(1)}return}
   if(t.dataset.dmrn!==undefined){if(t.files[0])dmrnAI(t.files[0]);t.value='';return}
   if(t.dataset.stk!==undefined){if(t.files[0])stickerAI(t.files[0]);t.value='';return}
+  if(t.dataset.cvph!==undefined){const [i,d]=t.dataset.cvph.split('|');const fs=[...t.files];t.value='';if(!fs.length)return;closeSheet();const dd=d||$('#cv-d')?.value||today(),tx=d?'':($('#cv-t')?.value||'').trim();cvGo(i,dd,tx,fs,true);return}
+  if(t.id==='cv-d'){const i=t.closest('.cvnew')&&location.hash.slice(3);S.cvDate={...(S.cvDate||{}),[i]:t.value};return}
   if(t.dataset.oncf){const [i,k]=t.dataset.oncf.split('|');const p0=S.pts[i];if(!p0?.onc||!canMed())return;const fd=oncSecs(p0.onc.tpl).flatMap(([,f])=>f).find(f=>f[0]===k);const q=clone(p0),v=q.onc.v=q.onc.v||{};v[k]=fd?.[2]==='n'?(t.value===''?'':parseFloat(t.value)):t.value;if(q.onc.ai)delete q.onc.ai[k];q.onc.at=now();save(q);return}
   if(t.dataset.bkfile!==undefined){const f=t.files[0];t.value='';if(f)bkRead(f);return}
   if(t.dataset.ivimg){addImgs(t.dataset.ivimg,[...t.files]);t.value='';return}
@@ -3328,7 +3391,7 @@ document.addEventListener('change',e=>{
   if(f==='dx'&&v!==p.grpDx){p.grp='';S.grouping={}}
   save(p);if(t.type==='date')render(1);
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='wsq'){S.wsq=t.value;const pos=t.selectionStart;render(1);const n=$('#wsq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}return}if(t.id==='gsq'){S.gsq=t.value;const r=$('#gsr');if(r)r.innerHTML=gsHtml();return}if(t.id==='pss'){psRun();return}if(t.dataset&&t.dataset.pbox){const k=t.dataset.pbox;S.pb=S.pb||{};S.pb[k]={q:t.value};pbUpd(k);return}if(t.matches&&t.matches(MRNSEL))mrnHint(t);if(t.id==='admrn'){S.draft.admrn=t.value;if(S.adPeek)S.adPeek.filled=0;return}if(t.id==='vtext'&&t.closest('.wa-rec')&&S.wrow){S.draft['ip:'+S.wrow]=t.value;return}if(t.id==='vtext'&&t.closest('.wcomp')){const k=location.hash==='#inew'?'inew':'ip:'+location.hash.slice(4);S.draft[k]=t.value;t.closest('.wcomp').classList.toggle('has',!!t.value.trim()||!!(S.imgs[k]||[]).length);t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';return}if(t.id==='dlq'){S.dlq=t.value;const pos=t.selectionStart;render(1);const n=$('#dlq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='ibq'){S.ibq=t.value;const pos=t.selectionStart;render(1);const n=$('#ibq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='mq'){S.mq=t.value;const pos=t.selectionStart;render(1);const n=$('#mq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='gpq'){const q=t.value.trim().toLowerCase();const r=q?all().filter(p=>[p.name,p.nameAr,p.mrn].join(' ').toLowerCase().includes(q)).slice(0,6):[];$('#gpr').innerHTML=r.map(p=>`<button class="opt" data-gpp="${esc(p.id)}">${esc(p.name||'')} <span class="note">${esc(p.mrn||'')}</span></button>`).join('');return}if(t.id==='inltext'){const id=cur();if(id)S.draft['inl:'+id]=t.value}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='cv-t'&&t.dataset.dk){S.draft[t.dataset.dk]=t.value;return}if(t.id==='wsq'){S.wsq=t.value;const pos=t.selectionStart;render(1);const n=$('#wsq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}return}if(t.id==='gsq'){S.gsq=t.value;const r=$('#gsr');if(r)r.innerHTML=gsHtml();return}if(t.id==='pss'){psRun();return}if(t.dataset&&t.dataset.pbox){const k=t.dataset.pbox;S.pb=S.pb||{};S.pb[k]={q:t.value};pbUpd(k);return}if(t.matches&&t.matches(MRNSEL))mrnHint(t);if(t.id==='admrn'){S.draft.admrn=t.value;if(S.adPeek)S.adPeek.filled=0;return}if(t.id==='vtext'&&t.closest('.wa-rec')&&S.wrow){S.draft['ip:'+S.wrow]=t.value;return}if(t.id==='vtext'&&t.closest('.wcomp')){const k=location.hash==='#inew'?'inew':'ip:'+location.hash.slice(4);S.draft[k]=t.value;t.closest('.wcomp').classList.toggle('has',!!t.value.trim()||!!(S.imgs[k]||[]).length);t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';return}if(t.id==='dlq'){S.dlq=t.value;const pos=t.selectionStart;render(1);const n=$('#dlq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='ibq'){S.ibq=t.value;const pos=t.selectionStart;render(1);const n=$('#ibq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='mq'){S.mq=t.value;const pos=t.selectionStart;render(1);const n=$('#mq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}if(t.id==='gpq'){const q=t.value.trim().toLowerCase();const r=q?all().filter(p=>[p.name,p.nameAr,p.mrn].join(' ').toLowerCase().includes(q)).slice(0,6):[];$('#gpr').innerHTML=r.map(p=>`<button class="opt" data-gpp="${esc(p.id)}">${esc(p.name||'')} <span class="note">${esc(p.mrn||'')}</span></button>`).join('');return}if(t.id==='inltext'){const id=cur();if(id)S.draft['inl:'+id]=t.value}
   if(t.id==='vtext'){const id=location.hash==='#new'?'new':ikey()||cur();if(id)S.draft[id]=t.value}if(t.id==='q'){S.q=t.value;const pos=t.selectionStart;render(1);const n=$('#q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pending)render()},60));
 document.addEventListener('paste',e=>{const isNew=location.hash==='#new',id=isNew?'new':cur();if(!id||!S.imgOK)return;const f=[...(e.clipboardData?.files||[])].filter(x=>/^image\//.test(x.type));if(f.length){e.preventDefault();addImgs(id,f);toast('Screenshot added')}});
