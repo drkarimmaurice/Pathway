@@ -321,6 +321,16 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .sct4 button{font-size:13px!important}.scst{padding:10px 12px;margin-bottom:8px}.scsr{display:grid;grid-template-columns:118px 1fr 44px 30px;align-items:center;gap:6px;font-size:14px;margin:3px 0}.scsr b{text-align:right}.scbar{height:10px;background:light-dark(#eef2f7,#1f2937);border-radius:5px;overflow:hidden}.scbar span{display:block;height:100%;border-radius:5px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.thumbs button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:50%}
 @media(max-width:640px){.tiles{grid-template-columns:1fr}.tile{min-height:104px;flex-direction:row;align-items:center;justify-content:flex-start}.small4{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{flex-direction:column}}
+.osec{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;margin:8px 0;overflow:hidden}.oshd{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:0;margin:0;padding:13px 14px;background:none;font-weight:600;text-align:left;min-height:0}
+.osb{padding:2px 14px 12px}.ofl{padding:10px 0;border-top:1px solid var(--line,#eee)}.olab{font-size:14px;font-weight:600;margin-bottom:6px}.olab b{color:#dc2626}.oreq{color:var(--ink)}.oai{color:#7c3aed;margin-left:6px}
+.ochips{display:flex;flex-wrap:wrap;gap:6px}.ochip{margin:0;padding:7px 11px;min-height:0;border-radius:999px;font-size:14px;font-weight:500;background:var(--bg,#f3f4f6);border:1px solid var(--line,#ddd)}.ochip.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.orow{display:flex;align-items:center;gap:8px}.oin{flex:1;margin:4px 0 0}.opre{font-size:10px;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:2px 5px;margin-right:4px;vertical-align:2px}.omiss{color:#b45309;font-weight:600}
+.missl{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 2px;margin:0 0 4px;min-height:0;font-size:13px;color:var(--mut,#6b7280);font-weight:500}
+#gal{position:fixed;inset:0;z-index:85;background:#000;display:flex;flex-direction:column;color:#fff}.galtop{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 4px) 8px 4px}.galtop button{background:none;border:0;color:#fff;font-size:24px;min-height:44px;width:44px;margin:0;padding:0}#galn{font-size:15px;opacity:.85}
+.galsc{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.galsc::-webkit-scrollbar{display:none}
+.gals{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}.gals img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}.galsp{opacity:.6}
+.galbot{padding:8px 12px calc(env(safe-area-inset-bottom) + 10px)}.galcap{font-size:14px;opacity:.85;margin-bottom:8px;min-height:18px;text-align:center}.galbot button,.galpdf{background:#1f2937;color:#fff;border:0}
+.phstrip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.phstrip::-webkit-scrollbar{display:none}.phstrip img{flex:0 0 auto;width:86px;height:86px;object-fit:cover;border-radius:10px;background:var(--line);scroll-snap-align:start;cursor:pointer}
 </style>
 </head>
 <body class="nodock">
@@ -525,7 +535,7 @@ function vHome(){
     ['My patients','href="#mine"','#334e9e','👤',all().filter(isMine).length],['Team chat','href="#tchat"','#16a34a','💬',tcUnread()],['Team schedule','href="#sched"','#0369a1','🗓',0],...(canMed()?[['Logbook','href="#logbook"','#92400e','📒',0]]:[]),['New patient','href="#new"','#0ea5b7','🆕',0],['Add data','href="#adata"','#5b3fd6','📎',0],['Needs attention','href="#aih"','#e0a100','⚠️',na],['Favorites','href="#fav"','#f5b301','⭐',all().filter(isFav).length],
     ['Operative list','data-tvgo="or"','#d23f3f','🗓',orN],['Mission','data-tvgo="adm"','#2f855a','📥',admN],['Daily summary','data-wsum="1"','#0b7a75','📝',0],['New duty','href="#duty" data-dreset="1"','#8a5a00','✅',0]];
   if(isHead())A.push(['Approvals','href="#apprq"','#0f766e','🛡️',apPend().length+stPend().length+rmPend().length]);
-  if(isHead())A.push(['Team KPIs','href="#stats"','#6d28d9','📊',0]);
+  if(isHead())A.push(['Team KPIs','href="#stats"','#6d28d9','📊',0]);if(isHead())A.push(['Backup','href="#backup"','#0f766e','💾',0]);
   apList().forEach(a=>A.push([a.status==='pending'?a.name+' ⏳':a.name,`href="#xa-${esc(a.id)}"`,esc(a.color||'#475569'),esc(a.icon||'📌'),a.status==='pending'?0:apMatch(a).length,0,'app:'+a.id]));
   const HO=LS.get('ppp-home',[]),hi=n=>{const i=HO.indexOf(n);return i<0?999:i};A.forEach((a,i)=>{a[5]=i;a[6]=a[6]||a[0]});A.sort((a,b)=>hi(a[6])-hi(b[6])||a[5]-b[5]);
   const TL=A.map(([n,at,c,ic,b,_i,k])=>`<${/^href/.test(at)?'a':'button'} class="ios-app" draggable="false" data-hk="${esc(k)}" ${at}><span class="ios-ic" style="background:${c}">${ic}${b?`<i>${b>99?'99+':b}</i>`:''}${String(k).startsWith('app:')?`<b class="ios-del" data-apx="${esc(String(k).slice(4))}" aria-label="Delete ${esc(n)}">−</b>`:''}</span><span class="ios-lb">${esc(n)}</span></${/^href/.test(at)?'a':'button'}>`);
@@ -824,6 +834,62 @@ function teamStats(){
   return{per,daily,days,comp:{inv:inv.length,booked7,overdue,wd,wu,newPts:newPts.length,complete,missedFu}};
 }
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+// ---- Backup & restore (head only) ----
+const bkURL=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+const bkMB=n=>n>1048576?(n/1048576).toFixed(n>104857600?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function bkPhotoIds(){const ids=new Set(),vid=new Set();
+  const walk=(o,k)=>{if(!o||typeof o!=='object')return;if(Array.isArray(o)){for(const x of o){if(typeof x==='string'&&/^(imgs|images|photos|ids)$/.test(k||''))ids.add(x);else walk(x,k)}return}
+    if(typeof o.id==='string'&&/^(media|vids|imgs|images|photos)$/.test(k||'')){(/^video\//.test(o.type||'')||k==='vids'?vid:ids).add(o.id)}
+    for(const kk in o)if(o[kk]&&typeof o[kk]==='object')walk(o[kk],kk)};
+  walk(S.pts);walk(S.tchat,'tchat');for(const v of vid)ids.delete(v);return [...ids]}
+function bkData(){return{app:'Patient Pathway Portal',kind:'backup',v:1,at:now(),by:nameOf?nameOf(S.uid):'',
+  counts:{patients:Object.keys(S.pts||{}).length,staff:Object.keys(S.staff||{}).length,apps:Object.keys(S.apps||{}).length,chat:(S.tchat||[]).length,schedules:Object.keys(S.sched||{}).length},
+  patients:S.pts||{},staff:S.staff||{},apps:S.apps||{},tchat:S.tchat||[],sched:S.sched||{}}}
+function bkSize(){return new Blob([JSON.stringify(bkData())]).size}
+async function bkDown(withPh){if(!isHead()||S.bkBusy)return;if(!S.dl){toast('Download not available here');return}
+  const d=bkData();S.bkBusy='Preparing…';render(1);
+  try{if(withPh){const ids=bkPhotoIds(),im={};let n=0,miss=0;
+      for(const id of ids){n++;if(n%3===1){S.bkBusy=`Adding photos… ${n} of ${ids.length}`;render(1)}try{const b=await blobOf(id);im[id]={type:b.type||'image/jpeg',d:await bkURL(b)}}catch(e){miss++}}
+      d.images=im;d.counts.photos=Object.keys(im).length;if(miss)d.counts.photosMissing=miss}
+    const blob=new Blob([JSON.stringify(d)],{type:'application/json'});
+    await S.dl.save({filename:`Pathway-backup-${today()}${withPh?'-with-photos':''}.json`,data:blob});
+    S.bkLast={at:now(),size:blob.size,ph:withPh};LS.set('ppp-bklast',S.bkLast);toast('Backup saved – '+bkMB(blob.size))}
+  catch(e){toast(e.code==='declined'?'Cancelled':'Backup failed: '+(e.message||e.code))}
+  S.bkBusy=0;render(1)}
+async function bkRead(f){try{const d=JSON.parse(await f.text());if(d?.kind!=='backup'||!d.patients)throw 0;S.bkIn=d;S.bkSure=0;render(1)}catch(e){toast('This is not a Pathway backup file')}}
+async function bkRestore(){const d=S.bkIn;if(!d||!isHead()||S.bkBusy)return;const db=S.mode==='db';
+  try{const map={};const im=Object.entries(d.images||{});let k=0;
+    for(const [id,x] of im){k++;S.bkBusy=`Restoring photos… ${k} of ${im.length}`;render(1);
+      try{if(typeof RULES==='function'&&db){await S.db.collection('images').doc(id).set({d:x.d,type:x.type,at:now(),by:S.uid||''});IMG[id]=x.d}
+        else if(S.assets){const b=await (await fetch(x.d)).blob();const r=await S.assets.upload(b);if(r?.id&&r.id!==id)map[id]=r.id}}catch(e){}}
+    let txt=JSON.stringify(d.patients);for(const [a,b] of Object.entries(map))txt=txt.split('"'+a+'"').join('"'+b+'"');const P=JSON.parse(txt);
+    const ps=Object.values(P);k=0;
+    for(const p of ps){k++;if(k%5===1){S.bkBusy=`Restoring patients… ${k} of ${ps.length}`;render(1)}const q=norm(clone(p));S.pts[q.id]=q;if(db)await S.db.collection('patients').doc(q.id).set(clone(q)).catch(()=>{})}
+    if(!db)LS.set('ppp-v3',S.pts);
+    for(const a of Object.values(d.apps||{}))apSave(a);
+    for(const s of Object.values(d.sched||{}))if(s?.month)scSave(s);
+    const have=new Set((S.tchat||[]).map(m=>m.id));for(const m of d.tchat||[])if(m?.id&&!have.has(m.id))tcSave(m);
+    if(db)for(const [u,s] of Object.entries(d.staff||{}))if(!S.staff?.[u]){S.staff[u]=s;await S.db.collection('staff').doc(u).set(clone(s)).catch(()=>{})}
+    toast(`Restored ${ps.length} patients`);S.bkIn=null}
+  catch(e){toast('Restore failed: '+(e.message||e.code))}
+  S.bkBusy=0;S.bkSure=0;render(1)}
+function vBackup(){if(!isHead()){vHome();return}
+  S.bkLast=S.bkLast||LS.get('ppp-bklast',null);const sz=bkSize(),nPh=bkPhotoIds().length,estPh=nPh*250*1024,g=typeof RULES==='function';
+  const lim=g?1073741824:100000000,used=sz+(g?estPh:0),pct=Math.min(100,Math.round(used/lim*100));
+  const ago=S.bkLast?Math.floor((Date.now()-new Date(S.bkLast.at))/86400000):null,d=S.bkIn;
+  app.innerHTML=`<a class="back" href="#home">←</a><h2>💾 Backup & storage</h2>
+  ${ago===null||ago>=7?`<div class="banner">${ago===null?'No backup made on this phone yet.':'Last backup was '+ago+' days ago.'} Make one now – it takes a few seconds.</div>`:''}
+  <div class="card"><h3 style="margin-top:0">Where the data is</h3><p class="note" style="color:var(--ink)">${g?'Google Firebase (Firestore) – project <b>pathway-807c1</b>, on Google’s servers. Patients, duties, notes, chat, schedules and photos are all stored there.':'Claude – the app’s shared database on Anthropic’s servers. Photos are stored with the app.'}</p>
+  <div class="note">Records (patients, duties, notes, chat, rota): <b style="color:var(--ink)">${bkMB(sz)}</b> · Photos: <b style="color:var(--ink)">${nPh}</b>${g?' (about '+bkMB(estPh)+')':''}</div>
+  <div class="scbar" style="height:12px;margin:10px 0 4px"><span style="width:${Math.max(1,pct)}%;background:${pct>80?"#dc2626":pct>50?"#f59e0b":"#16a34a"}"></span></div>
+  <div class="note">${pct}% of the ${g?'free 1 GB':'100 MB'} used${g?' (estimate)':''}</div></div>
+  <div class="card"><h3 style="margin-top:0">Make a backup</h3><p class="note">Saves one file to your phone (Files app). Keep it in iCloud Drive or Google Drive, or send it to Claude – it holds every patient, duty, note, app, chat and schedule.</p>
+  ${S.bkBusy?`<div class="card empty">${esc(S.bkBusy)}</div>`:`<button class="ok" data-bk="0">⬇️ Backup – data (${bkMB(sz)})</button><button data-bk="1" style="width:100%;margin-top:8px">⬇️ Backup – data + ${nPh} photos${g?' (~'+bkMB(sz+estPh*1.35)+')':''}</button>`}
+  ${S.bkLast?`<p class="note" style="margin-top:8px">Last backup: ${esc(lday(new Date(S.bkLast.at)))} · ${bkMB(S.bkLast.size)}${S.bkLast.ph?' · with photos':''}</p>`:''}</div>
+  <div class="card"><h3 style="margin-top:0">Restore from a backup</h3><p class="note">Puts back every record in the file. Records with the same ID are replaced by the backup copy; anything added since stays.</p>
+  ${d?`<div class="note" style="color:var(--ink);margin:8px 0">File from <b>${esc(String(d.at||'').slice(0,10))}</b>: ${d.counts?.patients||0} patients · ${d.counts?.apps||0} apps · ${d.counts?.chat||0} messages · ${d.counts?.schedules||0} schedules${d.images?' · '+Object.keys(d.images).length+' photos':''}</div>
+    ${S.bkBusy?'':`<button class="${S.bkSure?'pri':'ok'}" data-bkgo="1">${S.bkSure?'Tap again to restore':'Restore this backup'}</button><button data-bkx="1" style="width:100%;margin-top:8px">Cancel</button>`}`
+  :`<label class="btn" style="width:100%;justify-content:center">📂 Choose backup file<input type="file" accept="application/json,.json" data-bkfile hidden></label>`}</div>`}
 function vStats(){
   if(!isHead()){vHome();return}
   const s=teamStats(),rows=Object.entries(s.per).sort((a,b)=>b[1].n-a[1].n),max=Math.max(1,...rows.map(r=>r[1].n));
@@ -1749,7 +1815,8 @@ function pe(p,f,html){if(!(S.pedit?.id===p.id&&S.pedit.f===f))return html;const 
   return `<div class="ped"><div class="note" style="margin:0 0 4px">${PEL[f]}</div><textarea id="pedt" dir="auto" rows="${f==='name'||f==='mrn'?1:3}"${f==='mrn'?' inputmode="numeric"':''} style="width:100%;font-size:18px">${esc(v)}</textarea><div class="row" style="flex-wrap:nowrap;margin:6px 0 0"><button class="ok" data-pesave="${f}" style="flex:1;margin:0">Save</button><button data-pecan="1" style="flex:1;margin:0">Cancel</button></div></div>`}
 function missHtml(p){
   const L=allMiss(p);if(!L.length||!canMed())return'';const f=S.mf?.id===p.id?S.mf.label:null;
-  return `<div class="miss"><div class="note" style="margin-bottom:6px">Missing · tap to fill</div><div class="miss-c">${L.map(l=>`<button data-mf="${esc(p.id)}|${esc(l)}" class="${f===l?'on':''}">${esc(l)}</button>`).join('')}</div>${f?mfCard(p,f):''}</div>`;
+  const op=S.missOpen?.[p.id]||f;if(!op)return `<button class="missl" data-misst="${esc(p.id)}">Missing data (${L.length}) ▾</button>`;
+  return `<div class="miss"><button class="missl" data-misst="${esc(p.id)}" style="padding:0;margin-bottom:6px">Missing data (${L.length}) ▴ · tap to fill</button><div class="miss-c">${L.map(l=>`<button data-mf="${esc(p.id)}|${esc(l)}" class="${f===l?'on':''}">${esc(l)}</button>`).join('')}</div>${f?mfCard(p,f):''}</div>`;
 }
 function mfCard(p,l){
   const [k,t]=MK[l]||['note:'+l,'t'],key='mf:'+p.id,busy=S.mfBusy;
@@ -1777,13 +1844,52 @@ function jMenu(id){const p=S.pts[id];sheet(p.name||'Patient',`<button class="opt
 function vJ(id){
   const p=S.pts[id];if(!p){app.innerHTML='<div class="card empty">Not found. <a href="#home">Home</a></div>';return}
   S.jt=S.jt||{};const t=S.jt[id]||jDef(p);
-  if(t==='post'&&p.inpt){vIp(id);app.querySelector('.wa-top')?.insertAdjacentHTML('afterend',jTabs(id,'post')+(phDocs(p,'post')?'<div class="jbody">'+phDocs(p,'post')+'</div>':''));const bk=app.querySelector('.wa-top a');if(bk&&!p.inpt.active)bk.href=S.lastList||'#home';return}
+  if(t==='post'&&p.inpt){vIp(id);app.querySelector('.wa-top')?.insertAdjacentHTML('afterend',jTabs(id,'post')+(phDocs(p,'post')||phImgs(p,'post').length?'<div class="jbody">'+imgStrip(p,'post')+phDocs(p,'post')+'</div>':''));const bk=app.querySelector('.wa-top a');if(bk&&!p.inpt.active)bk.href=S.lastList||'#home';return}
   const l=assess(p).l,back=p.inpt?.active?'#inpt':(S.lastList||'#home');
   let body='';
-  if(t==='pre')body=preHtml(p);else if(t==='op')body=opHtml(p);else if(t==='dis')body=disHtml(p)+phDocs(p,'dis');else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
-  else body=phDocs(p,'post')+`<div class="dsec"><span>Follow-up</span><div>${esc(fuState(p).t)}</div></div>${(p.fu?.visits||[]).slice(0,5).map(v=>`<div class="dsec"><span>${esc(fmt(v.date))}</span><div>${esc(v.note||'')}</div></div>`).join('')}<a class="btn" href="#u-${esc(id)}" style="margin-top:12px">Open follow-up</a>`;
+  if(t==='pre')body=preHtml(p)+imgStrip(p,'pre');else if(t==='op')body=imgStrip(p,'op')+opHtml(p);else if(t==='dis')body=disHtml(p)+phDocs(p,'dis');else if(t==='path')body=vPath(p,'').replace(/^<a class="back"[^>]*>[^<]*<\/a>/,'');
+  else body=imgStrip(p,'post')+phDocs(p,'post')+`<div class="dsec"><span>Follow-up</span><div>${esc(fuState(p).t)}</div></div>${(p.fu?.visits||[]).slice(0,5).map(v=>`<div class="dsec"><span>${esc(fmt(v.date))}</span><div>${esc(v.note||'')}</div></div>`).join('')}<a class="btn" href="#u-${esc(id)}" style="margin-top:12px">Open follow-up</a>`;
   app.innerHTML=`<div class="wa-top"><a href="${esc(back)}" aria-label="Back">←</a><button class="wa-av l${p.inpt?.active?ilev(p):l}" data-pdot="${esc(id)}" aria-label="Lists" style="width:44px;height:44px;border:0;padding:0;margin:0;min-height:0">${mrnAv(p)}</button><div style="flex:1;min-width:0"><div class="wa-ttl">${esc(p.name||'Unnamed')}</div><div class="wa-sub">${esc([p.mrn,dxS(p)].filter(Boolean).join(' · '))}</div></div><button data-jmenu="${esc(id)}" aria-label="More">⋮</button></div>${jTabs(id,t)}<div class="jbody">${t==='pre'?missHtml(p):''}${body}</div>`;
 }
+// ---- Pre-op investigations list: name · date · conclusion exactly as written in the report ----
+function ixSrc(p){const o=[];
+  (p.docs||[]).filter(d=>(!d.phase||d.phase==='pre')&&!['id','clinic_history','clinic_note','orders','scan'].includes(d.type)&&(d.english||d.summary)).forEach(d=>o.push({k:'d:'+d.at,name:d.title||DOCT[d.type]||d.type,date:d.date||'',type:d.type,text:String(d.english||d.summary).slice(0,5000)}));
+  (p.inv||[]).forEach((i,n)=>{const r=i.report;if(r&&(r.english||r.summary))o.push({k:'i:'+(i.id||i.type+n),name:invName(i),date:r.date||i.appt||'',type:'investigation',text:String(r.english||r.summary).slice(0,5000)})});return o}
+const ixPend=p=>{const have=new Set((p.ix||[]).map(r=>r.k).filter(Boolean));return ixSrc(p).filter(s=>!have.has(s.k))};
+const ixSort=a=>[...a].sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
+async function ixFill(id){const p=S.pts[id];if(!p||!S.sample||!canMed())return;S.ixBusy=S.ixBusy||{};if(S.ixBusy[id])return;const src=ixPend(p);if(!src.length)return;
+  S.ixBusy[id]=src.length;if(location.hash==='#ix-'+id)render(1);
+  try{const r=await S.sample.json(`You list a surgical patient's investigations for the surgeon, from report texts.
+For EACH report below return one row per investigation it contains (a lab sheet with CBC and liver functions = 2 rows; a CT report = 1 row):
+- name: the investigation as a doctor would write it, short (e.g. "CT chest, abdomen & pelvis with contrast", "Upper GI endoscopy", "CBC", "Liver function tests", "Echocardiography").
+- date: the date the investigation was done, YYYY-MM-DD, as written in the report; empty if not written.
+- conclusion: COPY WORD FOR WORD the report's conclusion / impression / opinion / final diagnosis section, exactly as written, in the same language. Do not shorten, rephrase, correct or add anything. If there is no such section (e.g. lab results), copy the results exactly as written – abnormal ones first, with values and units. If a word cannot be read, leave it out – never guess.
+- k: copy the report's k exactly.
+Return ONLY JSON {"rows":[{"k":"","name":"","date":"","conclusion":""}]}
+REPORTS: ${JSON.stringify(src)}`,{modelTier:'default'});
+    const rows=(Array.isArray(r?.rows)?r.rows:[]).filter(x=>x&&src.some(s=>s.k===x.k)).map(x=>({id:rid(),k:String(x.k),name:String(x.name||'').slice(0,120),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:'',c:String(x.conclusion||''),src:'ai',at:now()}));
+    const q=clone(S.pts[id]);const done=new Set(rows.map(x=>x.k));
+    // reports the AI returned nothing for are marked as read so they are not sent again
+    const empty=src.filter(s=>!done.has(s.k)).map(s=>({id:rid(),k:s.k,name:s.name,date:s.date,c:'',src:'ai',at:now()}));
+    q.ix=[...(q.ix||[]),...rows,...empty];save(q)}
+  catch(e){S.ixFail={...(S.ixFail||{}),[id]:Date.now()};toast('Could not read the reports – '+(typeof aiErr==='function'?aiErr(e):(e.message||e.code)))}
+  S.ixBusy[id]=0;if(location.hash==='#ix-'+id||location.hash==='#j-'+id)render(1)}
+function ixDoc(p){return{title:'Investigations – '+(p.name||'')+(p.mrn?' – MRN '+p.mrn:''),sections:[{h:'Pre-operative investigations',head:['Investigation','Date','Conclusion'],rows:ixSort(p.ix||[]).filter(r=>r.c||r.src==='man').map(r=>[r.name,r.date?r.date.split('-').reverse().join('/'):'',r.c])}]}}
+function ixEdit(id,rowId){const p=S.pts[id];if(!p||!canMed())return;const r=(p.ix||[]).find(x=>x.id===rowId)||{};
+  sheet(rowId?'Edit investigation':'Add investigation',`<div class="sec"><label for="ix-n">Investigation</label><input id="ix-n" dir="auto" value="${esc(r.name||'')}" placeholder="e.g. CT chest, abdomen & pelvis"></div>
+  <div class="sec"><label for="ix-d">Date</label><input id="ix-d" type="date" value="${esc(r.date||'')}"></div>
+  <div class="sec"><label for="ix-c">Conclusion (as written in the report)</label><textarea id="ix-c" dir="auto" rows="6">${esc(r.c||'')}</textarea></div>
+  <button class="ok" data-ixs="${esc(id)}|${esc(rowId||'')}">Save</button>${rowId?`<button class="opt" data-ixd="${esc(id)}|${esc(rowId)}" style="color:var(--red)">Delete</button>`:''}`)}
+function vIx(id){const p=S.pts[id];if(!p){vHome();return}const pend=ixPend(p),busy=S.ixBusy?.[id];
+  if(pend.length&&!busy&&S.sample&&canMed()&&!(Date.now()-(S.ixFail?.[id]||0)<60000))setTimeout(()=>ixFill(id),50);
+  const rows=ixSort((p.ix||[]).filter(r=>r.c||r.src==='man'));
+  app.innerHTML=`<div class="wa-top"><a href="#j-${esc(id)}" aria-label="Back">←</a><div style="flex:1;min-width:0"><div class="wa-ttl">Investigations</div><div class="wa-sub">${esc([p.name,p.mrn].filter(Boolean).join(' · '))}</div></div>${canMed()?`<button data-ixadd="${esc(id)}" aria-label="Add investigation" style="font-size:24px">＋</button>`:''}</div>
+  <div class="jbody">${busy?`<div class="card empty">✦ Reading ${busy} report${busy>1?'s':''}…</div>`:pend.length&&S.sample&&canMed()?`<button class="ok" data-ixgo="${esc(id)}" style="margin-bottom:10px">✦ Read ${pend.length} new report${pend.length>1?'s':''}</button>`:''}
+  ${rows.length?rows.map(r=>`<button class="card ixr" data-ixe="${esc(id)}|${esc(r.id)}" style="display:block;width:100%;text-align:left"><div class="hrow"><b dir="auto">${esc(r.name||'Investigation')}</b><span class="note">${r.date?esc(r.date.split('-').reverse().join('/')):'no date'}</span></div><div dir="auto" style="white-space:pre-wrap;margin-top:6px;font-size:15px;line-height:1.45">${esc(r.c||'—')}</div>${r.src==='man'?'<div class="note" style="margin-top:4px">Added by hand</div>':''}</button>`).join('')
+   :busy||pend.length?'':`<div class="card empty">No investigation reports yet.${canMed()?' Add one with ＋, or add report photos to Pre-op – they appear here automatically.':''}</div>`}
+  ${rows.length?`<p class="note">Tap an investigation to correct or delete it. Conclusions are copied from the reports – check them against the original.</p>`:''}
+  ${S.dl&&rows.length?`<button data-exp="ix" data-k="${esc(id)}" style="width:100%;margin-top:8px">Export – Excel · Word · PDF</button>`:''}
+  ${(p.inv||[]).length?`<a class="btn" href="#l-${esc(id)}" style="width:100%;margin-top:8px;justify-content:center">Requested tests (plan)</a>`:''}</div>`}
 function preSig(p){return JSON.stringify([p.dx,p.h,(p.inv||[]).map(i=>[i.type,i.det,i.done,i.appt,i.report?.summary]),(p.docs||[]).map(d=>d.summary),p.plan,p.mdt]).length+'|'+(p.dx||'').length}
 async function preAI(id){
   const p=S.pts[id];if(!S.sample||!p||!canMed())return;const sig=preSig(p);if(p.preSum?.sig===sig||S.preBusy?.[id])return;
@@ -1799,8 +1905,8 @@ function preHtml(p){
   const R=(n,v,href)=>v?`<div class="dsec"><span>${href?`<a href="${href}" style="color:inherit">${n}</a>`:n}</span><div>${esc(v)}</div></div>`:'';
   const dec=p.mdt?.dec==='Other'?p.mdt.other:p.mdt?.dec,want=S.preShow?.[p.id],ps=want?p.preSum:null,fresh=ps&&ps.sig===preSig(p);if(want&&!fresh)setTimeout(()=>preAI(p.id),50);
   const h=p.h||{},hist=ps?.history||[h.complaint,h.present,h.past,h.personal,h.family].filter(Boolean).join(' '),exam=ps?ps.exam:h.exam;
-  const inv=ps?.inv?.length?ps.inv.map(x=>'• '+x.name+(x.c?' – '+x.c:'')).join('\n'):[...(p.inv||[]).map(i=>'• '+invName(i)+(i.report?.summary?' – '+i.report.summary.split('\n')[0]:i.done==='yes'?' – done':i.appt?' – appointment '+fmt(i.appt):' – pending')),...(p.docs||[]).filter(d=>!d.phase||d.phase==='pre').slice(0,8).map(d=>'• '+(d.title||d.type)+(d.summary?' – '+d.summary.split('\n')[0]:''))].join('\n');
-  return R('Diagnosis',p.dx,'#h-'+p.id)+R('History',hist,'#h-'+p.id)+R('Examination',exam,'#h-'+p.id)+R('Investigations',inv,'#l-'+p.id)+R('Plan',[dec,p.plan].filter(Boolean).join(' · '),'#l-'+p.id)
+  const ixr=ixSort((p.ix||[]).filter(r=>r.c||r.src==='man')),inv=ixr.length?ixr.map(r=>'• '+r.name+(r.date?' ('+fmt(r.date)+')':'')+(r.c?' – '+r.c.split('\n')[0]:'')).join('\n'):ps?.inv?.length?ps.inv.map(x=>'• '+x.name+(x.c?' – '+x.c:'')).join('\n'):[...(p.inv||[]).map(i=>'• '+invName(i)+(i.report?.summary?' – '+i.report.summary.split('\n')[0]:i.done==='yes'?' – done':i.appt?' – appointment '+fmt(i.appt):' – pending')),...(p.docs||[]).filter(d=>!d.phase||d.phase==='pre').slice(0,8).map(d=>'• '+(d.title||d.type)+(d.summary?' – '+d.summary.split('\n')[0]:''))].join('\n');
+  return R('Diagnosis',p.dx,'#h-'+p.id)+R('History',hist,'#h-'+p.id)+R('Examination',exam,'#h-'+p.id)+(inv?R('Investigations',inv,'#ix-'+p.id):`<div class="dsec"><span><a href="#ix-${esc(p.id)}" style="color:inherit">Investigations</a></span><div class="note">Tap to list them</div></div>`)+R('Plan',[dec,p.plan].filter(Boolean).join(' · '),'#l-'+p.id)
    +(S.preBusy?.[p.id]&&!fresh?'<p class="note">Summarising…</p>':'')+(S.sample&&canMed()?`<button data-presum="${esc(p.id)}" style="margin-top:12px">${want?'Show original text':'✦ Summarize'}</button>`:'')+(!p.dx&&!hist&&!inv?'<p class="note">No pre-op data yet.</p>':'');
 }
 
@@ -1836,9 +1942,216 @@ function vLog(u){u=u||S.uid;if(u!==S.uid&&!isHead()){vHome();return}const L=logR
   :'<div class="list"><div class="empty">No operations yet. Add the team in a patient’s Operative tab.</div></div>'}${S.dl&&L.length?`<button data-exp="logbook" data-lu="${esc(u)}" style="width:100%;margin-top:14px">Export logbook – Excel · Word · PDF</button>`:''}`}
 function logDoc(u){const L=logRows(u);return{title:'Operative logbook – '+(staffOf(u)?.name||nameOf(u)),sections:[{h:'Operations',head:['Date','Operation','Patient','MRN','Role','Part'],rows:L.map(({p,t,m})=>[t.date||'',t.op||'',p.name||'',p.mrn||'',m.role,m.part||''])}]}}
 function opLogAll(){const o=[];for(const p of all())for(const t of p.opTeams||[])o.push({date:t.date,op:t.op,mrn:p.mrn,patient:p.name,team:(t.members||[]).map(m=>({name:m.u?nameOf(m.u):m.name,role:m.role,part:m.part||''}))});return o.slice(0,400)}
+// ===== Structured cancer operative notes (research-grade dataset) =====
+// field: [key, label, type, options-or-unit, flags]   type: s=single choice, m=multiple, n=number, t=short text, d=date, tm=time
+// flags: r=core (needed for papers), if=[key,value] shown only when that answer is chosen
+const YN=['Yes','No'];
+const ONC_PRE=[
+  ['Patient',[
+    ['age','Age','n','years',{r:1}],['sex','Sex','s',['Male','Female'],{r:1}],['wt','Weight','n','kg',{r:1}],['ht','Height','n','cm',{r:1}],
+    ['wloss','Weight loss in last 6 months','n','%'],['asa','ASA grade','s',['I','II','III','IV','V'],{r:1}],['ecog','ECOG performance status','s',['0','1','2','3','4'],{r:1}],
+    ['comorb','Comorbidities','m',['None','Diabetes','Hypertension','Ischaemic heart disease','Heart failure','Atrial fibrillation','COPD / asthma','Chronic kidney disease','Liver cirrhosis','Previous stroke','Current smoker','Anticoagulant / antiplatelet','Previous abdominal surgery','Other'],{r:1}],
+    ['hb','Pre-op haemoglobin','n','g/dL',{r:1}],['alb','Pre-op albumin','n','g/dL',{r:1}],['cea','CEA','n','ng/mL'],['ca199','CA 19-9','n','U/mL'],
+    ['nutr','Pre-op nutrition support','s',['None','Oral supplements','Enteral (tube) feeding','Parenteral nutrition']],['prehab','Prehabilitation programme','s',YN]]],
+  ['Diagnosis & staging',[
+    ['bxhist','Biopsy histology','s',['Adenocarcinoma','Squamous cell carcinoma','Signet-ring / poorly cohesive','Mucinous adenocarcinoma','Neuroendocrine tumour / carcinoma','GIST','Adenosquamous','Other'],{r:1}],
+    ['bxgrade','Biopsy grade','s',['Well differentiated','Moderately differentiated','Poorly differentiated','Undifferentiated','Not stated']],
+    ['stg','Staging investigations done','m',['CT chest / abdomen / pelvis','PET-CT','MRI','EUS','Staging laparoscopy','Endoscopy + biopsy','Bone scan'],{r:1}],
+    ['ct','Clinical T (cT)','s',['cTx','cTis','cT1','cT2','cT3','cT4a','cT4b'],{r:1}],['cn','Clinical N (cN)','s',['cN0','cN1','cN2','cN3'],{r:1}],['cm','Clinical M (cM)','s',['cM0','cM1'],{r:1}],
+    ['mdt','MDT discussion date','d','',{r:1}],['mdtdec','MDT decision','s',['Upfront surgery','Neoadjuvant therapy then surgery','Surgery after restaging','Palliative surgery','Other']]]],
+  ['Neoadjuvant therapy',[
+    ['neo','Neoadjuvant treatment','s',['None','Chemotherapy','Chemoradiotherapy','Short-course radiotherapy','Total neoadjuvant therapy (TNT)','Immunotherapy','Other'],{r:1}],
+    ['neoreg','Regimen','t','e.g. FLOT, FOLFOX, CROSS, CAPOX',{if:['neo','!None']}],['neocyc','Number of cycles','n','cycles',{if:['neo','!None']}],
+    ['neocomp','Completion','s',['Completed as planned','Dose reduced','Stopped early – toxicity','Stopped early – progression'],{if:['neo','!None']}],
+    ['neoend','Last neoadjuvant treatment date','d','',{if:['neo','!None'],r:1}],
+    ['neoresp','Clinical response on restaging','s',['Complete clinical response','Partial response','Stable disease','Progression','Not restaged'],{if:['neo','!None'],r:1}]]]];
+const ONC_OP=[['Operation',[
+    ['opdate','Date of operation','d','',{r:1}],['tstart','Skin incision time','tm',''],['tend','Skin closure time','tm',''],
+    ['urg','Urgency','s',['Elective','Urgent','Emergency'],{r:1}],['intent','Intent','s',['Curative','Palliative'],{r:1}],
+    ['appr','Approach','s',['Open','Laparoscopic','Robotic','Hybrid (laparoscopic + open)','Converted to open'],{r:1}],
+    ['conv','Reason for conversion','s',['Bleeding','Adhesions','Tumour fixity / T4','Obesity','Unclear anatomy','Equipment failure','Other'],{if:['appr','Converted to open'],r:1}],
+    ['surg','Operating surgeon','t','',{r:1}],['assist','Assistants','t',''],['cons','Consultant present','s',['Scrubbed','In theatre','Not present']],
+    ['anal','Analgesia','s',['Epidural','Spinal / intrathecal morphine','TAP / rectus sheath blocks','Wound catheter','Systemic only']],
+    ['abx','Antibiotic prophylaxis within 60 min of incision','s',YN],['vte','VTE prophylaxis (stockings / pneumatic)','s',YN]]]];
+const ONC_FIND=['Findings',[
+    ['ascites','Ascites','s',['None','Minimal','Moderate','Gross'],{r:1}],['pm','Peritoneal metastases','s',['None','Present – biopsied','Present – resected','Suspicious – biopsied'],{r:1}],
+    ['pci','Peritoneal cancer index (PCI)','n','0–39',{if:['pm','!None']}],['cyto','Peritoneal washings','s',['Not done','Sent','Negative','Positive']],
+    ['livmet','Liver metastases','s',['None','Present – resected','Present – not resected','Suspicious – biopsied'],{r:1}],
+    ['tsize','Tumour size (largest)','n','cm',{r:1}],['tinv','Tumour depth (surgeon’s impression)','s',['Not reaching serosa','Serosal involvement (T4a)','Invading adjacent organ (T4b)'],{r:1}],
+    ['tadj','Organ invaded','t','',{if:['tinv','Invading adjacent organ (T4b)']}],
+    ['nodes','Lymph nodes','s',['Not enlarged','Enlarged regional nodes','Enlarged non-regional nodes'],{r:1}]]];
+const ONC_END=['Closure, specimen & safety',[
+    ['ebl','Estimated blood loss','n','mL',{r:1}],['transf','Intra-op transfusion','n','units RBC',{r:1}],
+    ['icomp','Intra-op complications','m',['None','Bleeding > 500 mL','Splenic injury','Bowel injury','Ureteric injury','Bladder injury','Major vascular injury','Tumour perforation / spillage','Airway / tracheal injury','Cardiac arrhythmia','Other'],{r:1}],
+    ['spec','Specimen handling','m',['Oriented with sutures','Margins inked','Frozen section sent','Sent fresh','Photographed','Nodes separated by station'],{r:1}],
+    ['fs','Frozen section result','t','',{if:['spec','Frozen section sent']}],
+    ['resid','Residual tumour (surgeon’s assessment)','s',['R0 – no residual tumour','R1 suspected (close margin)','R2 – macroscopic residual'],{r:1}],
+    ['drains','Number of drains','n','',{r:1}],['drainloc','Drain position','t',''],
+    ['wound','Wound closure','s',['Mass closure (small bites)','Mass closure (large bites)','Mesh – prophylactic','Skin staples','Subcuticular','Delayed primary / left open']],
+    ['dest','Post-op destination','s',['Ward','HDU','ICU'],{r:1}],['eras','ERAS pathway','s',YN],['ngt','Nasogastric tube','s',YN],['poplan','Post-op instructions','t','']]];
+const ONC={
+ eso:{n:'Oesophageal cancer',kw:/oesoph|esoph|gej|gastro.?oesoph|gastro.?esoph|cardia.*siewert|siewert/i,
+  pre:[['Tumour',[['loc','Tumour location','s',['Upper third','Middle third','Lower third','GEJ – Siewert I','GEJ – Siewert II','GEJ – Siewert III'],{r:1}],['dinc','Upper border from incisors','n','cm',{r:1}],['tlen','Tumour length','n','cm'],
+   ['dysph','Dysphagia score','s',['0 – none','1 – solids','2 – semi-solids','3 – liquids','4 – complete'],{r:1}],['feed','Pre-op feeding route','s',['Oral','Oesophageal stent','Feeding jejunostomy','PEG','Nasogastric tube']]]]],
+  sec:[['Resection',[['proc','Procedure','s',['Ivor Lewis (2-stage)','McKeown (3-stage)','Transhiatal','Left thoracoabdominal','Extended total gastrectomy (transhiatal)','Other'],{r:1}],
+   ['abdapp','Abdominal phase','s',['Open','Laparoscopic','Robotic'],{r:1}],['thapp','Thoracic phase','s',['Thoracotomy','Thoracoscopic (VATS)','Robotic','None (transhiatal)'],{r:1}],
+   ['pos','Thoracic position','s',['Left lateral decubitus','Prone','Semi-prone'],{if:['thapp','!None (transhiatal)']}],['azyg','Azygos vein','s',['Divided','Preserved']],
+   ['tduct','Thoracic duct','s',['Preserved','Ligated','Resected en bloc'],{r:1}],['pleura','Contralateral pleura','s',['Intact','Opened']],
+   ['pmarg','Proximal margin (gross)','n','cm',{r:1}],['dmarg','Distal margin (gross)','n','cm',{r:1}]]],
+   ['Lymphadenectomy',[['field','Extent','s',['Abdominal only','Standard 2-field','Extended 2-field','3-field'],{r:1}],
+   ['stn','Stations dissected','m',['Right recurrent laryngeal nerve','Left recurrent laryngeal nerve','Upper paraoesophageal','Subcarinal','Middle paraoesophageal','Lower paraoesophageal','Thoracic para-aortic','Pulmonary ligament','Diaphragmatic','Right paracardial','Left paracardial','Lesser curvature','Left gastric','Common hepatic','Coeliac','Splenic artery','Cervical (bilateral)'],{r:1}],
+   ['lga','Left gastric artery','s',['Divided at origin','Divided distally']],['rln','Recurrent laryngeal nerves','s',['Both identified and preserved','Unilateral injury suspected','Bilateral injury suspected','Not dissected'],{r:1}]]],
+   ['Reconstruction',[['conduit','Conduit','s',['Gastric tube','Whole stomach','Colon interposition','Jejunum (supercharged)'],{r:1}],['cwid','Gastric tube width','n','cm',{if:['conduit','Gastric tube']}],
+   ['route','Conduit route','s',['Posterior mediastinal','Retrosternal','Subcutaneous'],{r:1}],['asite','Anastomosis site','s',['Intrathoracic','Cervical'],{r:1}],
+   ['atech','Anastomosis technique','s',['Circular stapled','Linear side-to-side (semi-mechanical / Orringer)','Triangulating stapled','Hand-sewn'],{r:1}],['csize','Circular stapler size','n','mm',{if:['atech','Circular stapled']}],
+   ['perf','Conduit perfusion check','s',['ICG – good','ICG – poor, anastomosis re-sited','Clinical assessment only'],{r:1}],['pyl','Pyloric drainage','s',['None','Pyloromyotomy','Pyloroplasty','Botulinum toxin','Balloon dilatation'],{r:1}],
+   ['omwrap','Omental wrap / flap','s',YN],['hiat','Hiatus narrowed','s',YN],['jej','Feeding jejunostomy','s',YN,{r:1}],['chdr','Chest drains','n','']]]]},
+ gas:{n:'Gastric cancer',kw:/gastr|stomach|antr|pylor|cardia|fundus|linitis/i,
+  pre:[['Tumour',[['loc','Tumour location','s',['Cardia','Fundus','Body','Antrum','Pylorus','Whole stomach (linitis)','Remnant stomach'],{r:1}],['curv','Position','s',['Lesser curvature','Greater curvature','Anterior wall','Posterior wall','Circumferential']],
+   ['laur','Lauren type','s',['Intestinal','Diffuse','Mixed','Indeterminate']],['borr','Borrmann type','s',['I – polypoid','II – ulcerated, circumscribed','III – ulcerated, infiltrating','IV – diffuse (linitis)']],
+   ['pres','Presentation','s',['Elective','Gastric outlet obstruction','Bleeding','Perforation'],{r:1}],['her2','HER2','s',['Positive','Negative','Not done']],['mmr','MMR / MSI','s',['dMMR / MSI-H','pMMR / MSS','Not done']],['pdl1','PD-L1 CPS','t','']]]],
+  sec:[['Resection',[['proc','Procedure','s',['Total gastrectomy','Subtotal (distal) gastrectomy','Proximal gastrectomy','Completion gastrectomy','Extended total gastrectomy (with distal oesophagus)','Pylorus-preserving gastrectomy','Wedge / local excision','Palliative gastrojejunostomy'],{r:1}],
+   ['slap','Staging laparoscopy at start','s',['Done – no peritoneal disease','Done – peritoneal disease','Not done']],['oment','Omentectomy','s',['Complete','Partial (> 3 cm from gastroepiploic arcade)','Not done'],{r:1}],['burs','Bursectomy','s',YN],
+   ['extra','Additional organs resected','m',['None','Splenectomy','Distal pancreatectomy','Transverse colon / mesocolon','Liver wedge','Cholecystectomy','Left adrenal','Other'],{r:1}],
+   ['pmarg','Proximal margin (gross)','n','cm',{r:1}],['dmarg','Distal margin (gross)','n','cm',{r:1}],['mfs','Margin frozen section','s',['Not done','Negative','Positive – resection extended']]]],
+   ['Lymphadenectomy',[['dlev','Extent (JGCA)','s',['D1','D1+','D2','D2+ (with 16a2 / 16b1)'],{r:1}],
+   ['stn','Stations dissected','m',['1','2','3','4sa','4sb','4d','5','6','7','8a','9','10','11p','11d','12a','14v','16a2','16b1'],{r:1}],['lga','Left gastric artery','s',['Divided at origin','Divided distally']]]],
+   ['Reconstruction',[['rec','Reconstruction','s',['Roux-en-Y','Billroth I','Billroth II','Billroth II + Braun','Uncut Roux-en-Y','Double tract','Oesophagogastrostomy','Jejunal interposition','None'],{r:1}],
+   ['roux','Roux limb length','n','cm',{if:['rec','Roux-en-Y']}],['col','Route','s',['Antecolic','Retrocolic']],
+   ['atech','Main anastomosis technique','s',['Circular stapled','Linear stapled (overlap)','Linear stapled (functional end-to-end)','Hand-sewn'],{r:1}],['csize','Circular stapler size','n','mm',{if:['atech','Circular stapled']}],
+   ['corp','Anastomosis','s',['Intracorporeal','Extracorporeal'],{r:1}],['stump','Duodenal stump','s',['Stapled','Stapled + oversewn','Hand-sewn','Not applicable'],{r:1}],
+   ['leak','Leak test','s',['Negative (air / methylene blue)','Positive – repaired','Not done'],{r:1}],['jej','Feeding jejunostomy','s',YN,{r:1}],['hipec','Intraperitoneal chemotherapy','s',['None','HIPEC','PIPAC']]]]]},
+ col:{n:'Colon cancer',kw:/colon|colonic|caec|cecum|cecal|hepatic flexure|splenic flexure|sigmoid|transverse|ascending|descending/i,
+  pre:[['Tumour',[['site','Tumour site','s',['Caecum','Ascending colon','Hepatic flexure','Transverse colon','Splenic flexure','Descending colon','Sigmoid colon','Rectosigmoid junction','Synchronous (more than one)'],{r:1}],
+   ['pres','Presentation','s',['Elective','Obstruction','Perforation','Bleeding'],{r:1}],['bridge','Bridging procedure','s',['None','Colonic stent','Diverting stoma'],{if:['pres','Obstruction']}],
+   ['colo','Pre-op colonoscopy','s',['Complete to caecum','Incomplete – CT colonography','Incomplete – none'],{r:1}],['sync','Synchronous lesions','s',['None','Polyps','Second cancer']],
+   ['mmr','MMR / MSI','s',['dMMR / MSI-H','pMMR / MSS','Not done']],['ras','RAS','s',['Mutant','Wild type','Not done']],['braf','BRAF V600E','s',['Mutant','Wild type','Not done']]]]],
+  sec:[['Resection',[['proc','Procedure','s',['Right hemicolectomy','Extended right hemicolectomy','Transverse colectomy','Left hemicolectomy','Sigmoid colectomy','High anterior resection','Subtotal colectomy','Total colectomy','Hartmann’s procedure','Other'],{r:1}],
+   ['cme','Mesocolic excision','s',['CME with central vascular ligation','Standard (non-CME)'],{r:1}],
+   ['ves','Vessels divided','m',['Ileocolic at origin','Right colic','Middle colic – right branch','Middle colic – trunk','Middle colic – left branch','Left colic','IMA – high tie','IMA – low tie (left colic preserved)','IMV at pancreas border','Sigmoid branches'],{r:1}],
+   ['sfm','Splenic flexure mobilisation','s',['Full','Partial','Not done']],['enbloc','En-bloc organ resection','m',['None','Small bowel','Bladder','Ovary / uterus','Abdominal wall','Duodenum','Other'],{r:1}],
+   ['slen','Specimen length','n','cm'],['extr','Extraction site','s',['Pfannenstiel','Midline','Transverse','Previous scar','Natural orifice'],{if:['appr','!Open']}],['ilen','Extraction incision length','n','cm',{if:['appr','!Open']}]]],
+   ['Reconstruction',[['anas','Anastomosis','s',['Ileocolic','Colo-colic','Colorectal','None – end stoma'],{r:1}],
+   ['cfg','Configuration','s',['Side-to-side isoperistaltic','Side-to-side antiperistaltic','End-to-side','Side-to-end','End-to-end'],{if:['anas','!None – end stoma'],r:1}],
+   ['atech','Technique','s',['Linear stapled','Circular stapled','Hand-sewn','Linear stapled + hand-sewn closure'],{if:['anas','!None – end stoma'],r:1}],['csize','Circular stapler size','n','mm',{if:['atech','Circular stapled']}],
+   ['corp','Anastomosis','s',['Intracorporeal','Extracorporeal'],{if:['anas','!None – end stoma'],r:1}],['perf','Perfusion check','s',['ICG – good','ICG – poor, re-sited','Clinical only'],{if:['anas','!None – end stoma']}],
+   ['leak','Leak test','s',['Air leak negative','Positive – repaired','Not done'],{if:['anas','Colorectal']}],
+   ['stoma','Stoma','s',['None','Defunctioning loop ileostomy','End colostomy','End ileostomy','Loop colostomy'],{r:1}],['mesdef','Mesenteric defect closed','s',YN]]]]},
+ rec:{n:'Rectal cancer',kw:/rect(al|um)|anorect|low rectal/i,
+  pre:[['Tumour & MRI',[['dav','Lower edge from anal verge','n','cm',{r:1}],['davm','Measured by','s',['Rigid sigmoidoscopy','MRI','Colonoscopy','Digital examination'],{r:1}],
+   ['refl','Relation to anterior peritoneal reflection','s',['Above','At','Below'],{r:1}],['mrt','MRI T','s',['mrT1','mrT2','mrT3a','mrT3b','mrT3c','mrT3d','mrT4a','mrT4b'],{r:1}],['mrn','MRI N','s',['mrN0','mrN1','mrN2'],{r:1}],
+   ['crm','MRI circumferential margin','s',['Clear (> 1 mm)','Threatened (≤ 1 mm)','Involved'],{r:1}],['emvi','MRI EMVI','s',['Positive','Negative'],{r:1}],
+   ['lln','Lateral lymph nodes (≥ 7 mm)','s',['None','Left','Right','Both'],{r:1}],['sph','Sphincter / levator involvement','s',['No','Internal sphincter','External sphincter / levator']],
+   ['cont','Pre-op continence','s',['Normal','Minor incontinence','Major incontinence']],
+   ['trg','MRI tumour regression grade (after neoadjuvant)','s',['mrTRG 1','mrTRG 2','mrTRG 3','mrTRG 4','mrTRG 5'],{if:['neo','!None']}],['ww','Watch & wait','s',['Not applicable','Offered – declined','Regrowth after watch & wait'],{if:['neo','!None']}]]]],
+  sec:[['Resection',[['proc','Procedure','s',['High anterior resection','Low anterior resection','Ultra-low anterior resection','Intersphincteric resection – partial','Intersphincteric resection – subtotal','Intersphincteric resection – total','APR – standard','APR – extralevator (ELAPE)','APR – ischioanal','Hartmann’s procedure','Transanal TME (TaTME)','Local excision (TAMIS / TEM)','Pelvic exenteration'],{r:1}],
+   ['tme','Mesorectal excision','s',['Total (TME)','Partial – tumour-specific (PME)','Not applicable'],{r:1}],['tie','IMA ligation','s',['High tie','Low tie (left colic preserved)'],{r:1}],['sfm','Splenic flexure mobilisation','s',['Full','Partial','Not done'],{r:1}],
+   ['nerv','Autonomic nerves','m',['Hypogastric nerves preserved – left','Hypogastric nerves preserved – right','Pelvic splanchnic nerves preserved – left','Pelvic splanchnic nerves preserved – right','Not clearly identified','Deliberately resected'],{r:1}],
+   ['lld','Lateral lymph node dissection','s',['Not done','Left','Right','Bilateral'],{r:1}],['tperf','Perforation','s',['None','Tumour perforation','Rectal perforation away from tumour'],{r:1}],
+   ['mesq','Mesorectum quality (surgeon’s impression)','s',['Complete – mesorectal plane','Nearly complete – intramesorectal','Incomplete – muscularis propria plane'],{if:['tme','!Not applicable'],r:1}],
+   ['dm','Distal margin (gross)','n','cm',{r:1}],['enbloc','En-bloc organs','m',['None','Posterior vaginal wall','Uterus / adnexa','Seminal vesicles','Prostate','Bladder','Sacrum / coccyx','Other'],{r:1}]]],
+   ['Reconstruction & perineum',[['anas','Anastomosis','s',['Stapled colorectal','Stapled coloanal','Hand-sewn coloanal','None'],{r:1}],
+   ['atech','Stapling','s',['Double-stapled','Single-stapled (purse-string)'],{if:['anas','!None'],r:1}],['csize','Circular stapler size','n','mm',{if:['anas','!None']}],
+   ['cfg','Configuration','s',['End-to-end','Side-to-end','Colonic J-pouch','Transverse coloplasty'],{if:['anas','!None'],r:1}],['aht','Anastomosis height from anal verge','n','cm',{if:['anas','!None'],r:1}],
+   ['donut','Doughnuts','s',['Both complete','Incomplete – repaired'],{if:['anas','!None']}],['leak','Air leak test','s',['Negative','Positive – repaired','Not done'],{if:['anas','!None'],r:1}],
+   ['perf','Perfusion check','s',['ICG – good','ICG – poor, re-sited','Clinical only'],{if:['anas','!None']}],['stoma','Stoma','s',['None','Diverting loop ileostomy','Diverting loop colostomy','End colostomy'],{r:1}],
+   ['perin','Perineal closure','s',['Primary closure','Biological mesh','Myocutaneous flap (VRAM / gluteal)'],{if:['proc','APR']}],['pdr','Pelvic drain','s',YN]]]]},
+ pan:{n:'Pancreatic / periampullary cancer',kw:/pancrea|ampull|whipple|periampull|cholangio.*distal|distal bile duct|duoden/i,
+  pre:[['Tumour',[['loc','Tumour location','s',['Head','Uncinate process','Neck','Body','Tail','Ampulla','Distal bile duct','Duodenum'],{r:1}],
+   ['nccn','Resectability (NCCN)','s',['Resectable','Borderline resectable','Locally advanced'],{r:1}],['vcont','Vascular contact on CT','m',['None','SMV / PV ≤ 180°','SMV / PV > 180°','SMA','Coeliac axis','Common hepatic artery']],
+   ['bili','Maximum bilirubin','n','µmol/L'],['bdrain','Pre-op biliary drainage','s',['None','ERCP – plastic stent','ERCP – metal stent','PTBD'],{r:1}]]]],
+  sec:[['Resection',[['proc','Procedure','s',['Classic Whipple','Pylorus-preserving pancreatoduodenectomy','Distal pancreatectomy + splenectomy','Spleen-preserving distal pancreatectomy','RAMPS','Total pancreatectomy','Central pancreatectomy','Enucleation','Bypass only (unresectable)'],{r:1}],
+   ['smaf','SMA-first approach','s',YN],['vres','Venous resection','s',['None','PV / SMV tangential','PV / SMV segmental – primary anastomosis','PV / SMV segmental – graft'],{r:1}],['ares','Arterial resection','s',['None','Hepatic artery','Coeliac axis','SMA']],
+   ['clamp','Venous clamp time','n','min',{if:['vres','!None']}],['tex','Pancreas texture','s',['Soft','Firm','Hard'],{r:1}],['pd','Pancreatic duct diameter','n','mm',{r:1}],
+   ['nfs','Neck margin frozen section','s',['Not done','Negative','Positive – extended'],{r:1}],['bfs','Bile duct margin frozen section','s',['Not done','Negative','Positive – extended']],['lnd','Lymphadenectomy','s',['Standard','Extended']]]],
+   ['Reconstruction',[['pj','Pancreatic anastomosis / stump','s',['Pancreaticojejunostomy – duct-to-mucosa','Pancreaticojejunostomy – Blumgart','Pancreaticojejunostomy – invagination','Pancreaticogastrostomy','Stump stapled','Stump stapled + reinforced','Stump hand-sewn'],{r:1}],
+   ['pst','Pancreatic duct stent','s',['None','Internal','External']],['hj','Hepaticojejunostomy','s',['Single layer interrupted','Single layer continuous','Not applicable']],['gj','Gastro / duodeno-jejunostomy route','s',['Antecolic','Retrocolic','Not applicable']],
+   ['som','Somatostatin analogue','s',YN],['feedj','Feeding jejunostomy / NJ tube','s',YN]]]]},
+ liv:{n:'Liver tumour (CRLM / HCC / cholangiocarcinoma)',kw:/liver|hepat|hcc|crlm|metastas.*liver|cholangiocarc|klatskin|gallbladder/i,
+  pre:[['Liver disease',[['ind','Indication','s',['Colorectal liver metastases','HCC','Intrahepatic cholangiocarcinoma','Perihilar cholangiocarcinoma','Gallbladder cancer','Neuroendocrine metastases','Other metastases'],{r:1}],
+   ['nles','Number of lesions','n','',{r:1}],['msz','Largest lesion','n','cm',{r:1}],['segs','Segments involved','m',['I','II','III','IVa','IVb','V','VI','VII','VIII'],{r:1}],
+   ['liver','Background liver','s',['Normal','Steatosis','Chemotherapy injury','Cirrhosis – Child A','Cirrhosis – Child B'],{r:1}],['meld','MELD','n',''],['flr','Future liver remnant','n','%',{r:1}],
+   ['pve','Liver hypertrophy procedure','s',['None','Portal vein embolisation','Liver venous deprivation','ALPPS stage 1']],['prim','Colorectal primary','s',['Already resected','Synchronous – resected same operation','In situ – liver first','Not applicable']]]]],
+  sec:[['Resection',[['proc','Procedure','s',['Right hepatectomy','Extended right hepatectomy','Left hepatectomy','Extended left hepatectomy','Left lateral sectionectomy','Central hepatectomy','Segmentectomy','Wedge (non-anatomical)','Two-stage hepatectomy – stage 2','ALPPS stage 2','Ablation only'],{r:1}],
+   ['anat','Resection type','s',['Anatomical','Non-anatomical','Both'],{r:1}],['ious','Intra-op ultrasound','s',['Done – no new lesions','Done – new lesions found','Not done'],{r:1}],
+   ['abl','Lesions ablated','n',''],['prg','Pringle manoeuvre','s',['None','Intermittent','Continuous'],{r:1}],['prgm','Total Pringle time','n','min',{if:['prg','!None']}],
+   ['trans','Parenchymal transection','s',['CUSA','Clamp-crush','Energy device','Stapler','Combined'],{r:1}],['lcvp','Low CVP technique','s',YN],
+   ['marg','Closest margin (gross)','n','mm',{r:1}],['bile','Bile leak test','s',['White / air test negative','Leak repaired','Not done']],['hlnd','Hepatoduodenal lymphadenectomy','s',YN],['brec','Biliary reconstruction','s',['None','Hepaticojejunostomy']]]]]},
+ oth:{n:'Other GI cancer',kw:/./,pre:[],sec:[['Operation details',[['proc','Procedure','t','',{r:1}],['res','Resection details','t',''],['rec','Reconstruction / anastomosis','t',''],['lnd','Lymphadenectomy','t','']]]]}
+};
+const ONCK=['eso','gas','col','rec','pan','liv','oth'];
+function oncGuess(p){const t=[p.dx,p.orOp,p.surg?.op,p.inpt?.op].filter(Boolean).join(' ');if(/rect(al|um)|anorect/i.test(t))return 'rec';for(const k of ['eso','gas','pan','liv','col'])if(ONC[k].kw.test(t))return k;return ''}
+function oncSecs(k){const T=ONC[k];return[...ONC_PRE.slice(0,2),...T.pre,ONC_PRE[2],...ONC_OP,ONC_FIND,...T.sec,ONC_END]}
+const oncPreN=k=>2+ONC[k].pre.length+1;
+function oncShow(f,v){const c=f[4]?.if;if(!c)return true;const x=v[c[0]];const want=c[1];if(want[0]==='!'){const w=want.slice(1);return x!=null&&x!==''&&(Array.isArray(x)?!x.includes(w)&&x.length:!String(x).startsWith(w))}return Array.isArray(x)?x.includes(want):String(x||'').startsWith(want)}
+const oncHas=x=>Array.isArray(x)?x.length>0:x!=null&&String(x).trim()!=='';
+function oncMiss(k,v){const m=[];for(const [,fs] of oncSecs(k))for(const f of fs)if(f[4]?.r&&oncShow(f,v)&&!oncHas(v[f[0]]))m.push(f[1]);return m}
+function oncAuto(p){const v={},T=opTeams(p)[0],s=p.surg||{};
+  if(p.age)v.age=String(p.age).replace(/[^\d.]/g,'');if(/^m/i.test(p.sex||''))v.sex='Male';else if(/^f/i.test(p.sex||''))v.sex='Female';
+  const od=s.date||p.inpt?.opDate||T?.date;if(od)v.opdate=String(od).slice(0,10);if(p.mdt?.date)v.mdt=String(p.mdt.date).slice(0,10);
+  if(T?.members?.length){const pr=T.members.filter(m=>/^Primary|Performed/.test(m.role)).map(m=>nameOf(m.uid)||m.name).filter(Boolean),as=T.members.filter(m=>/assistant/.test(m.role)).map(m=>nameOf(m.uid)||m.name).filter(Boolean);if(pr.length)v.surg=pr.join(', ');if(as.length)v.assist=as.join(', ')}
+  if(/lap/i.test(s.appr||''))v.appr='Laparoscopic';else if(/robot/i.test(s.appr||''))v.appr='Robotic';else if(/open/i.test(s.appr||''))v.appr='Open';return v}
+function oncVal(f,x){if(!oncHas(x))return '';if(Array.isArray(x))return x.join(', ');if(f[2]==='n')return x+(f[3]&&!/–/.test(f[3])?' '+f[3]:'');if(f[2]==='d')return String(x).split('-').reverse().join('/');return String(x)}
+function oncText(p){const o=p.onc;if(!o?.tpl)return '';const v=o.v||{},L=[`STRUCTURED OPERATIVE NOTE – ${ONC[o.tpl].n.toUpperCase()}`,`${p.name||''}${p.mrn?' · MRN '+p.mrn:''}`];
+  for(const [h,fs] of oncSecs(o.tpl)){const rows=fs.filter(f=>oncShow(f,v)&&oncHas(v[f[0]])).map(f=>`• ${f[1]}: ${oncVal(f,v[f[0]])}${v[f[0]+'_o']?' – '+v[f[0]+'_o']:''}`);if(rows.length)L.push('',h.toUpperCase(),...rows)}
+  if(v.wt&&v.ht)L.splice(2,0,`BMI ${(v.wt/((v.ht/100)**2)).toFixed(1)} kg/m²`);if(v.tstart&&v.tend){const [a,b]=[v.tstart,v.tend].map(t=>t.split(':').map(Number)),d=(b[0]*60+b[1])-(a[0]*60+a[1]);if(d>0)L.splice(2,0,`Operative time ${d} min`)}
+  return L.join('\n')}
+function oncDoc(p){const o=p.onc,v=o.v||{};return{title:'Operative note – '+ONC[o.tpl].n+' – '+(p.name||'')+(p.mrn?' – MRN '+p.mrn:''),sections:oncSecs(o.tpl).map(([h,fs])=>({h,head:['Item','Value'],rows:fs.filter(f=>oncShow(f,v)&&oncHas(v[f[0]])).map(f=>[f[1],oncVal(f,v[f[0]])+(v[f[0]+'_o']?' – '+v[f[0]+'_o']:'')])})).filter(s=>s.rows.length)}}
+function oncDataset(k){const F=oncSecs(k).flatMap(([h,fs])=>fs),P=all().filter(p=>p.onc?.tpl===k);
+  return{title:'Research dataset – '+ONC[k].n+' ('+P.length+' patients)',sections:[{h:ONC[k].n,head:['MRN','Name','BMI','Operative time (min)','Fields missing',...F.map(f=>f[1]+(f[2]==='n'&&f[3]&&!/–/.test(f[3])?' ('+f[3]+')':''))],
+   rows:P.map(p=>{const v=p.onc.v||{},bmi=v.wt&&v.ht?(v.wt/((v.ht/100)**2)).toFixed(1):'';let ot='';if(v.tstart&&v.tend){const [a,b]=[v.tstart,v.tend].map(t=>t.split(':').map(Number)),d=(b[0]*60+b[1])-(a[0]*60+a[1]);if(d>0)ot=String(d)}
+    return[p.mrn||'',p.name||'',bmi,ot,String(oncMiss(k,v).length),...F.map(f=>oncShow(f,v)?(Array.isArray(v[f[0]])?v[f[0]].join('; '):String(v[f[0]]??''))+(v[f[0]+'_o']?' – '+v[f[0]+'_o']:''):'n/a')]})}]}}
+function oncSet(id,key,val,multi){const q=clone(S.pts[id]);q.onc=q.onc||{v:{}};const v=q.onc.v=q.onc.v||{};
+  if(multi){const a=Array.isArray(v[key])?v[key]:[];if(val==='None')v[key]=a.includes('None')?[]:['None'];else{const b=a.filter(x=>x!=='None');v[key]=b.includes(val)?b.filter(x=>x!==val):[...b,val]}}
+  else v[key]=v[key]===val?'':val;
+  if(q.onc.ai)delete q.onc.ai[key];q.onc.at=now();q.onc.by=S.uid||'';S.pts[id]=q;S.oncDirty=S.oncDirty||{};clearTimeout(S.oncDirty[id]);S.oncDirty[id]=setTimeout(()=>save(clone(S.pts[id])),700)}
+function oncField(id,f,v,ai){const [k,l,t,o,fl]=f,x=v[k],req=fl?.r&&!oncHas(x),star=ai?.[k]?'<span class="oai" title="Filled by AI – check">✦</span>':'';
+  const head=`<div class="olab${req?' oreq':''}">${esc(l)}${fl?.r?' <b>*</b>':''}${star}</div>`;
+  if(t==='s'||t==='m'){const sel=t==='m'?(Array.isArray(x)?x:[]):[x];
+    return `<div class="ofl" data-ofk="${k}">${head}<div class="ochips">${o.map(c=>`<button class="ochip${sel.includes(c)?' on':''}" data-onc="${esc(id)}|${k}|${t}" data-ov="${esc(c)}">${esc(c)}</button>`).join('')}</div>${sel.includes('Other')?`<input class="oin" data-oncf="${esc(id)}|${k}_o" dir="auto" placeholder="Specify" value="${esc(v[k+'_o']||'')}">`:''}</div>`}
+  const ty=t==='n'?'number" inputmode="decimal" step="any':t==='d'?'date':t==='tm'?'time':'text';
+  return `<div class="ofl" data-ofk="${k}">${head}<div class="orow"><input class="oin" type="${ty}" data-oncf="${esc(id)}|${k}" dir="auto" value="${esc(x??'')}"${t==='t'&&o?` placeholder="${esc(o)}"`:''}>${t==='n'&&o?`<span class="note">${esc(o)}</span>`:''}</div></div>`}
+async function oncAI(id,part){const p=S.pts[id];if(!p?.onc?.tpl||!S.sample||!canMed())return;const k=p.onc.tpl,secs=oncSecs(k),pn=oncPreN(k),use=part==='pre'?secs.slice(0,pn):secs.slice(pn);
+  const F=use.flatMap(([,fs])=>fs).map(f=>({key:f[0],label:f[1],type:{s:'one of options',m:'list of options',n:'number',t:'short text',d:'YYYY-MM-DD',tm:'HH:MM'}[f[2]],options:Array.isArray(f[3])?f[3]:undefined,unit:f[2]==='n'?f[3]:undefined}));
+  const src=part==='pre'?{dx:p.dx,age:p.age,sex:p.sex,history:p.h,plan:p.plan,mdt:p.mdt,investigations:(p.ix||[]).filter(r=>r.c).map(r=>({name:r.name,date:r.date,conclusion:r.c})),requested:(p.inv||[]).map(i=>({test:invName(i),result:i.report?.summary||''})),reports:(p.docs||[]).filter(d=>!d.phase||d.phase==='pre').map(d=>({type:d.type,date:d.date,title:d.title,text:String(d.english||d.summary||'').slice(0,2500)})),pathology:(p.path||[]).slice(0,3)}
+   :{operation:p.surg||{},op_notes:(p.opNotes||[]).filter(n=>!n.onc).map(n=>({date:n.date,text:n.text})),team:opTeams(p)};
+  S.oncBusy=part;render(1);
+  try{const r=await S.sample.json(`Fill a structured surgical research form from the patient file. Use ONLY facts clearly written in the file – never guess, never infer, never use typical values. If a field is not clearly documented, leave it out.
+For choice fields return the option text EXACTLY as given (for list fields an array of exact options). Numbers as plain numbers in the stated unit (convert units if needed: g/L ÷ 10 = g/dL).
+Return ONLY JSON {"values":{"key":value}}
+FIELDS: ${JSON.stringify(F)}
+FILE: ${JSON.stringify(src)}`,{modelTier:'default'});
+    const vals=r?.values||{},q=clone(S.pts[id]),v=q.onc.v=q.onc.v||{};q.onc.ai=q.onc.ai||{};let n=0;
+    for(const f of use.flatMap(([,fs])=>fs)){const x=vals[f[0]];if(x==null||x===''||oncHas(v[f[0]]))continue;let ok=x;
+      if(f[2]==='s'){ok=f[3].find(o=>o.toLowerCase()===String(x).toLowerCase());if(!ok)continue}
+      else if(f[2]==='m'){const a=(Array.isArray(x)?x:[x]).map(y=>f[3].find(o=>o.toLowerCase()===String(y).toLowerCase())).filter(Boolean);if(!a.length)continue;ok=a}
+      else if(f[2]==='n'){ok=parseFloat(x);if(!isFinite(ok))continue}else if(f[2]==='d'&&!/^\d{4}-\d{2}-\d{2}$/.test(x))continue;else ok=String(x);
+      v[f[0]]=ok;q.onc.ai[f[0]]=1;n++}
+    save(q);toast(n?`✦ Filled ${n} field${n>1?'s':''} – check the ones marked ✦`:'Nothing clear enough in the file to fill')}
+  catch(e){toast('Could not fill – '+(typeof aiErr==='function'?aiErr(e):(e.message||e.code)))}
+  S.oncBusy=0;render(1)}
+function vOnc(id){const p=S.pts[id];if(!p){vHome();return}const o=p.onc,ed=canMed();
+  const top=`<div class="wa-top"><a href="#j-${esc(id)}" aria-label="Back">←</a><div style="flex:1;min-width:0"><div class="wa-ttl">Cancer operative note</div><div class="wa-sub">${esc([p.name,p.mrn].filter(Boolean).join(' · '))}</div></div></div>`;
+  if(!o?.tpl){const g=oncGuess(p);app.innerHTML=top+`<div class="jbody"><p class="note">Choose the cancer – each has its own research-grade form. Fields marked <b>*</b> are the core dataset for papers.</p>
+   ${ONCK.map(k=>`<button class="opt${k===g?' on':''}" data-onct="${esc(id)}|${k}" style="text-align:left">${k===g?'✦ ':''}${esc(ONC[k].n)}${k===g?' <span class="note">– suggested</span>':''}</button>`).join('')}</div>`;return}
+  const k=o.tpl,v=o.v||{},secs=oncSecs(k),pn=oncPreN(k),miss=oncMiss(k,v),tot=secs.flatMap(([,f])=>f).filter(f=>f[4]?.r&&oncShow(f,v)).length,pct=tot?Math.round((tot-miss.length)*100/tot):0;
+  S.oncSec=S.oncSec||{};const open=S.oncSec[id]??0;
+  const secHtml=(i,[h,fs])=>{const vis=fs.filter(f=>oncShow(f,v)),m=vis.filter(f=>f[4]?.r&&!oncHas(v[f[0]])).length,done=vis.filter(f=>oncHas(v[f[0]])).length;
+    return `<div class="osec${open===i?' open':''}"><button class="oshd" data-oncs="${esc(id)}|${i}"><span>${i<pn?'<span class="opre">PRE-OP</span> ':''}${esc(h)}</span><span class="note">${m?m+' missing':done?'✓':''} ${open===i?'▴':'▾'}</span></button>${open===i?`<div class="osb">${vis.map(f=>oncField(id,f,v,o.ai)).join('')}</div>`:''}</div>`};
+  app.innerHTML=top+`<div class="jbody">
+   <div class="card" style="padding:12px"><div class="hrow"><b>${esc(ONC[k].n)}</b>${ed?`<button class="sm" data-oncchg="${esc(id)}">Change</button>`:''}</div>
+   <div class="scbar" style="height:10px;margin:8px 0 4px"><span style="width:${Math.max(2,pct)}%;background:${pct===100?'#16a34a':'#0f766e'}"></span></div><div class="note">Core dataset ${pct}% complete${miss.length?` · ${miss.length} missing`:''}</div>
+   ${S.sample&&ed?`<div class="row" style="margin-top:10px"><button data-oncai="${esc(id)}|pre" style="flex:1;margin:0"${S.oncBusy?' disabled':''}>${S.oncBusy==='pre'?'Reading the file…':'✦ Fill pre-op from file'}</button><button data-oncai="${esc(id)}|op" style="flex:1;margin:0"${S.oncBusy?' disabled':''}>${S.oncBusy==='op'?'Reading the note…':'✦ Fill from dictated note'}</button></div>`:''}</div>
+   ${secs.map((s,i)=>secHtml(i,s)).join('')}
+   ${miss.length?`<details class="card" style="padding:12px"><summary><b class="omiss">${miss.length} core fields missing</b></summary><p class="note" style="margin-top:6px">${miss.map(esc).join(' · ')}</p></details>`:''}
+   ${ed?`<button class="ok" data-oncsave="${esc(id)}" style="margin-top:10px">Save as operative note</button>`:''}
+   ${S.dl?`<button data-exp="onc" data-k="${esc(id)}" style="width:100%;margin-top:8px">Export this note – Word · PDF</button><button data-exp="oncds" data-k="${esc(k)}" style="width:100%;margin-top:8px">Research dataset – all ${esc(ONC[k].n)} patients (Excel)</button>`:''}</div>`}
+
 function opHtml(p){
   const s=p.surg||{},k='op:'+p.id,busy=S.ai[k]?.busy,R=(n,v)=>v?`<div class="dsec"><span>${n}</span><div>${esc(v)}</div></div>`:'';
+  const oc=p.onc?.tpl?oncMiss(p.onc.tpl,p.onc.v||{}).length:null;
   return R('Operation',s.op||p.orOp||p.inpt?.op)+R('Date',fmt(s.date||p.inpt?.opDate))+R('Approach',s.appr)+opTeamHtml(p)
+   +`<a class="btn${p.onc?.tpl?'':' pri'}" href="#on-${esc(p.id)}" style="width:100%;justify-content:center;margin:10px 0">📋 Cancer operative note${p.onc?.tpl?' – '+esc(ONC[p.onc.tpl].n)+(oc?' · '+oc+' missing':' · complete ✓'):' (structured)'}</a>`
    +((p.opNotes||[]).map(n=>`<div class="card" style="padding:12px;margin:10px 0"><div class="note">${esc(fmt(n.date))} · ${esc(nameOf(n.by))}</div><div style="white-space:pre-wrap;margin-top:4px">${esc(n.text)}</div></div>`).join('')||'<p class="note" style="margin-top:10px">No operative note yet.</p>')
    +(canMed()?`<div class="card voice" style="margin-top:12px"><h3 style="margin-bottom:8px">Operative note</h3><textarea id="vtext" dir="auto" placeholder="Dictate or write – procedure, anaesthesia, findings, steps…">${esc(S.draft[k]||'')}</textarea><p class="hint" id="vlive"></p><div class="row" style="flex-wrap:nowrap"><button class="ib${S.dictFor===k?' live':''}" id="mic" data-key="${esc(k)}" aria-label="Voice">${IC.mic}</button><button class="ok" data-opsave="${esc(p.id)}" style="flex:1;margin:0"${busy?' disabled':''}>${busy?'Writing…':'Save note'}</button></div></div>`:'');
 }
@@ -1882,7 +2195,7 @@ async function adFixGo(){const F=S.adFix;if(!F||S.adst?.busy)return;const p=S.pt
   const done=()=>{S.jt=S.jt||{};if(sec!=='img')S.jt[p.id]=sec;S.imgs.adata=[];S.draft.adata='';S.adst={};S.adPlan=[];if(sec==='img')S.phf='Images';toast('Added to '+ADN[sec]+' – '+(p.name||''));location.hash=sec==='img'?'#f-'+p.id:'#j-'+p.id;setTimeout(cfGo,80)};
   const up=async()=>{const ids=[];for(const x of pend){try{const r=await S.assets.upload(x.blob);ids.push({id:r.id,type:r.contentType||x.blob.type||'image/jpeg'})}catch(e){toast(e.message||'Upload failed')}}return ids};
   try{
-    if(sec==='img'){S.adst={busy:'Saving…'};render(1);const ids=await up();const q=clone(S.pts[p.id]);q.media=[...(q.media||[]),...ids.map(i=>({id:i.id,type:i.type,kind:'Images',title:note,at:now(),by:S.uid||''}))];log(q,'Images added'+(note?': '+note:''));save(q);done();return}
+    if(sec==='img'){S.adst={busy:'Saving…'};render(1);const ids=await up();const q=clone(S.pts[p.id]);q.media=[...(q.media||[]),...ids.map(i=>({id:i.id,type:i.type,kind:'Images',title:note,phase:['pre','op','post'].includes(S.jt?.[p.id])?S.jt[p.id]:'',at:now(),by:S.uid||''}))];log(q,'Images added'+(note?': '+note:''));save(q);done();return}
     if(sec==='op'&&!pend.length){S.adst={busy:'Writing the operative note…'};render(1);await opAI(p.id);done();return}
     if(!S.sample){S.adst={busy:'Saving…'};render(1);const ids=(await up()).map(i=>i.id);
       if(sec==='path')addPath(p.id,{at:now(),by:S.uid||'',date:today(),summary:note,english:note,imgs:ids});
@@ -1923,9 +2236,10 @@ function vAdata(){
 }
 function adCand(q){const nm=(q.r.name||'').toLowerCase().split(/\s+/).filter(w=>w.length>2);if(!nm.length)return[];return all().map(p=>({p,s:nm.filter(w=>((p.name||'')+' '+(p.nameAr||'')).toLowerCase().includes(w)).length})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,5).map(x=>x.p)}
 const QSP=`QUICK SORT – do NOT transcribe. One photo of a medical document of a surgical patient (Arabic or English). Return the MRN exactly as written (empty if not clearly visible – never guess), the patient name, the document type, the date, where it belongs, a short title and why (max 6 words).
-Return ONLY JSON {"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty","title":"","why":""}
+Return ONLY JSON {"mrn":"","name":"","type":"id|cardex|scan|clinic_history|orders|lab|pathology|imaging|endoscopy|clinic_note|operative_note|discharge|other","date":"YYYY-MM-DD","where":"pre|op|post|path|img|dis|duty","phase":"pre|op|post|","title":"","why":""}
 type: id = only identifies the patient (sticker, card, wristband); cardex = ward chart / observation or vital-signs sheet; scan = an actual radiology image (CT/MRI/X-ray/US on screen or film), not a report; orders = mainly a list of requested tests / consultations; clinic_history = clinic or outpatient record or hospital computer screen with history / examination.
-where: pre = before surgery (history, work-up labs, imaging / endoscopy reports, clinic notes); op = operative note / anaesthesia; post = after surgery or during admission (cardex, ward notes, post-op labs); path = histopathology; img = radiology images; dis = discharge letter; duty = tests to do.`;
+where: pre = before surgery (history, work-up labs, imaging / endoscopy reports, clinic notes); op = operative note / anaesthesia; post = after surgery or during admission (cardex, ward notes, post-op labs); path = histopathology; img = radiology images; dis = discharge letter; duty = tests to do.
+phase (for radiology images and clinical photos): pre = before surgery (diagnosis, staging), op = intra-operative photo or specimen, post = after surgery (post-operative changes, drains, collections, wound); empty if it cannot be told.`;
 // starts reading a photo the moment it is added; the result is reused when OK is pressed
 function qsOne(x){if(!S.sample)return Promise.reject({code:'error',message:'AI not available'});if(x._qs)return x._qs;
   x._qs=(async()=>{const b=await shrink(x.blob,1024,.7);const r=await S.sample.json(QSP,{modelTier:'quick',images:[b],fast:true,quick:true});return r&&typeof r==='object'?r:{}})();
@@ -2089,6 +2403,29 @@ function aihScope(){const s=S.aihS||'all';return all().filter(p=>s==='all'?true:
 /* photo menu: view · share · delete */
 function stripId(o,id){if(Array.isArray(o)){const r=o.filter(x=>!(x===id||(x&&typeof x==='object'&&x.id===id)));for(const x of r)if(x&&typeof x==='object')stripId(x,id);o.length=0;o.push(...r);return o}if(o&&typeof o==='object')for(const k of Object.keys(o))if(o[k]&&typeof o[k]==='object')stripId(o[k],id);return o}
 function photoPid(id){const m=location.hash.match(/^#(?:j|ip|[phlsfut])-(.+)$/);if(m&&S.pts[m[1]]&&JSON.stringify(S.pts[m[1]]).includes(id))return m[1];const p=all().find(x=>JSON.stringify(x).includes(id));return p?.id||null}
+// ---- image gallery: swipe left / right like the iPhone Photos app ----
+function galIdOf(x){const im=x.querySelector?.('img')||x;return x.dataset?.openimg||x.dataset?.imgid||im.dataset?.imgid||decodeURIComponent((x.getAttribute?.('href')||im.getAttribute?.('src')||'').replace(/^\/_blob\//,''))}
+function galIds(el){const box=el.closest('.pgrid,.phstrip,.wa-im,.media')||el.closest('.jbody,.card,.sum')||app,out=[];
+  box.querySelectorAll('a[href^="/_blob/"],[data-openimg],img[data-imgid],img[src^="/_blob/"]').forEach(x=>{if(x.closest('video,#sheet'))return;const id=galIdOf(x);if(id&&!/^#/.test(id)&&!out.includes(id))out.push(id)});return out}
+function galCap(id){const p=S.pts[photoPid(id)];if(!p)return '';const m=(p.media||[]).find(x=>x.id===id);if(m)return [m.kind,m.title,fmt(m.at)].filter(Boolean).join(' · ');
+  const d=(p.docs||[]).find(x=>(x.imgs||[]).includes(id));if(d)return [d.title||DOCT[d.type]||'Report',fmt(d.date||d.at)].filter(Boolean).join(' · ');if((p.opNotes||[]).some(n=>(n.imgs||[]).includes(id)))return 'Operative note';return p.name||''}
+function galClose(){$('#gal')?.remove();document.body.style.overflow=''}
+function gallery(ids,i){galClose();const pid=photoPid(ids[i]),p=S.pts[pid],d=document.createElement('div');d.id='gal';
+  d.innerHTML=`<div class="galtop"><button data-galx aria-label="Close">✕</button><span id="galn"></span><span style="width:44px"></span></div><div class="galsc" id="galsc">${ids.map(()=>`<div class="gals"><div class="galsp">Loading…</div></div>`).join('')}</div><div class="galbot"><div id="galcap" class="galcap"></div><div class="row" style="flex-wrap:nowrap;margin:0"><button id="galsh" style="flex:1;margin:0">Share</button>${p&&canMed()?'<button id="galdel" style="flex:1;margin:0;color:#f87171">Delete</button>':''}</div></div>`;
+  document.body.appendChild(d);document.body.style.overflow='hidden';const sc=d.querySelector('#galsc');let cur=-1;
+  const load=k=>{const sl=sc.children[k];if(!sl||sl.dataset.ok)return;sl.dataset.ok=1;blobOf(ids[k]).then(b=>{const u=URL.createObjectURL(b);sl.innerHTML=/pdf/.test(b.type)?`<button data-phv="${esc(ids[k])}" class="galpdf">📄 PDF – tap to open</button>`:`<img src="${u}" alt="Image" draggable="false">`}).catch(()=>{sl.innerHTML='<div class="galsp">Could not load this image</div>'})};
+  const upd=()=>{const w=sc.clientWidth||1,k=Math.max(0,Math.min(ids.length-1,Math.round(sc.scrollLeft/w)));if(k===cur)return;cur=k;[k,k+1,k-1].forEach(load);
+    d.querySelector('#galn').textContent=ids.length>1?(k+1)+' / '+ids.length:'';d.querySelector('#galcap').textContent=galCap(ids[k]);d.querySelector('#galsh').dataset.phs=ids[k];const dl=d.querySelector('#galdel');if(dl){dl.dataset.phd=ids[k];dl.textContent='Delete';S.phDel=null}};
+  sc.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  requestAnimationFrame(()=>{sc.scrollLeft=i*sc.clientWidth;upd()})}
+// images that belong to a section of the journey (pre-op / operative / post-op)
+function phImgs(p,ph){const od=String(p.surg?.date||p.inpt?.opDate||opTeams(p)[0]?.date||'').slice(0,10),ids=[],add=x=>{if(x&&!ids.includes(x))ids.push(x)};
+  const phOf=m=>m.phase||(od?(String(m.at||'').slice(0,10)<od?'pre':String(m.at||'').slice(0,10)===od?'op':'post'):(isPost(p)?'post':'pre'));
+  (p.media||[]).filter(m=>!/^video|pdf/.test(m.type||'')).forEach(m=>{if(phOf(m)===ph)add(m.id)});
+  (p.docs||[]).filter(d=>(d.phase||'pre')===ph).forEach(d=>(d.imgs||[]).forEach(add));
+  if(ph==='op')(p.opNotes||[]).forEach(n=>(n.imgs||[]).forEach(add));return ids}
+function imgStrip(p,ph){const ids=phImgs(p,ph);if(!ids.length)return '';
+  return `<div class="dsec"><span>Images (${ids.length})</span><div class="phstrip">${ids.map(id=>`<img src="/_blob/${encodeURIComponent(id)}" data-imgid="${esc(id)}" alt="Image" loading="lazy">`).join('')}</div></div>`}
 function photoSheet(id){
   const pid=photoPid(id),p=S.pts[pid];S.phDel=null;
   sheet(p?(p.name||'Photo'):'Photo',`<img id="phprev" alt="Photo" style="width:100%;max-height:52vh;object-fit:contain;border-radius:10px;background:var(--line);min-height:120px"><div class="row" style="margin-top:12px"><button data-phv="${esc(id)}" style="flex:1;margin:0">View</button><button data-phs="${esc(id)}" style="flex:1;margin:0">Share</button>${p&&canMed()?`<button data-phd="${esc(id)}" style="flex:1;margin:0;color:var(--red)">Delete</button>`:''}</div>`);
@@ -2225,7 +2562,7 @@ async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return f
     if(act==='history'||act==='duty'){const v=$('#vtext');if(v)v.value='';S.imgs.new=it.d.imgs;S.draft.new='';const h0=location.hash;await newFromAI();goTo=location.hash!==h0?location.hash:'';if(goTo)history.replaceState(null,'',h0)}
     else if(act==='img'){let pid=it.pid;if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
       const ids=[];for(const x of it.d.imgs){try{ids.push((await S.assets.upload(x.blob||await (await fetch(x.url)).blob())).id)}catch(e){}}
-      const q=clone(S.pts[pid]);q.media=[...(q.media||[]),...ids.map(i=>({id:i,type:'image/jpeg',kind:'Images',title:it.d.r.title||'',at:now(),by:S.uid||''}))];log(q,'Images added: '+(it.d.r.title||ids.length+' image'+(ids.length>1?'s':'')));save(q);goTo='#f-'+pid;S.phf='Images'}
+      const q=clone(S.pts[pid]);q.media=[...(q.media||[]),...ids.map(i=>({id:i,type:'image/jpeg',kind:'Images',title:it.d.r.title||'',phase:['pre','op','post'].includes(it.d.r.phase)?it.d.r.phase:'',at:now(),by:S.uid||''}))];log(q,'Images added: '+(it.d.r.title||ids.length+' image'+(ids.length>1?'s':'')));save(q);goTo='#f-'+pid;S.phf='Images'}
     else if(act==='ward'&&it.pid&&it.d.imgs.length){const pid=it.pid;S.adPlan=S.adPlan.filter(x=>x!==it);bgJob(it,()=>wallRun(pid,it.d.imgs),'Cardex read – '+(S.pts[pid]?.name||''));goTo='#j-'+pid}
     else if(act==='ward'&&it.d.imgs.length){S.imgs.inew=it.d.imgs;S.draft.inew='';await inptAI('inew')}
     else{let pid=it.pid;
@@ -2558,7 +2895,7 @@ function render(force){if(S.hdrag)return;dockSync();
   const rl=roleOf();
   if(rl==='Radiologist'&&!isHead()&&!(h==='radio'||h==='me'||m))h='radio';
   if((h==='inpt'||h==='inew'||h.startsWith('ip-'))&&!canIn()&&S.staffReady&&staffOf(S.uid)){app.innerHTML='<div class="card empty">The ward is for specialists and consultants. <a href="#home">Home</a></div>';return}
-  if(h==='inpt'){vInpt();setTimeout(()=>prefetchDays(inpts()),400)}else if(h.startsWith('j-'))vJ(h.slice(2));else if(h.startsWith('aih-'))vAihChat(h.slice(4));else if(h==='inew')vInew();else if(h.startsWith('ip-'))vIp(h.slice(3));
+  if(h==='inpt'){vInpt();setTimeout(()=>prefetchDays(inpts()),400)}else if(h.startsWith('j-'))vJ(h.slice(2));else if(h.startsWith('ix-'))vIx(h.slice(3));else if(h.startsWith('on-'))vOnc(h.slice(3));else if(h.startsWith('aih-'))vAihChat(h.slice(4));else if(h==='inew')vInew();else if(h.startsWith('ip-'))vIp(h.slice(3));
   else if(m)vPatient(m[2],{p:'',h:'history',l:'plan',s:'surgery',f:'photos',u:'fu',t:'path'}[m[1]]);
   else if(h.startsWith('who-'))vWho(h.slice(4));
   else if(h.startsWith('logbook-'))vLog(h.slice(8));
@@ -2567,7 +2904,7 @@ function render(force){if(S.hdrag)return;dockSync();
   else if(h==='mkapp')vMkApp();
   else if(h==='apprq')vApprq();
   else if(h==='fulist')vFuList();
-  else({logbook:()=>vLog(S.uid),tchat:vTChat,sched:vSched,mine:vMine,fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
+  else({logbook:()=>vLog(S.uid),tchat:vTChat,sched:vSched,backup:vBackup,mine:vMine,fav:vFav,aih:vAihList,asst:vAsst,adata:vAdata,surv:vSurv,duty:vDuty,inbox:vInbox,team:vTeam,stats:vStats,out:vOut,find:vFind,programs:vPrograms,track:vTrack,radio:vRadio,new:vNew,me:vMe}[h]||vHome)();
   if(S.db)fillImgs();
   if(!canMed()){app.querySelectorAll('[data-f]').forEach(el=>{if(!ADMIN_F.includes(el.dataset.f))el.disabled=true});app.querySelectorAll('[data-pickf],[data-inl]').forEach(el=>el.disabled=true);app.querySelectorAll('[data-rminv],[data-invdel],[data-conf],#del,[data-pk="stage"],[data-up]').forEach(el=>{if(el.tagName==='INPUT')el.closest('label')?.remove();else el.remove()})}
   if(S.cov&&S.pts[S.cov])app.insertAdjacentHTML('beforeend',covHtml());
@@ -2584,7 +2921,7 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.id==='sh'||t.closest('[data-close]')){closeSheet();return}
   if(t.closest('[data-dhome]')){e.preventDefault();S.gsq='';S.q='';S.findOpen=0;S.wov=null;S.cov=null;S.wovSec=null;S.dedit=null;S.wselMode=0;try{closeSheet()}catch(_){}if(location.hash!=='#home')location.hash='#home';else{render(1);scrollTo(0,0)}return}
-  const phe=!t.closest('#sheet,button,label,video')&&t.closest('a[href^="/_blob/"],[data-openimg],img[data-imgid],img[src^="/_blob/"]');if(phe){const im=phe.querySelector?.('img')||phe;const id=phe.dataset.openimg||phe.dataset.imgid||im.dataset?.imgid||decodeURIComponent((phe.getAttribute('href')||im.getAttribute('src')||'').replace(/^\/_blob\//,''));if(id&&!/^#/.test(id)){e.preventDefault();e.stopPropagation();photoSheet(id);return}}
+  const phe=!t.closest('#sheet,button,label,video')&&t.closest('a[href^="/_blob/"],[data-openimg],img[data-imgid],img[src^="/_blob/"]');if(phe){const im=phe.querySelector?.('img')||phe;const id=phe.dataset.openimg||phe.dataset.imgid||im.dataset?.imgid||decodeURIComponent((phe.getAttribute('href')||im.getAttribute('src')||'').replace(/^\/_blob\//,''));if(id&&!/^#/.test(id)){e.preventDefault();e.stopPropagation();const L=galIds(phe);gallery(L.length?L:[id],Math.max(0,L.indexOf(id)));return}}
   const pk=t.closest('[data-pspick]');if(pk){const p=S.pts[pk.dataset.pspick],r=$('#psr');if(p&&r)r.innerHTML=pbCf(p,`data-psok="${esc(p.id)}"`,'data-psback="1"');return}
   const pok=t.closest('[data-psok]');if(pok){const cb=S.psCb;S.psCb=null;closeSheet();if(cb)cb(pok.dataset.psok);return}
   if(t.closest('[data-psback]')){psRun();return}
@@ -2642,6 +2979,27 @@ document.addEventListener('click',e=>{
   const ob=t.closest('[data-openimg]');if(ob){e.preventDefault();openImg(ob.dataset.openimg);return}
   const im=t.closest('img[data-imgid]');if(im&&!t.closest('button')){openImg(im.dataset.imgid);return}
   const sto=t.closest('[data-stother]');if(sto){if(!isHead())return;const u=sto.dataset.stother;sheet('Other role',`<p class="note" style="margin:0 0 8px">${esc(staffOf(u)?.name||'')}</p><input id="orole" dir="auto" placeholder="e.g. Lecturer, Fellow, Physician assistant"><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="omed" checked style="width:22px;height:22px"> Doctor – can enter medical data</label><button class="ok" data-stoth="${esc(u)}" style="margin-top:12px">✓ Approve with this role</button>`);setTimeout(()=>$('#orole')?.focus(),80);return}
+  if(t.closest('[data-galx]')){galClose();return}
+  const onT=t.closest('[data-onct]');if(onT){const [i,k]=onT.dataset.onct.split('|');const q=clone(S.pts[i]);q.onc=q.onc||{v:{}};const v=q.onc.v=q.onc.v||{};const a=oncAuto(q);for(const x in a)if(!oncHas(v[x]))v[x]=a[x];q.onc.tpl=k;q.onc.at=now();save(q);S.oncSec={...(S.oncSec||{}),[i]:0};render(1);return}
+  const onChg=t.closest('[data-oncchg]');if(onChg){const q=clone(S.pts[onChg.dataset.oncchg]);q.onc.tpl='';save(q);render(1);return}
+  const onS=t.closest('[data-oncs]');if(onS){const [i,n]=onS.dataset.oncs.split('|');S.oncSec=S.oncSec||{};S.oncSec[i]=S.oncSec[i]===+n?-1:+n;render(1);onS.scrollIntoView?.({block:'nearest'});const e2=document.querySelector(`[data-oncs="${i}|${n}"]`);e2?.scrollIntoView({block:'start'});return}
+  const onC=t.closest('[data-onc]');if(onC){if(!canMed())return;const [i,k,ty]=onC.dataset.onc.split('|');const y=window.scrollY;oncSet(i,k,onC.dataset.ov,ty==='m');render(1);window.scrollTo(0,y);return}
+  const onA=t.closest('[data-oncai]');if(onA){const [i,pt]=onA.dataset.oncai.split('|');oncAI(i,pt);return}
+  const onV=t.closest('[data-oncsave]');if(onV){const i=onV.dataset.oncsave,q=clone(S.pts[i]);clearTimeout(S.oncDirty?.[i]);const txt=oncText(q),m=oncMiss(q.onc.tpl,q.onc.v||{}).length;
+    const n={at:now(),by:S.uid||'',date:q.onc.v?.opdate||today(),text:txt,onc:1};const k0=(q.opNotes||[]).findIndex(x=>x.onc);if(k0>=0)q.opNotes[k0]=n;else q.opNotes=[n,...(q.opNotes||[])];
+    log(q,'Structured operative note saved ('+ONC[q.onc.tpl].n+')');save(q);toast(m?`Saved – ${m} core fields still missing`:'Saved ✓ complete');location.hash='#j-'+i;return}
+  const mst=t.closest('[data-misst]');if(mst){S.missOpen=S.missOpen||{};S.missOpen[mst.dataset.misst]=!S.missOpen[mst.dataset.misst];render(1);return}
+  const ixg=t.closest('[data-ixgo]');if(ixg){S.ixFail={};ixFill(ixg.dataset.ixgo);return}
+  const ixa=t.closest('[data-ixadd]');if(ixa){ixEdit(ixa.dataset.ixadd,'');return}
+  const ixe=t.closest('[data-ixe]');if(ixe){const [i,r]=ixe.dataset.ixe.split('|');ixEdit(i,r);return}
+  const ixs=t.closest('[data-ixs]');if(ixs){const [i,r]=ixs.dataset.ixs.split('|');const n=$('#ix-n').value.trim(),d=$('#ix-d').value,c=$('#ix-c').value.trim();if(!n){toast('Write the investigation name');return}
+    const q=clone(S.pts[i]);q.ix=q.ix||[];const o=q.ix.find(x=>x.id===r);if(o){Object.assign(o,{name:n,date:d,c,edited:now(),by:S.uid||''})}else q.ix.push({id:rid(),k:'',name:n,date:d,c,src:'man',at:now(),by:S.uid||''});
+    log(q,(o?'Edited':'Added')+' investigation: '+n);save(q);closeSheet();render(1);return}
+  const ixd=t.closest('[data-ixd]');if(ixd){const [i,r]=ixd.dataset.ixd.split('|');const q=clone(S.pts[i]);const o=(q.ix||[]).find(x=>x.id===r);if(!o)return;
+    if(o.k){o.c='';o.hidden=1;o.src='ai'}else q.ix=q.ix.filter(x=>x.id!==r);save(q);closeSheet();render(1);toast('Deleted');return}
+  const bkb=t.closest('[data-bk]');if(bkb){bkDown(bkb.dataset.bk==='1');return}
+  if(t.closest('[data-bkx]')){S.bkIn=null;S.bkSure=0;render(1);return}
+  if(t.closest('[data-bkgo]')){if(!S.bkSure){S.bkSure=1;render(1);return}bkRestore();return}
   const sth=t.closest('[data-stoth]');if(sth){if(!isHead())return;const u=sth.dataset.stoth,r=($('#orole')?.value||'').trim();if(!r){toast('Write the role');return}const st={...clone(S.staff[u]||{}),role:r,med:!!$('#omed')?.checked,approved:true,status:'ok',okBy:S.uid||'',okAt:now()};delete st.rejected;S.staff[u]=st;closeSheet();if(S.db&&S.mode==='db')S.db.collection('staff').doc(u).set(st).then(()=>toast('Approved: '+r),e=>toast(e.message||'Not saved'));else toast('Approved: '+r);render(1);return}
   const tcm=t.closest('[data-tcm]');if(tcm){const m=(S.tchat||[]).find(x=>x.id===tcm.dataset.tcm);if(m&&(m.by===S.uid||isHead()))sheet('Message',`<p class="note" style="margin:0 0 10px">${esc(nameOf(m.by))} · ${esc(fmtT(m.at))}</p><button data-tcdel="${esc(m.id)}" style="width:100%;color:var(--red)">🗑 Delete for everyone</button>`);return}
   const scc=t.closest('[data-scset]');if(scc&&isHead()){const [pi,d]=scc.dataset.scset.split('|'),mo=S.scMonth||today().slice(0,7),doc=S.scDraft&&S.scDraft.month===mo?S.scDraft:(S.sched||{})[mo],p=doc?.people[+pi];if(!p)return;
@@ -2707,6 +3065,9 @@ document.addEventListener('click',e=>{
     if(w==='pt')return exportMenu(patientDoc(S.pts[b.dataset.k]));
     if(w==='prog')return exportMenu(listDoc(PN[b.dataset.k]+' patients',all().filter(p=>p.prog===b.dataset.k)));
     if(w==='stats')return exportMenu(statsDoc());
+    if(w==='ix')return exportMenu(ixDoc(S.pts[b.dataset.k]));
+    if(w==='onc')return exportMenu(oncDoc(S.pts[b.dataset.k]));
+    if(w==='oncds')return exportMenu(oncDataset(b.dataset.k));
     if(w==='logbook')return exportMenu(logDoc(b.dataset.lu||S.uid));
     if(w==='schedstat')return exportMenu(scStatDoc());
     if(w==='surv'){const r=all().filter(p=>p.surv).flatMap(p=>p.surv.items.filter(i=>!i.done).map(i=>({p,i}))).sort((a,b)=>a.i.due.localeCompare(b.i.due));return exportMenu({title:'Surveillance schedule',sections:[{h:'Due',head:['Due','Patient','MRN','Test','Diagnosis','Phone'],rows:r.map(({p,i})=>[i.due,p.name,p.mrn,svName(i),dxS(p),p.phone])}]})}
@@ -2802,7 +3163,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.cfmm){const m=($('#cfm-mrn')?.value||'').replace(/\D/g,''),pt=m&&all().find(x=>String(x.mrn||'').replace(/\D/g,'')===m);if(!pt){toast('MRN not found');return}return cfMove(pt.id)}
   if(b.dataset.phv){const id=b.dataset.phv;if(typeof openImg==='function'&&typeof IMG!=='undefined'){openImg(id)}else window.open('/_blob/'+encodeURIComponent(id),'_blank','noopener');return}
   if(b.dataset.phs)return photoShare(b.dataset.phs);
-  if(b.dataset.phd){const id=b.dataset.phd;if(S.phDel!==id){S.phDel=id;b.textContent='Tap again to delete';return}const pid=photoPid(id);if(!pid){toast('Photo not found');return}const q=stripId(clone(S.pts[pid]),id);log(q,'Photo deleted');save(q);S.phDel=null;closeSheet();toast('Photo deleted');render(1);return}
+  if(b.dataset.phd){const id=b.dataset.phd;if(S.phDel!==id){S.phDel=id;b.textContent='Tap again to delete';return}const pid=photoPid(id);if(!pid){toast('Photo not found');return}const q=stripId(clone(S.pts[pid]),id);log(q,'Photo deleted');save(q);S.phDel=null;closeSheet();galClose();toast('Photo deleted');render(1);return}
   if(b.dataset.wqs){const qi=+b.dataset.wqs,q=S.wq[qi];return psSheet('Whose sheet is this?',q?.name||'',id=>wqAssign(qi,id))}
   if(b.dataset.ads){const qi=+b.dataset.ads,q=S.adq[qi];return psSheet('Whose is it?',q?.r?.name||'',id=>{const d=S.adq.splice(qi,1)[0];if(d)adFile(id,d).then(()=>render(1));render(1)})}
   if(b.dataset.mrns){const inp=document.getElementById(b.dataset.mrns)||document.querySelector('[data-f="mrn"]');return psSheet('Find patient',inp?.value||'',id=>{if(inp){inp.value=S.pts[id]?.mrn||'';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}})}
@@ -2954,6 +3315,8 @@ document.addEventListener('change',e=>{
   if(t.dataset.svdue){if(!canMed()){noMed();render(1);return}const [pid,iid]=t.dataset.svdue.split('|');const q=clone(S.pts[pid]);const i=q.surv?.items.find(x=>x.id===iid);if(i&&t.value){i.due=t.value;q.surv.items.sort((a,b)=>a.due.localeCompare(b.due));save(q);render(1)}return}
   if(t.dataset.dmrn!==undefined){if(t.files[0])dmrnAI(t.files[0]);t.value='';return}
   if(t.dataset.stk!==undefined){if(t.files[0])stickerAI(t.files[0]);t.value='';return}
+  if(t.dataset.oncf){const [i,k]=t.dataset.oncf.split('|');const p0=S.pts[i];if(!p0?.onc||!canMed())return;const fd=oncSecs(p0.onc.tpl).flatMap(([,f])=>f).find(f=>f[0]===k);const q=clone(p0),v=q.onc.v=q.onc.v||{};v[k]=fd?.[2]==='n'?(t.value===''?'':parseFloat(t.value)):t.value;if(q.onc.ai)delete q.onc.ai[k];q.onc.at=now();save(q);return}
+  if(t.dataset.bkfile!==undefined){const f=t.files[0];t.value='';if(f)bkRead(f);return}
   if(t.dataset.ivimg){addImgs(t.dataset.ivimg,[...t.files]);t.value='';return}
   if(t.dataset.vimg!==undefined){if(location.hash==='#new'){addImgs('new',[...t.files])}else if(location.hash==='#adata'){addImgs('adata',[...t.files]);render(1);adPeek()}else{const id=cur();if(id)addImgs(id,[...t.files])}t.value='';return}
   if(t.dataset.rep){const id=t.dataset.pid||cur();if(id)readReport(id,t.dataset.rep,[...t.files]);t.value='';return}
@@ -2972,11 +3335,14 @@ document.addEventListener('paste',e=>{const isNew=location.hash==='#new',id=isNe
 document.addEventListener('submit',e=>{if(e.target.id!=='signupf')return;e.preventDefault();const n=$('#su-n').value.trim(),u=$('#lg-u').value.trim().toLowerCase(),pw=$('#lg-p').value,rm=$('#lg-r').checked;S.authErr='';
   if(!n){S.authErr='Write your full name';render(1);return}if(!/^[a-z0-9._-]{3,}$/.test(u)){S.authErr='Username: at least 3 letters or numbers, no spaces';render(1);return}if(pw.length<6){S.authErr='Password must be 6 characters or more';render(1);return}
   LS.set('ppp-rmb',rm);const ini=n.replace(/^(dr\.?|prof\.?)\s+/i,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  firebase.auth().setPersistence(rm?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).then(()=>firebase.auth().createUserWithEmailAndPassword(toEmail(u),pw)).then(cr=>S.db.collection('staff').doc(cr.user.uid).set({name:n,ini,email:toEmail(u),username:u,role:'',approved:ADMIN_USERS.includes(u),at:now()})).catch(er=>{S.authErr=/email-already-in-use/.test(er.code||'')?'This username is taken – choose another':(er.message||'Could not create the account');render(1)})});
+  LS.set('ppp-su',{email:toEmail(u),name:n,ini,username:u});S.authErr='';S.authBusy='Creating your account…';render(1);
+  firebase.auth().setPersistence(rm?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)
+    .then(()=>firebase.auth().createUserWithEmailAndPassword(toEmail(u),pw).catch(er=>{if(/email-already-in-use/.test(er.code||''))return firebase.auth().signInWithEmailAndPassword(toEmail(u),pw).catch(()=>{throw er});throw er}))
+    .then(cr=>suEnsure(cr.user)).then(()=>{S.authBusy=''}).catch(er=>{S.authBusy='';S.authErr=authMsg(er,1);render(1)})});
 document.addEventListener('submit',e=>{if(e.target.id!=='loginf')return;e.preventDefault();const u=$('#lg-u').value,pw=$('#lg-p').value,rm=$('#lg-r')?.checked!==false;if(!u||!pw)return;S.authErr='';LS.set('ppp-rmb',rm);
-  firebase.auth().setPersistence(rm?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).then(()=>firebase.auth().signInWithEmailAndPassword(toEmail(u),pw)).catch(er=>{S.authErr=/wrong-password|invalid-credential|user-not-found|invalid-login/.test(er.code||'')?'Wrong username or password':(er.message||'Sign-in failed');render(1)})});
+  firebase.auth().setPersistence(rm?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).then(()=>firebase.auth().signInWithEmailAndPassword(toEmail(u),pw)).catch(er=>{S.authErr=authMsg(er);render(1)})});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='d-mrn'||e.target.id==='d-name')){e.preventDefault();dNext()}if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='vtext'&&location.hash==='#duty'){e.preventDefault();dRead()}if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='dftext'){e.preventDefault();dfRead()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sh'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sh'))closeSheet();else galClose()}});
 /* home: press and hold an icon, then drag to move it */
 let HP=null;
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
@@ -3189,6 +3555,22 @@ service cloud.firestore {
   }
 }`;
 S.cfg={};
+function authMsg(er,up){const c=String(er?.code||'');
+  if(/email-already-in-use/.test(c))return 'This username is taken – choose another (or sign in if it is yours)';
+  if(/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c))return 'Wrong username or password';
+  if(/network-request-failed|unavailable/.test(c))return 'No internet connection – check the network and try again';
+  if(/too-many-requests/.test(c))return 'Too many tries – wait a few minutes and try again';
+  if(/operation-not-allowed|admin-restricted/.test(c))return 'New accounts are switched off in Firebase. Ask Dr Karim to turn on Email/Password sign-up. ('+c+')';
+  if(/weak-password/.test(c))return 'Password must be 6 characters or more';
+  if(/permission-denied/.test(c))return 'Your account was made but the request could not be sent (database rules). Ask Dr Karim to publish the latest rules, then sign in again. ('+c+')';
+  return (er?.message||'Something went wrong')+(c?' ('+c+')':'')}
+// makes sure the approval request (staff record) exists; retries because the login token can arrive a moment late
+async function suEnsure(user){if(!user)return;const su=LS.get('ppp-su',null);const ref=S.db.collection('staff').doc(user.uid);let last;
+  for(let i=0;i<4;i++){try{const d=await ref.get();if(d.exists){LS.set('ppp-su',null);return}
+      if(!su||su.email!==String(user.email||'').toLowerCase())return;
+      await ref.set({name:su.name,ini:su.ini,email:su.email,username:su.username,role:'',approved:ADMIN_USERS.includes(su.username),at:now()});LS.set('ppp-su',null);return}
+    catch(e){last=e;await new Promise(r=>setTimeout(r,800*(i+1)))}}
+  throw last}
 const toEmail=u=>String(u||'').trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@'+USER_DOMAIN;
 const userOf=e=>String(e||'').split('@')[0];
 const isAdmin=()=>!!S.email&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(S.email.toLowerCase());
@@ -3210,8 +3592,8 @@ function gate(){
   <div class="sec"><label for="lg-u">Username</label><input id="lg-u" autocomplete="username" autocapitalize="none" spellcheck="false"${up?' placeholder="e.g. omar.h"':''}></div>
   <div class="sec"><label for="lg-p">Password${up?' (6+ characters)':''}</label><input id="lg-p" type="password" autocomplete="${up?'new-password':'current-password'}"></div>
   <label class="rmb"><input type="checkbox" id="lg-r"${LS.get('ppp-rmb',true)?' checked':''}> Keep me signed in on this phone</label>
-  <button class="ok" type="submit" id="signin">${up?'Create account':'Sign in'}</button></form>${up?'<p class="note" style="text-align:center;margin-top:10px">The head of department approves new accounts and gives each person a role.</p>':''}${S.authErr?`<p class="hint" style="color:var(--red);text-align:center">${esc(S.authErr)}</p>`:''}</div>`}
-  if(S.gate==='wait'){const me=staffOf(S.uid)||{};return app.innerHTML=`<div class="card waitc" style="text-align:center;padding:36px 20px;margin-top:10vh"><div style="font-size:44px">${me.rejected?'⛔':'⏳'}</div><h2>${me.rejected?'Request not approved':'Waiting for approval'}</h2><p class="note">${me.rejected?'Please speak to the head of department.':`Hello ${esc(me.name||userOf(S.email))} – your account was sent to the head of department. The app opens by itself as soon as you are approved.`}</p><div class="row" style="justify-content:center"><button id="signout">Sign out</button></div></div>`}
+  <button class="ok" type="submit" id="signin"${S.authBusy?' disabled':''}>${S.authBusy?esc(S.authBusy):up?'Create account':'Sign in'}</button></form>${up?'<p class="note" style="text-align:center;margin-top:10px">The head of department approves new accounts and gives each person a role.</p>':''}${S.authErr?`<p class="hint" style="color:var(--red);text-align:center">${esc(S.authErr)}</p>`:''}</div>`}
+  if(S.gate==='wait'){const me=staffOf(S.uid)||{};return app.innerHTML=`<div class="card waitc" style="text-align:center;padding:36px 20px;margin-top:10vh"><div style="font-size:44px">${me.rejected?'⛔':'⏳'}</div><h2>${me.rejected?'Request not approved':'Waiting for approval'}</h2><p class="note">${me.rejected?'Please speak to the head of department.':`Hello ${esc(me.name||userOf(S.email))} – your account was sent to the head of department. The app opens by itself as soon as you are approved.`}</p>${S.authErr?`<p class="hint" style="color:var(--red)">${esc(S.authErr)}</p>`:''}<div class="row" style="justify-content:center"><button id="signout">Sign out</button></div></div>`}
 }
 function vTeam(){
   if(!isAdmin()){vHome();return}
@@ -3246,11 +3628,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
     unStaff=S.db.collection('staff').doc(u.uid).onSnapshot(d=>{
       if(d.exists)S.staff[u.uid]=clone(d.data());else delete S.staff[u.uid];
       S.staffReady=true;
-      if(!d.exists){S.gate='';S.mode='db';location.hash='#me';render(1);return}
+      if(!d.exists){const su=LS.get('ppp-su',null);if(su&&su.email===String(u.email||'').toLowerCase()){S.gate='wait';S.mode='gate';render(1);suEnsure(u).catch(e=>{S.authErr=authMsg(e);render(1)});return}
+        S.gate='';S.mode='db';location.hash='#me';render(1);return}
       if(!approved()){S.gate='wait';S.mode='gate';render(1);return}
       S.gate='';if(!S.started)S.mode='loading';
       startData();render(1);loadInbox();
-    },()=>{S.gate='wait';S.mode='gate';render(1)});
+    },e=>{S.gate='wait';S.mode='gate';S.authErr=authMsg(e);render(1);
+      if(!S.stRetry){S.stRetry=1;setTimeout(()=>{if(firebase.auth().currentUser?.uid===u.uid){suEnsure(u).catch(()=>{}).finally(()=>location.reload())}},2500)}});
   });
 })();
 
