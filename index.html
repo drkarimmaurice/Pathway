@@ -556,7 +556,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;clearTimeout
 // errors the user saw
 window.addEventListener('error',e=>ue('js: '+(e.message||'error')));window.addEventListener('unhandledrejection',e=>ue('js: '+(e.reason?.message||e.reason||'promise')));
 
-const APPV='4 Dec 2026 · 23:10';
+const APPV='5 Dec 2026 · 02:00';
 // checks GitHub for a newer index.html (the phone otherwise keeps an old copy)
 async function verCheck(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?nc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!S.newVer){S.newVer=m[1];if(location.hash==='#home'||location.hash==='')render(1);toast('New version available – tap Update on Home')}}catch(e){}}
 setTimeout(verCheck,4000);setInterval(verCheck,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
@@ -2022,24 +2022,40 @@ function jrCfg(){const d={topics:['eso','gas','crc','rec','gerd','her'],own:[],h
 const jrSave=()=>LS.set('ppp-jr',S.jrc);
 function jrQuery(c,k){const t=JRT.find(x=>x[0]===k);const own=(c.own||[]).find(x=>x.k===k);const base=t?t[2]:own?'('+own.q.split(',').map(w=>'"'+w.trim()+'"[tiab]').join(' OR ')+')':'';
   return base+(c.hi?' AND '+JRPT:'')+(c.top?' AND ('+JRJ.map(j=>'"'+j+'"[ta]').join(' OR ')+')':'')+` AND ("last ${c.days||90} days"[dp]) AND english[la] AND hasabstract`}
+const JRK={eso:'"esophageal cancer" OR "oesophageal cancer" OR esophagectomy OR oesophagectomy',gas:'"gastric cancer" OR gastrectomy',crc:'"colorectal cancer" OR "colon cancer" OR colectomy',rec:'"rectal cancer" OR "total mesorectal excision"',gerd:'"hiatal hernia" OR "hiatus hernia" OR fundoplication OR "gastroesophageal reflux"',ach:'achalasia OR "peroral endoscopic myotomy" OR "Heller myotomy"',her:'"inguinal hernia" OR "incisional hernia" OR "ventral hernia"',pan:'"pancreatic cancer" OR pancreatoduodenectomy OR pancreaticoduodenectomy',liv:'hepatectomy OR "liver resection" OR "colorectal liver metastases"',eras:'"enhanced recovery" OR prehabilitation',mis:'"robotic gastrectomy" OR "robotic esophagectomy" OR "robotic colorectal" OR "robotic rectal" OR "robotic hernia"',sbs:'"short bowel" OR "intestinal failure" OR teduglutide'};
+const jsleep=ms=>new Promise(r=>setTimeout(r,ms));
+// PubMed allows 3 requests a second: ask one topic at a time, retry when told to slow down
+async function jget(u,asText){for(let a=0;a<3;a++){let r;try{r=await fetch(u+(u.includes('?')?'&':'?')+'tool=pathway_portal')}catch(e){if(a===2)throw e;await jsleep(900);continue}
+  if(r.status===429||r.status>=500){await jsleep(1200*(a+1));continue}if(!r.ok)throw new Error('PubMed '+r.status);return asText?r.text():r.json()}throw new Error('PubMed is busy')}
+async function jrPubmed(c,ks){const per={};for(const k of ks){const j=await jget(EU+'esearch.fcgi?db=pubmed&retmode=json&sort=pub_date&retmax=15&term='+encodeURIComponent(jrQuery(c,k)));per[k]=j?.esearchresult?.idlist||[];await jsleep(380)}
+  const ids=[...new Set(Object.values(per).flat())];const items=[];
+  for(let i=0;i<ids.length;i+=150){const j=await jget(EU+'esummary.fcgi?db=pubmed&retmode=json&id='+ids.slice(i,i+150).join(','));
+    for(const id of ids.slice(i,i+150)){const x=j?.result?.[id];if(!x)continue;const pt=(x.pubtype||[]).join(' ');
+      items.push({id,title:String(x.title||'').replace(/<[^>]+>/g,''),j:x.source||'',jf:x.fulljournalname||'',date:x.sortpubdate?.slice(0,10).replace(/\//g,'-')||x.pubdate||'',au:(x.authors||[]).slice(0,3).map(a=>a.name).join(', ')+((x.authors||[]).length>3?' et al.':''),
+        type:jrType(pt),top:JRJ.some(t=>t.toLowerCase()===String(x.source||'').toLowerCase()),tp:Object.keys(per).filter(k=>per[k].includes(id)),doi:(x.articleids||[]).find(a=>a.idtype==='doi')?.value||''})}await jsleep(380)}
+  return items}
+const jrType=pt=>/Meta-Analysis/i.test(pt)?'Meta-analysis':/Systematic Review/i.test(pt)?'Systematic review':/Randomi[sz]ed Controlled Trial/i.test(pt)?'RCT':/Guideline/i.test(pt)?'Guideline':/Review/i.test(pt)?'Review':'Study';
+// backup source: Europe PMC (same PubMed papers, different server)
+async function jrEpmc(c,ks){const from=new Date(Date.now()-(c.days||90)*864e5).toISOString().slice(0,10),to=today(),items={};
+  for(const k of ks){const own=(c.own||[]).find(x=>x.k===k);const kw=JRK[k]||(own?own.q.split(',').map(w=>'"'+w.trim()+'"').join(' OR '):'');if(!kw)continue;
+    const q=`(TITLE_ABS:(${kw}))${c.hi?' AND (PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Guideline")':''} AND FIRST_PDATE:[${from} TO ${to}] AND SRC:MED AND LANG:eng`;
+    const r=await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=15&sort=FIRST_PDATE%20desc&query='+encodeURIComponent(q));if(!r.ok)throw new Error('Europe PMC '+r.status);const j=await r.json();
+    for(const x of j?.resultList?.result||[]){if(!x.pmid)continue;const it=items[x.pmid]||{id:x.pmid,title:String(x.title||'').replace(/<[^>]+>/g,''),j:x.journalInfo?.journal?.isoabbreviation||x.journalTitle||'',jf:x.journalInfo?.journal?.title||x.journalTitle||'',date:x.firstPublicationDate||'',au:String(x.authorString||'').split(', ').slice(0,3).join(', ')+((x.authorString||'').split(', ').length>3?' et al.':''),
+      type:jrType((x.pubTypeList?.pubType||[]).join(' ')),top:false,tp:[],doi:x.doi||'',abs:String(x.abstractText||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()};
+      it.top=JRJ.some(t=>t.toLowerCase()===String(it.j).toLowerCase().replace(/\./g,''));if(!it.tp.includes(k))it.tp.push(k);items[x.pmid]=it}}
+  if(c.top)return Object.values(items).filter(x=>x.top);return Object.values(items)}
 async function jrLoad(force){const c=jrCfg(),key=JSON.stringify([c.topics,c.own,c.hi,c.top,c.days]),cache=LS.get('ppp-jrcache',null);
   if(!force&&cache&&cache.key===key&&Date.now()-cache.t<6*3600e3){S.jr={items:cache.items,t:cache.t};return}
-  S.jr={...(S.jr||{}),busy:1,err:''};render(1);
-  try{const per={};const ks=[...c.topics,...(c.own||[]).map(x=>x.k)];
-    await Promise.all(ks.map(async k=>{const r=await fetch(EU+'esearch.fcgi?db=pubmed&retmode=json&sort=pub_date&retmax=15&term='+encodeURIComponent(jrQuery(c,k)));const j=await r.json();per[k]=j?.esearchresult?.idlist||[]}));
-    const ids=[...new Set(Object.values(per).flat())];let items=[];
-    for(let i=0;i<ids.length;i+=150){const r=await fetch(EU+'esummary.fcgi?db=pubmed&retmode=json&id='+ids.slice(i,i+150).join(','));const j=await r.json();
-      for(const id of ids.slice(i,i+150)){const x=j?.result?.[id];if(!x)continue;const pt=(x.pubtype||[]).join(' ');
-        items.push({id,title:String(x.title||'').replace(/<[^>]+>/g,''),j:x.source||'',jf:x.fulljournalname||'',date:x.sortpubdate?.slice(0,10).replace(/\//g,'-')||x.pubdate||'',au:(x.authors||[]).slice(0,3).map(a=>a.name).join(', ')+((x.authors||[]).length>3?' et al.':''),
-          type:/Meta-Analysis/i.test(pt)?'Meta-analysis':/Systematic Review/i.test(pt)?'Systematic review':/Randomized Controlled Trial/i.test(pt)?'RCT':/Guideline/i.test(pt)?'Guideline':/Review/i.test(pt)?'Review':'Study',
-          top:JRJ.some(t=>t.toLowerCase()===String(x.source||'').toLowerCase()),tp:Object.keys(per).filter(k=>per[k].includes(id)),doi:(x.articleids||[]).find(a=>a.idtype==='doi')?.value||''})}}
-    items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.jr={items,t:Date.now()};LS.set('ppp-jrcache',{key,t:Date.now(),items})}
-  catch(e){S.jr={items:S.jr?.items||[],err:'Could not reach PubMed – check the internet connection.'+(location.hostname.includes('claude')?' (The Journal works in the Google version of the app.)':'')}}
+  S.jr={...(S.jr||{}),busy:1,err:''};render(1);const ks=[...c.topics,...(c.own||[]).map(x=>x.k)];let items=null,e1='',e2='';
+  try{items=await jrPubmed(c,ks)}catch(e){e1=e.message||String(e)}
+  if(!items){try{items=await jrEpmc(c,ks);S.jrSrc='Europe PMC'}catch(e){e2=e.message||String(e)}}else S.jrSrc='PubMed';
+  if(items){items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.jr={items,t:Date.now()};LS.set('ppp-jrcache',{key,t:Date.now(),items})}
+  else S.jr={items:S.jr?.items||[],err:'Could not reach PubMed or Europe PMC. Check the internet connection and try again. ('+[e1,e2].filter(Boolean).join(' · ')+')'};
   render(1)}
-async function jrAbs(id){S.jra=S.jra||{};if(S.jra[id])return;S.jra[id]={busy:1};render(1);
-  try{const r=await fetch(EU+'efetch.fcgi?db=pubmed&rettype=abstract&retmode=xml&id='+id);const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+async function jrAbs(id){S.jra=S.jra||{};if(S.jra[id])return;const it0=(S.jr?.items||[]).find(x=>x.id===id)||jrCfg().saved[id];if(it0?.abs){S.jra[id]={t:it0.abs};render(1);return}S.jra[id]={busy:1};render(1);
+  try{const r=await fetch(EU+'efetch.fcgi?db=pubmed&rettype=abstract&retmode=xml&tool=pathway_portal&id='+id);const x=new DOMParser().parseFromString(await r.text(),'text/xml');
     const t=[...x.querySelectorAll('AbstractText')].map(a=>(a.getAttribute('Label')?a.getAttribute('Label')+': ':'')+a.textContent).join('\n\n');S.jra[id]={t:t||'No abstract available.'}}
-  catch(e){S.jra[id]={t:'Could not load the abstract.'}}render(1)}
+  catch(e){try{const r=await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=EXT_ID:'+id+'%20AND%20SRC:MED');const j=await r.json();const a=j?.resultList?.result?.[0]?.abstractText;S.jra[id]={t:a?String(a).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():'No abstract available.'}}catch(_){S.jra[id]={t:'Could not load the abstract.'}}}render(1)}
 async function jrBottom(id){const it=(S.jr?.items||[]).find(x=>x.id===id)||jrCfg().saved[id];const a=S.jra?.[id]?.t;if(!it||!a||!S.sample)return;S.jrb=S.jrb||{};S.jrb[id]={busy:1};render(1);
   try{const r=await S.sample.json(`Summarise this paper for a busy GI surgeon, using ONLY the abstract – no outside knowledge, no opinions.
 Return ONLY JSON {"design":"study design, population and size in one line","bottom":["2-4 short bullets: main findings with the key numbers as reported"],"limit":"main limitation stated or obvious from the design, one line"}
@@ -2056,7 +2072,7 @@ function vJournal(){const c=jrCfg();if(!S.jr&&!S.jrStarted){S.jrStarted=1;setTim
   const tab=S.jrTab||'feed',all0=S.jr?.items||[],tf=S.jrF||'';let L=tab==='saved'?Object.values(c.saved).sort((a,b)=>String(b.date).localeCompare(String(a.date))):all0.filter(x=>!tf||x.tp.includes(tf));
   if(tab==='feed'&&!S.jrSeenSet&&all0.length){S.jrSeenSet=1;setTimeout(()=>{c.seen=today();jrSave()},3000)}
   const TN=k=>JRT.find(x=>x[0]===k)?.[1]||(c.own||[]).find(x=>x.k===k)?.n||k;
-  app.innerHTML=`<div class="wa-top"><a href="#home" aria-label="Back">←</a><span class="wa-av" style="width:40px;height:40px;background:#0e7490;font-size:20px">📚</span><div style="flex:1;min-width:0"><div class="wa-ttl">Journal</div><div class="wa-sub">Recent evidence · PubMed</div></div><button data-jrset="1" aria-label="Topics">⚙︎</button></div>
+  app.innerHTML=`<div class="wa-top"><a href="#home" aria-label="Back">←</a><span class="wa-av" style="width:40px;height:40px;background:#0e7490;font-size:20px">📚</span><div style="flex:1;min-width:0"><div class="wa-ttl">Journal</div><div class="wa-sub">Recent evidence · ${esc(S.jrSrc||'PubMed')}</div></div><button data-jrset="1" aria-label="Topics">⚙︎</button></div>
   <div class="jbody"><div class="seg2" style="margin-bottom:10px"><button class="${tab==='feed'?'on':''}" data-jrtab="feed">Latest</button><button class="${tab==='saved'?'on':''}" data-jrtab="saved">Saved ${Object.keys(c.saved).length||''}</button></div>
   ${tab==='feed'?`<div class="fuch" style="margin-bottom:8px"><button class="${tf?'':'on'}" data-jrf="">All ${all0.length}</button>${[...c.topics,...(c.own||[]).map(x=>x.k)].map(k=>`<button class="${tf===k?'on':''}" data-jrf="${esc(k)}">${esc(TN(k))} ${all0.filter(x=>x.tp.includes(k)).length}</button>`).join('')}</div>
    <p class="note" style="margin:0 0 8px">${c.hi?'Trials, meta-analyses, reviews and guidelines':'All study types'} · last ${c.days} days${c.top?' · top journals only':''} · <a href="#" data-jrset="1">change</a>${S.jr?.t?` · <a href="#" data-jrref="1">refresh</a>`:''}</p>`:''}
@@ -3828,7 +3844,7 @@ function gate(){
   <div class="sec"><label for="lg-u">Username</label><input id="lg-u" autocomplete="username" autocapitalize="none" spellcheck="false"${up?' placeholder="e.g. omar.h"':''}></div>
   <div class="sec"><label for="lg-p">Password${up?' (6+ characters)':''}</label><input id="lg-p" type="password" autocomplete="${up?'new-password':'current-password'}"></div>
   <label class="rmb"><input type="checkbox" id="lg-r"${LS.get('ppp-rmb',true)?' checked':''}> Keep me signed in on this phone</label>
-  <button class="ok" type="submit" id="signin"${S.authBusy?' disabled':''}>${S.authBusy?esc(S.authBusy):up?'Create account':'Sign in'}</button></form>${up?'<p class="note" style="text-align:center;margin-top:10px">The head of department approves new accounts and gives each person a role.</p>':''}${S.authErr?`<p class="hint" style="color:var(--red);text-align:center">${esc(S.authErr)}</p>`:''}</div>`}
+  <button class="ok" type="submit" id="signin"${S.authBusy?' disabled':''}>${S.authBusy?esc(S.authBusy):up?'Create account':'Sign in'}</button>${up?'':'<p class="note" style="text-align:center;margin-top:10px">Forgot your password? Ask the head of department – he can reset your account, then sign up again with the same username.</p>'}</form>${up?'<p class="note" style="text-align:center;margin-top:10px">The head of department approves new accounts and gives each person a role.</p>':''}${S.authErr?`<p class="hint" style="color:var(--red);text-align:center">${esc(S.authErr)}</p>`:''}</div>`}
   if(S.gate==='wait'){const me=staffOf(S.uid)||{};return app.innerHTML=`<div class="card waitc" style="text-align:center;padding:36px 20px;margin-top:10vh"><div style="font-size:44px">${me.rejected?'⛔':'⏳'}</div><h2>${me.rejected?'Request not approved':'Waiting for approval'}</h2><p class="note">${me.rejected?'Please speak to the head of department.':`Hello ${esc(me.name||userOf(S.email))} – your account was sent to the head of department. The app opens by itself as soon as you are approved.`}</p>${S.authErr?`<p class="hint" style="color:var(--red)">${esc(S.authErr)}</p>`:''}<div class="row" style="justify-content:center"><button id="signout">Sign out</button></div></div>`}
 }
 function vTeam(){
