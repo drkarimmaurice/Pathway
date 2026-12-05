@@ -556,7 +556,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;clearTimeout
 // errors the user saw
 window.addEventListener('error',e=>ue('js: '+(e.message||'error')));window.addEventListener('unhandledrejection',e=>ue('js: '+(e.reason?.message||e.reason||'promise')));
 
-const APPV='5 Dec 2026 · 02:00';
+const APPV='5 Dec 2026 · 16:40';
 // checks GitHub for a newer index.html (the phone otherwise keeps an old copy)
 async function verCheck(){try{const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?nc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!S.newVer){S.newVer=m[1];if(location.hash==='#home'||location.hash==='')render(1);toast('New version available – tap Update on Home')}}catch(e){}}
 setTimeout(verCheck,4000);setInterval(verCheck,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
@@ -1830,7 +1830,7 @@ function wardTxt2(ids){
 const PKW=[['eso',/o?esophag|oesophag|achalasia|hiatus|hiatal|gerd|reflux|foregut|cardia|zenker|stricture/i],['hernia',/hernia|abdominal wall|diastasis|eventration/i],['ibd',/crohn|ulcerative colitis|\bibd\b|colitis/i],['sbs',/short bowel|intestinal failure|enterocutaneous|fistula|\bsbs\b/i],['dys',/dysmotility|gastroparesis|inertia|constipation|pseudo-?obstruction|obstructed defecation|hirschsprung|rectopexy|prolapse/i],['misc',/\bfap\b|polyposis/i],['onc',/cancer|carcinoma|tumou?r|malignan|neoplasm|\bmass\b|gist|lymphoma|metasta|adenoma|neuroendocrine/i]];
 function progSug(p){const t=[p.dx,p.inpt?.dx,p.inpt?.op,p.orOp,p.surg?.op].filter(Boolean).join(' ');if(!t)return'';for(const [k,r] of PKW)if(r.test(t))return k;return''}
 function progPick(p){const sg=progSug(p),cur=p.prog||'gen';return `<p class="note" style="margin:0 0 8px">${p.progMan?'Chosen by hand.':'Set automatically from the diagnosis – change it here if needed.'}${sg?' ✦ Suggested: <b>'+esc(PN[sg])+'</b>':''}</p><div class="dmenu">${PROGS.map(([k,n])=>`<button data-progset="${esc(p.id)}|${k}" class="${cur===k?'on':''}"><span class="dmi">${cur===k?'✓':k===sg?'✦':''}</span><span class="dmt"><b>${esc(n)}</b></span></button>`).join('')}</div>${p.progMan?`<button data-progset="${esc(p.id)}|auto" style="margin-top:8px">↺ Back to automatic</button>`:''}`}
-function rmBtn(p){if(isHead())return `<button data-prm="${esc(p.id)}" class="dmrm"><span class="dmi">🗑</span><span class="dmt"><b>Remove patient</b><span>Deletes the patient and all data – for everyone</span></span></button>`;
+function rmBtn(p){if(isHead())return `<button data-mgs="${esc(p.id)}"><span class="dmi">🔗</span><span class="dmt"><b>Merge with duplicate</b><span>Same patient registered twice – combine into one</span></span></button><button data-prm="${esc(p.id)}" class="dmrm"><span class="dmi">🗑</span><span class="dmt"><b>Remove patient</b><span>Deletes the patient and all data – for everyone</span></span></button>`;
   if(p.rmReq)return `<button disabled class="dmrm"><span class="dmi">⏳</span><span class="dmt"><b>Removal requested</b><span>Waiting for the head of department</span></span></button>`;
   return `<button data-prm="${esc(p.id)}" class="dmrm"><span class="dmi">🗑</span><span class="dmt"><b>Ask to remove patient</b><span>The head of department approves or rejects</span></span></button>`}
 function rmAsk(id){const p=S.pts[id];if(!p)return;const head=isHead();
@@ -2485,7 +2485,7 @@ Data: «${note}»`,{modelTier:'default',fast:true});
     const docs=[];for(const o of out){const l=docs[docs.length-1];if(l&&o.x.type!=='id'&&(o.x.same||(o.x.type===l.r.type&&((!o.x.mrn&&!o.x.name)||(o.x.mrn&&String(o.x.mrn)===String(l.r.mrn||'')))))){l.imgs.push(o.img);l.blobs.push(o.blob);for(const f of ['summary','english'])if(o.x[f])l.r[f]=(l.r[f]?l.r[f]+'\n':'')+o.x[f]}else docs.push({r:{...o.x},imgs:[o.img],blobs:[o.blob],lite:1})}
     delete S.imgs.adata;const idd=(docs.find(d=>d.r.type==='id'&&(d.r.mrn||d.r.name))||{r:{}}).r,idm=String(idd.mrn||'').trim();
     const add=docs.filter(d=>d.r.type!=='id').map(d=>{const m=typed||String(d.r.mrn||'').trim()||idm,p=m&&all().find(x=>String(x.mrn||'').trim()===m);const sg=adSug(d.r,p),unk=d.r.type==='other'&&!ADN[d.r.where];return{d,mrn:m,name:(p?p.name:d.r.name||idd.name)||'',pid:p?.id||'',dest:unk?'':sg.d,sug:unk?null:sg,sub:'',pok:typed&&p?1:0}});
-    S.adPlan=[...(S.adPlan||[]),...add];S.draft.adata='';S.adst={};
+    adGroup(add);S.adPlan=[...(S.adPlan||[]),...add];S.draft.adata='';S.adst={};
     toast(add.length?'Confirm the patient name and MRN':'Only an ID was found – photograph the document too');render(1);scrollTo(0,0);
   }catch(e){S.adst={err:aiErr(e)};render(1)}
 }
@@ -2761,7 +2761,8 @@ function adPlanCard(it,k){const p=it.pid&&S.pts[it.pid],r=it.d.r;
    :it.mrn?`<div class="adwho new"><div style="flex:1;min-width:0"><b>New patient</b><div class="note">${it.name?'<bdi>'+esc(it.name)+'</bdi> · ':''}MRN ${esc(it.mrn)} – not registered, will be added</div></div><button data-adpk="${k}">Change</button></div>`
    :`<div class="adwho no"><div style="flex:1;min-width:0"><b>Patient not recognised</b><div class="note">${it.name?'Name read: <bdi>'+esc(it.name)+'</bdi> · ':''}choose the patient or type the MRN</div></div><button data-adpk="${k}">🔍 Find</button></div><div class="row" style="flex-wrap:nowrap;margin:6px 0 0"><input id="admr-${k}" inputmode="numeric" placeholder="MRN for a new patient" style="flex:1;margin:0"><button data-admr="${k}" style="width:auto;margin:0">Use</button></div>`;
   const dests=ADD,top=`<div class="card adpl">${it.d.imgs.length?`<div class="thumbs" style="margin:0 0 8px">${it.d.imgs.map((x,i)=>`<div>${tImg(x,'Page '+(i+1))}</div>`).join('')}</div>`:`<div class="note" style="margin:0 0 8px;white-space:pre-wrap;color:var(--ink)">🎙 “${esc(String(it.d.note||r.english||'').slice(0,220))}”</div>`}`;
-  if(!it.pok)return top+`<div class="note" style="margin:0 0 2px">Step 1 of 2 · Is this the right patient?</div>${who}${p||it.mrn?`<div class="row" style="flex-wrap:nowrap;margin:12px 0 0"><button class="ok" data-adpok="${k}" style="flex:2;margin:0">✓ Name & MRN correct</button><button data-adskip="${k}" style="flex:1;margin:0">Skip</button></div>`:`<div class="row" style="margin:10px 0 0"><button data-adskip="${k}" style="margin:0">Skip</button></div>`}</div>`;
+  const askG=it.ask&&(S.adPlan||[]).find(x=>x.grp===it.ask);
+  if(!it.pok)return top+`${askG?`<div class="banner" style="margin-bottom:8px">Same patient as <b><bdi>${esc(askG.name||'')}</bdi></b>?<div class="row" style="flex-wrap:nowrap;margin:8px 0 0"><button class="ok" data-adsame="${k}" style="flex:1;margin:0">Same patient</button><button data-addiff="${k}" style="flex:1;margin:0">Different</button></div></div>`:''}${it.byName?'<div class="note" style="margin:0 0 4px">Matched by name – check the MRN</div>':''}<div class="note" style="margin:0 0 2px">Step 1 of 2 · Is this the right patient?</div>${who}${p||it.mrn?`<div class="row" style="flex-wrap:nowrap;margin:12px 0 0"><button class="ok" data-adpok="${k}" style="flex:2;margin:0">✓ Name & MRN correct</button><button data-adskip="${k}" style="flex:1;margin:0">Skip</button></div>`:`<div class="row" style="margin:10px 0 0"><button data-adskip="${k}" style="margin:0">Skip</button></div>`}</div>`;
   return top+`<div class="note" style="margin:0 0 2px">Patient ✓</div>${who}
   <div class="note" style="margin:10px 0 2px">Step 2 of 2 · This is</div><div><b>${esc(ADT[r.type]||'Document')}</b>${r.date?' · '+esc(fmt(r.date)):''}${r.title?' – '+esc(r.title):''}</div>${r.summary?`<div class="note" style="margin-top:2px;white-space:pre-wrap">${esc(String(r.summary).split('\n').slice(0,3).join('\n'))}</div>`:''}
   ${it.sug?`<div class="adsug">✦ Suggested: <b>${esc(ADN[it.sug.d])}</b>${it.sug.why?` <span class="note">– ${esc(it.sug.why)}</span>`:''}</div>`:'<div class="adsug">❓ I could not tell what this is – choose where it goes</div>'}<div class="note" style="margin:8px 0 4px">Add it to</div><div class="adch">${dests.map(([d,n])=>`<button data-addst="${k}" data-v="${d}" class="${it.dest===d?'on':''}">${d===(it.sug?.d)?'✦ ':''}${esc(n)}</button>`).join('')}</div>${SUBS[it.dest]?`<div class="note" style="margin:8px 0 4px">Where in ${esc(ADN[it.dest])}?</div><div class="adch">${SUBS[it.dest].map(([v,n])=>`<button data-adsub="${k}" data-v="${v}" class="${(it.sub||subDef(it))===v?'on':''}">${esc(n)}</button>`).join('')}</div>`:''}
@@ -2771,18 +2772,52 @@ function adPlanHtml(){const P=S.adPlan||[],bg=S.bgN||0;if(!P.length)return bg?`<
 const FULLRD=(n,ty)=>`These ${n} photos are pages of ONE medical document (${ADT[ty]||'document'}) of a surgical patient (Arabic or English).${HWR}
 Return ONLY JSON {"date":"YYYY-MM-DD","title":"short","summary":"2-4 short English lines, abnormal results first","english":"faithful English transcription","specimen":"","histology":"","ptnm":"","margins":"","nodes":""}`;
 function bgJob(it,fn,msg){S.bgN=(S.bgN||0)+1;render(1);Promise.resolve().then(fn).then(()=>{toast('✓ '+msg);if(!S.cfBatch)setTimeout(cfGo,60)}).catch(e=>{it.busy=0;it.err=1;S.adPlan=[...(S.adPlan||[]),it];toast('Could not file – '+aiErr(e))}).finally(()=>{S.bgN=Math.max(0,(S.bgN||1)-1);render(1)})}
+// ===== Same patient, written differently (Hanem / Hanim, Mohamed / Mohammed, with or without a 4th name) =====
+function nmSk(w){if(/[؀-ۿ]/.test(w))return w.replace(/[^؀-ۿ]/g,'').replace(/[اأإآىيوةه]/g,'');w=w.replace(/[^a-z]/g,'');if(!w)return '';return w[0]+w.slice(1).replace(/[aeiouyw]/g,'').replace(/(.)\1+/g,'$1')}
+function nmToks(n){return String(n||'').toLowerCase().replace(/\babd[\s-]*(el|al|ul)?[\s-]*/g,'abd').replace(/\b(el|al)[\s-]+/g,'el').split(/[^a-z؀-ۿ]+/).filter(w=>w.length>1&&!/^(unnamed|patient)$/.test(w)).map(nmSk).filter(Boolean)}
+// 2 = same person (first names match in order), 1 = maybe (first name only), 0 = different
+function nmSim(a,b){const A=nmToks(a),B=nmToks(b);if(!A.length||!B.length)return 0;const n=Math.min(A.length,B.length,3);let m=0;for(let i=0;i<n;i++){if(A[i]===B[i])m++;else break}return m===n&&n>=2?2:m>=1?1:0}
+// groups the photos of one session by patient; fills MRN / existing patient across the group
+function adGroup(L){const G=[];
+  for(const it of L){const nm=it.name||'',m=String(it.mrn||'').trim();let g=null,doubt=null;
+    for(const x of G){if(m&&x.mrn){if(m===x.mrn){g=x;break}continue}const s=nm&&x.name?nmSim(nm,x.name):0;if(s===2){g=x;break}if(s===1&&!doubt)doubt=x}
+    if(!g&&!nm&&!m&&G.length)g=G[G.length-1];
+    if(g){it.grp=g.id;if(m&&!g.mrn)g.mrn=m;if(nm.length>(g.name||'').length)g.name=nm;g.items.push(it)}
+    else{const x={id:'g'+rid(),mrn:m,name:nm,items:[it]};G.push(x);it.grp=x.id;if(doubt)it.ask=doubt.id}}
+  for(const x of G){let p=x.mrn?all().find(q=>String(q.mrn||'').trim()===x.mrn):null,byName=0;
+    if(!p&&x.name){const c=all().filter(q=>nmSim(q.name||'',x.name)===2);if(c.length===1){p=c[0];byName=1}}
+    for(const it of x.items){if(!it.pid&&p){it.pid=p.id;it.mrn=String(p.mrn||it.mrn||x.mrn||'');it.name=p.name||it.name;it.byName=byName;if(it.dest){it.sug=adSug(it.d.r,p);it.dest=it.sug.d}}
+      else if(!it.pid){if(!it.mrn&&x.mrn)it.mrn=x.mrn;if(x.name&&(!it.name||it.name.length<x.name.length))it.name=x.name}}}
+  return G}
+function adGrpSet(it,pid){const p=S.pts[pid];if(!p)return;for(const x of S.adPlan||[])if(x!==it&&it.grp&&x.grp===it.grp&&!x.pid){x.pid=pid;x.mrn=String(p.mrn||x.mrn||'');x.name=p.name||x.name;if(x.dest){x.sug=adSug(x.d.r,p);x.dest=x.sug.d}}}
+// a patient just registered in this session with the same name – use it instead of a duplicate
+const recentSame=(name,mrn)=>mrn?null:all().find(x=>name&&nmSim(x.name||'',name)===2&&x.created&&Date.now()-new Date(x.created)<6*3600e3);
+// merge patient a into patient b (everything kept, then a is removed)
+function mergeP(a,b){const s=clone(S.pts[a]),q=clone(S.pts[b]);if(!s||!q||a===b)return;
+  for(const k of Object.keys(s)){if(['id','created','createdBy'].includes(k))continue;const x=s[k],y=q[k];
+    if(Array.isArray(x)){const seen=new Set((y||[]).map(v=>JSON.stringify(v)));q[k]=[...(Array.isArray(y)?y:[]),...x.filter(v=>!seen.has(JSON.stringify(v)))]}
+    else if(x&&typeof x==='object'){if(!y||typeof y!=='object')q[k]=x;else for(const kk in x){const yy=y[kk];if(Array.isArray(x[kk])&&Array.isArray(yy)){const seen=new Set(yy.map(v=>JSON.stringify(v)));y[kk]=[...yy,...x[kk].filter(v=>!seen.has(JSON.stringify(v)))]}else if(yy==null||yy===''||(Array.isArray(yy)&&!yy.length))y[kk]=x[kk]}}
+    else if((y==null||y==='')&&x!=null&&x!=='')q[k]=x}
+  log(q,'Merged with '+(s.name||'patient')+(s.mrn?' (MRN '+s.mrn+')':''));save(q);delP(a);toast('Merged into '+(q.name||'patient'))}
+function mergeSheet(id){const p=S.pts[id];if(!p)return;const sim=all().filter(x=>x.id!==id&&((p.mrn&&String(x.mrn||'')===String(p.mrn))||nmSim(x.name||'',p.name||'')>=1)).sort((a,b)=>nmSim(b.name,p.name)-nmSim(a.name,p.name));
+  sheet('Merge '+(p.name||'patient'),`<p class="note" style="margin-top:0">Choose the duplicate of this patient. Everything from both records is kept in one.</p>${sim.length?sim.map(x=>`<button class="opt" data-mgp="${esc(x.id)}|${esc(id)}" style="text-align:left;display:block"><b><bdi>${esc(x.name||'Unnamed')}</bdi></b> <span class="note">· MRN ${esc(x.mrn||'–')}</span><div class="note">${esc(dxS(x)||'')}</div></button>`).join(''):'<p class="note">No similar names found.</p>'}<button class="opt" data-mgfind="${esc(id)}">🔍 Search another patient…</button>`)}
+function mergeAsk(a,b){const A=S.pts[a],B=S.pts[b];if(!A||!B)return;const keep=B.mrn||!A.mrn?b:a,drop=keep===b?a:b,K=S.pts[keep],D=S.pts[drop];
+  const n=x=>((x.docs||[]).length+(x.media||[]).length+(x.inv||[]).length+(x.cv||[]).length);
+  sheet('Merge into one patient',`<div class="card" style="padding:10px"><div class="note">Keep</div><b><bdi>${esc(K.name||'Unnamed')}</bdi></b> <span class="note">MRN ${esc(K.mrn||'–')} · ${n(K)} items</span></div><div class="card" style="padding:10px"><div class="note">Add into it, then remove</div><b><bdi>${esc(D.name||'Unnamed')}</bdi></b> <span class="note">MRN ${esc(D.mrn||'–')} · ${n(D)} items</span></div>
+  <button class="ok" data-mggo="${esc(drop)}|${esc(keep)}">Merge</button><button class="opt" data-mggo="${esc(keep)}|${esc(drop)}">Keep the other name instead</button>`)}
 async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return false;if(!it.dest){toast('Choose where it goes');return false}const act=adAct(it);
   if(!it.pid&&!it.mrn&&!['history','ward'].includes(act)){toast('Choose the patient first');return false}
   it.busy=1;render(1);let goTo='';
   try{
-    if(act==='history'||act==='duty'){const v=$('#vtext');if(v)v.value='';S.imgs.new=it.d.imgs;S.draft.new='';const h0=location.hash;await newFromAI();goTo=location.hash!==h0?location.hash:'';if(goTo)history.replaceState(null,'',h0)}
-    else if(act==='img'){let pid=it.pid;if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
+    if(act==='history'&&!it.pid){const rs=recentSame(it.name,it.mrn);if(rs){it.pid=rs.id;adGrpSet(it,rs.id)}}
+    if((act==='history'||act==='duty')&&!(act==='history'&&it.pid)){const v=$('#vtext');if(v)v.value='';S.imgs.new=it.d.imgs;S.draft.new='';const h0=location.hash;await newFromAI();goTo=location.hash!==h0?location.hash:'';if(goTo)history.replaceState(null,'',h0);const nid=(goTo.match(/^#[a-z]+-(.+)$/)||[])[1];if(nid&&S.pts[nid])adGrpSet(it,nid)}
+    else if(act==='img'){let pid=it.pid;if(!pid){const ex=(it.mrn&&all().find(x=>String(x.mrn||'').trim()===it.mrn))||recentSame(it.name,it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}adGrpSet(it,pid)}
       const ids=[];for(const x of it.d.imgs){try{ids.push((await S.assets.upload(x.blob||await (await fetch(x.url)).blob())).id)}catch(e){}}
       const q=clone(S.pts[pid]);q.media=[...(q.media||[]),...ids.map(i=>({id:i,type:'image/jpeg',kind:'Images',title:it.d.r.title||'',phase:['pre','op','post'].includes(it.d.r.phase)?it.d.r.phase:'',at:now(),by:S.uid||''}))];log(q,'Images added: '+(it.d.r.title||ids.length+' image'+(ids.length>1?'s':'')));save(q);goTo='#f-'+pid;S.phf='Images'}
     else if(act==='ward'&&it.pid&&it.d.imgs.length){const pid=it.pid;S.adPlan=S.adPlan.filter(x=>x!==it);bgJob(it,()=>wallRun(pid,it.d.imgs),'Cardex read – '+(S.pts[pid]?.name||''));goTo='#j-'+pid}
     else if(act==='ward'&&it.d.imgs.length){S.imgs.inew=it.d.imgs;S.draft.inew='';await inptAI('inew')}
     else{let pid=it.pid;
-      if(!pid){const ex=all().find(x=>String(x.mrn||'').trim()===it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();if(it.name)p.by.name=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}}
+      if(!pid){const ex=(it.mrn&&all().find(x=>String(x.mrn||'').trim()===it.mrn))||recentSame(it.name,it.mrn);if(ex)pid=ex.id;else{const p=norm({id:'p'+rid(),name:it.name||'Unnamed patient',mrn:it.mrn,prog:'gen',stage:'clinic',first:today(),created:now(),createdBy:S.uid||''});p.by.mrn=mine();if(it.name)p.by.name=mine();p.mine=[S.uid].filter(Boolean);log(p,'Registered from capture');save(p);pid=p.id}adGrpSet(it,pid)}
       const t=it.d.r.type,ty=act==='path'?'pathology':act==='op'?'operative_note':act==='dis'?'discharge':(['pathology','operative_note','cardex','clinic_history','orders','id','discharge'].includes(t)?'other':t);
       S.adPlan=S.adPlan.filter(x=>x!==it);
       bgJob(it,async()=>{let r={...it.d.r};if(it.d.lite&&it.d.blobs?.length&&S.sample){const f=await S.sample.json(FULLRD(it.d.blobs.length,ty),{modelTier:'default',images:it.d.blobs});r={...r,...f,title:f.title||r.title,date:f.date||r.date}}await (it.sug?.d&&it.sug.d!==it.dest?uc('corrected section: '+it.sug.d+' → '+it.dest):uc('accepted section: '+it.dest),adFile(pid,{...it.d,r:{...r,type:ty,phase:it.dest}}))},(ADN[it.dest]||'Filed')+' – '+(S.pts[pid]?.name||''));goTo='#p-'+pid}
@@ -2790,7 +2825,7 @@ async function adGo(k,batch){const it=(S.adPlan||[])[k];if(!it||it.busy)return f
   }catch(e){it.busy=0;toast(aiErr(e))}
   if(!batch){toast('Added to '+(ADN[it.dest]||'patient'));if(goTo&&!(S.adPlan||[]).length)location.hash=goTo;else render(1);setTimeout(cfGo,60)}
   return goTo}
-async function adGoAll(){S.cfBatch=1;let go='';const L=[...(S.adPlan||[])].sort((a,b)=>(['history','duty'].includes(adAct(a))?1:0)-(['history','duty'].includes(adAct(b))?1:0));
+async function adGoAll(){S.cfBatch=1;let go='';const pr=x=>adAct(x)==='duty'?2:adAct(x)==='history'&&!x.pid?0:1;const L=[...(S.adPlan||[])].sort((a,b)=>pr(a)-pr(b));
   for(const it of L){const i=S.adPlan.indexOf(it);if(i<0)continue;const g=await adGo(i,true);if(g)go=g}
   S.cfBatch=0;if(go&&!(S.adPlan||[]).length)location.hash=go;else render(1);setTimeout(cfGo,60)}
 
@@ -3141,10 +3176,15 @@ document.addEventListener('click',e=>{
   const pk=t.closest('[data-pspick]');if(pk){const p=S.pts[pk.dataset.pspick],r=$('#psr');if(p&&r)r.innerHTML=pbCf(p,`data-psok="${esc(p.id)}"`,'data-psback="1"');return}
   const pok=t.closest('[data-psok]');if(pok){const cb=S.psCb;S.psCb=null;closeSheet();if(cb)cb(pok.dataset.psok);return}
   if(t.closest('[data-psback]')){psRun();return}
+  const asm=t.closest('[data-adsame],[data-addiff]');if(asm){const k=+(asm.dataset.adsame??asm.dataset.addiff),it=(S.adPlan||[])[k];if(!it)return;if(asm.dataset.adsame!==undefined){const g=it.ask,ref=(S.adPlan||[]).find(x=>x.grp===g);for(const x of S.adPlan)if(x.grp===it.grp){x.grp=g;delete x.ask;if(ref){x.pid=ref.pid||x.pid;x.mrn=ref.mrn||x.mrn;x.name=(ref.name||'').length>=(x.name||'').length?ref.name:x.name}}}else{for(const x of S.adPlan)if(x.grp===it.grp)delete x.ask}render(1);return}
+  const mgs=t.closest('[data-mgs]');if(mgs){mergeSheet(mgs.dataset.mgs);return}
+  const mgp=t.closest('[data-mgp]');if(mgp){const [a,b]=mgp.dataset.mgp.split('|');mergeAsk(a,b);return}
+  const mgf=t.closest('[data-mgfind]');if(mgf){const id=mgf.dataset.mgfind;psSheet('Duplicate of '+(S.pts[id]?.name||''),'',x=>{if(x!==id)setTimeout(()=>mergeAsk(x,id),50)});return}
+  const mgg=t.closest('[data-mggo]');if(mgg){if(!isHead())return;const [a,b]=mgg.dataset.mggo.split('|');closeSheet();mergeP(a,b);S.cov=null;location.hash='#j-'+b;return}
   const apb=t.closest('[data-adpk],[data-admr],[data-addst],[data-adsub],[data-adok],[data-adskip],[data-adall],[data-adpok]');if(apb){const d=apb.dataset,k=+(d.adpk??d.admr??d.addst??d.adsub??d.adok??d.adskip??d.adpok??0),it=(S.adPlan||[])[k];
-    if(d.adpok!==undefined&&it){const key=it.pid||it.mrn;for(const x of S.adPlan)if(x===it||(key&&(x.pid||x.mrn)===key))x.pok=1;render(1);return}
+    if(d.adpok!==undefined&&it){const key=it.pid||it.mrn;for(const x of S.adPlan)if(x===it||(key&&(x.pid||x.mrn)===key)||(it.grp&&x.grp===it.grp&&!x.ask))x.pok=1;render(1);return}
     if(d.adall)return adGoAll();if(!it)return;
-    if(d.adpk!==undefined){psSheet('Whose document is this?',it.mrn||it.name||'',id=>{const p=S.pts[id];if(!p)return;it.pid=id;it.mrn=String(p.mrn||'');it.name=p.name||'';it.sug=adSug(it.d.r,p);it.dest=it.sug.d;it.pok=1;render(1)});return}
+    if(d.adpk!==undefined){psSheet('Whose document is this?',it.mrn||it.name||'',id=>{const p=S.pts[id];if(!p)return;it.pid=id;it.mrn=String(p.mrn||'');it.name=p.name||'';it.sug=adSug(it.d.r,p);it.dest=it.sug.d;it.pok=1;adGrpSet(it,id);render(1)});return}
     if(d.admr!==undefined){const v=pbDig($('#admr-'+k)?.value);if(v.length<3){toast('Type the MRN');return}const ex=all().find(x=>pbDig(x.mrn)===v);it.pid=ex?.id||'';it.mrn=ex?String(ex.mrn):v;if(ex)it.name=ex.name||it.name;it.sug=adSug(it.d.r,ex);it.dest=it.sug.d;it.pok=1;render(1);return}
     if(d.addst!==undefined){it.dest=d.v;it.sub='';render(1);return}
     if(d.adsub!==undefined){it.sub=d.v;render(1);return}
